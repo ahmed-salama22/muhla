@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "claude-haiku-5-5",
+    "tool": "classify_document",
+    "note": "hand-written placeholder; replaced by a recorded response after the live Done-when run"
+  },
+  "response": {
+    "id": "msg_placeholder",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-haiku-5-5",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_placeholder",
+        "name": "classify_document",
+        "input": {
+          "kind": "amendment",
+          "title": "Amendment 2: Al-Sulay storage site",
+          "contractType": "Master services agreement",
+          "vendor": {
+            "name": "Hayat Facilities Services",
+            "nameAr": "شركة حياة لخدمات المرافق",
+            "crNumber": "1010456789",
+            "city": "Riyadh"
+          },
+          "belongsToContractId": "{{HAYAT}}",
+          "language": "en",
+          "signedDate": "2026-11-01",
+          "effectiveDate": "2026-12-01",
+          "confidence": 0.95
+        }
+      }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+      "input_tokens": 1800,
+      "output_tokens": 180,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    }
+  }
+}

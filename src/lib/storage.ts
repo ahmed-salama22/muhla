@@ -59,3 +59,10 @@ export async function removeFiles(keys: string[]): Promise<void> {
   const { error } = await supabase().storage.from(bucketName()).remove(own);
   if (error) console.error(`Storage: could not remove ${own.length} files: ${error.message}`);
 }
+
+/** A signed URL the browser can PUT one file to (uploads, T6). Valid for 2 hours (Supabase default). */
+export async function signedUploadUrl(key: string): Promise<string> {
+  const { data, error } = await supabase().storage.from(bucketName()).createSignedUploadUrl(key, { upsert: true });
+  if (error || !data) throw new Error(`Storage: could not sign an upload for ${key}${error ? `: ${error.message}` : ""}`);
+  return data.signedUrl;
+}
