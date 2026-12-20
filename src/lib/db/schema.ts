@@ -187,6 +187,14 @@ export const contracts = pgTable(
   (t) => [index("contracts_org_idx").on(t.orgId)],
 );
 
+export interface DateQuote {
+  date: string;
+  clauseId: string;
+  clauseNo: string | null;
+  quote: string;
+}
+export type DateQuotes = { signed?: DateQuote; effective?: DateQuote };
+
 export const documents = pgTable(
   "documents",
   {
@@ -210,6 +218,8 @@ export const documents = pgTable(
     uploadedBy: uuid("uploaded_by").references(() => users.id),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
+    // Where Extract read the signed and effective dates (clause + exact quote), when it found them (T7).
+    dateQuotes: jsonb("date_quotes").$type<DateQuotes>(),
   },
   (t) => [
     index("documents_contract_idx").on(t.contractId),

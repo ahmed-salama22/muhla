@@ -1,5 +1,5 @@
 // POST /api/documents/:id/advance — runs the next pipeline step and returns
-// {status, step, reason?, contractId?, groupedWith?} (04-API). Steps up to Classify in T6.
+// {status, step, reason?, contractId?, valuesFound?, groupedWith?} (04-API): Read, Classify, Extract, Check.
 import { NextResponse } from "next/server";
 import { AiUnavailable, BudgetExceeded } from "@/lib/ai/gateway";
 import { apiError } from "@/lib/api-error";

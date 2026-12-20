@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { PendingDoc } from "@/lib/documents/queries";
 import { ConfirmModal } from "../ConfirmModal";
-import { NOT_YET } from "../ToastButton";
+import { UploadModal } from "../upload/UploadModal";
 import { useShell } from "../shell/ShellContext";
 import { pagesLabel } from "./ContractsTable";
 
 // Pending review (01 §4.3): documents whose status is needs_review or failed, with the reason and
-// actions Open / Retry / Delete. Retry re-runs the pipeline, which is T7 (Stretch).
+// actions Open / Retry / Delete. Retry clears the document's outputs and runs the pipeline again in the
+// upload modal (T7).
 export function PendingTable({ items }: { items: PendingDoc[] }) {
   const router = useRouter();
   const shell = useShell();
@@ -73,7 +74,7 @@ export function PendingTable({ items }: { items: PendingDoc[] }) {
                 <Link className="btn btn-sm btn-outline" href={`/documents/${d.id}`}>
                   Open
                 </Link>{" "}
-                <button className="btn btn-sm btn-outline" onClick={() => shell.toast(NOT_YET)}>
+                <button className="btn btn-sm btn-outline" onClick={() => shell.openModal(<UploadModal retry={{ id: d.id, name: d.name }} />)}>
                   <i className="fa-solid fa-rotate-right" />
                   Retry
                 </button>{" "}

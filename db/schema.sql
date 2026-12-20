@@ -106,7 +106,8 @@ create table documents (
   status_reason  text,                    -- shown in Pending review and upload results
   uploaded_by    uuid references users(id),
   created_at     timestamptz not null default now(),
-  updated_at     timestamptz not null default now()
+  updated_at     timestamptz not null default now(),
+  date_quotes    jsonb                    -- {signed?, effective?: {date, clauseId, clauseNo, quote}} from Extract (added in T7)
 );
 create index documents_contract_idx on documents(contract_id);
 create index documents_status_idx on documents(org_id, status);

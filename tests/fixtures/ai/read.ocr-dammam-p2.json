@@ -1,0 +1,49 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 4096,
+    "tool": "page_text"
+  },
+  "response": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011CiDkMx63w6NgEdhxT1JJW",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01JVU2eXNEgvPFuGRKTAN2KX",
+        "name": "page_text",
+        "input": {
+          "text": "البند 6.1: الأجرة\nالأجرة السنوية 750,000 ريال سعودي غير شاملة ضريبة القيمة المضافة بنسبة 15%.\nالبند 7.1: السداد\nتُسدد الأجرة على أقساط ربع سنوية مقدماً في بداية كل ربع سنة.\nPage 2 of 3 · Sample document — fictional parties",
+          "language": "bilingual",
+          "illegibleRatio": 0
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 3460,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 230,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

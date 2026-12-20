@@ -1,12 +1,15 @@
 // The upload pipeline, one step per call (02 request flows). The status names the step still to run:
-// uploaded|reading → Read + Segment; classifying → Classify; extracting → Extract (T7). Each step replaces
+// uploaded|reading → Read + Segment; classifying → Classify; extracting → Extract; checking → Check (T7),
+// then ready / needs_review / failed. Each step replaces
 // its own outputs, so re-running one is safe. AI failures that more tries won't fix end in needs_review
 // or failed; budget and API outages leave the status as is, so the step runs again later.
 import { and, eq } from "drizzle-orm";
 import { AiOutputError } from "@/lib/ai/gateway";
 import { schema } from "@/lib/db/client";
 import type { AnyDb } from "@/lib/seed/run";
+import { runCheck } from "./check-step";
 import { classifyText, contractRefs, matchOrCreateVendor, placement } from "./classify";
+import { runExtract } from "./extract-step";
 import { readDocument } from "./read";
 import { segment } from "./segment";
 
@@ -16,11 +19,15 @@ type Status = (typeof D.status.enumValues)[number];
 export interface AdvanceResult {
   status: Status;
   /** The step this call ran, or null when nothing ran. */
-  step: "read" | "classify" | null;
+  step: "read" | "classify" | "extract" | "check" | null;
   reason?: string | null;
   contractId?: string | null;
   groupedWith?: string | null;
   vendorCreated?: boolean;
+  /** After Check: fields with a value ("Ready: N values found"). */
+  valuesFound?: number;
+  /** After Check: playbook checks the contract breaks (05 §7). */
+  playbookFlags?: string[];
 }
 
 export interface PipelineDeps {
@@ -42,8 +49,8 @@ export async function advance(db: AnyDb, orgId: string, id: string, deps: Pipeli
   if (TERMINAL.includes(doc.status)) return { status: doc.status, step: null, reason: doc.statusReason, contractId: doc.contractId };
   if (doc.status === "uploaded" || doc.status === "reading") return runRead(db, orgId, doc, deps);
   if (doc.status === "classifying") return runClassify(db, orgId, doc);
-  // Extract and Check arrive in T7.
-  return { status: doc.status, step: null, reason: doc.statusReason, contractId: doc.contractId };
+  if (doc.status === "extracting") return runExtract(db, orgId, doc);
+  return runCheck(db, orgId, doc);
 }
 
 type Doc = typeof D.$inferSelect;

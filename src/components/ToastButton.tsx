@@ -23,12 +23,4 @@ export function ToastButton({
 
 export const NOT_YET = "Not available yet in this build";
 
-// The prototype's uploadBtn. The upload modal is built in T7.
-export function UploadButton() {
-  return (
-    <ToastButton className="btn btn-primary" message={NOT_YET}>
-      <i className="fa-solid fa-arrow-up-from-bracket" />
-      Upload contracts
-    </ToastButton>
-  );
-}
+export { UploadButton } from "./upload/UploadButton";

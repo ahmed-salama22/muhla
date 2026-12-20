@@ -15,6 +15,8 @@ export interface FieldRow {
   valueDate: string | null;
   valueBool: boolean | null;
   valueJson: unknown;
+  /** The exact words the value was read from (05 §3); null for not-found rows. */
+  quote?: string | null;
   clauseId: string | null;
   documentId: string | null;
   trust: Trust;
@@ -32,6 +34,8 @@ export interface ViewerField {
   trust: Trust | null;
   /** Why it needs review or is in conflict ("Arabic says 90 days, English says 60 days"). */
   reason: string | null;
+  /** The exact quotes behind the value, shown on hover. */
+  quotes: string[];
   /** The clauses to highlight; the first one decides the document to show. */
   clauseIds: string[];
   documentId: string | null;
@@ -133,6 +137,7 @@ export function buildViewerGroups(rows: FieldRow[], ctx: ViewerContext): ViewerG
       note: opts.note ?? null,
       trust: opts.trust !== undefined ? opts.trust : (conflict?.trust ?? first?.trust ?? null),
       reason: reasonRow?.trustReason ?? null,
+      quotes: [...new Set(src.map((r) => r.quote).filter((q): q is string => !!q))],
       clauseIds,
       documentId: src.find((r) => r.clauseId)?.documentId ?? null,
       fieldIds: src.map((r) => r.id),

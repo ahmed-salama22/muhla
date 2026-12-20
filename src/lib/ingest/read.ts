@@ -9,12 +9,9 @@ import { readTextLayer } from "@/lib/pdf/text-layer";
 import { normalizeStored } from "./arabic";
 import { checkPage, needsOcr, type PageQuality } from "./quality";
 
-export const MIME = {
-  pdf: "application/pdf",
-  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  jpeg: "image/jpeg",
-  png: "image/png",
-} as const;
+import { MIME } from "./mime";
+
+export { MIME };
 
 /** OCR above this share of [illegible] → the document needs review ("Page N is hard to read"). */
 export const MAX_ILLEGIBLE = 0.2;

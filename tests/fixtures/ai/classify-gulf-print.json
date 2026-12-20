@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 1024,
+    "tool": "classify_document"
+  },
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CiDkMyDGHzvCbpk5JAzpk",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_017RXjKWzabdiD1TwpBv8bJT",
+        "name": "classify_document",
+        "input": {
+          "kind": "master",
+          "title": "Printing services",
+          "contractType": "Printing services agreement",
+          "vendor": {
+            "name": "Gulf Print Co.",
+            "nameAr": "شركة الخليج للطباعة",
+            "crNumber": "4030556677",
+            "city": "Jeddah"
+          },
+          "belongsToContractId": null,
+          "language": "en",
+          "signedDate": null,
+          "effectiveDate": "2027-01-01",
+          "confidence": 0.9
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2837,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 294,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

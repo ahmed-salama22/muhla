@@ -25,7 +25,7 @@ export function userRows(orgId: string, id: Id): Insert<typeof schema.users>[] {
 }
 
 /** One check list per playbook row (05 §7); the prototype's COLS.*.bad rules, as data. */
-const PLAYBOOK_CHECKS: Record<string, object[]> = {
+export const PLAYBOOK_CHECKS: Record<string, object[]> = {
   "Liability cap": [
     {
       field: "liability_cap_amount",

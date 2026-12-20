@@ -91,6 +91,7 @@ export async function getContractDetail(
         valueDate: schema.extractedFields.valueDate,
         valueBool: schema.extractedFields.valueBool,
         valueJson: schema.extractedFields.valueJson,
+        quote: schema.extractedFields.quote,
         clauseId: schema.extractedFields.clauseId,
         documentId: schema.extractedFields.documentId,
         trust: schema.extractedFields.trust,

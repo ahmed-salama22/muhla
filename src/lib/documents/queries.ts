@@ -137,12 +137,3 @@ export async function listPending(orgId: string): Promise<PendingDoc[]> {
     uploaded: formatDate(r.createdAt.toISOString()),
   }));
 }
-
-/** Delete one document; returns its Storage key, or null when it does not exist in this org. */
-export async function deleteDocument(orgId: string, id: string): Promise<string | null> {
-  const [row] = await getDb()
-    .delete(schema.documents)
-    .where(and(eq(schema.documents.orgId, orgId), eq(schema.documents.id, id)))
-    .returning({ path: schema.documents.filePath });
-  return row?.path ?? null;
-}

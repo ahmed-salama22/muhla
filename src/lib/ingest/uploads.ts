@@ -1,6 +1,6 @@
 // POST /api/uploads input and limits (01 §4.4: PDF, DOCX, JPG/PNG; 10 files per batch, 20 MB each).
 import { z } from "zod";
-import { MIME } from "./read";
+import { MIME } from "./mime";
 
 export const MAX_FILES = 10;
 export const MAX_BYTES = 20 * 1024 * 1024;

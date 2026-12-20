@@ -1,0 +1,572 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 8000,
+    "tool": "record_terms"
+  },
+  "response": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011CiDkNEp8VCoEM9RpFbHbV",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "I recorded the terms below. The contract is in English only, so every value carries lang \"en\".\n\n**Dates.** The agreement says it is \"made on 10 December 2026\" (c2), but the signature blocks in c14 are blank. I therefore left signedDate null and treated 10 December 2026 only as the agreement's stated date. The effective date is 1 January 2027 (c4).\n\n**Not found.** I marked these fields found=false: break option dates, total value, guarantee amount and expiry. None has a clause in the document.\n\n**Fields I inferred:**\n- Annual value is SAR 420,000, from the yearly print spend commitment in c6.\n- The liability cap basis is stated only as a fixed amount, so I recorded the cap as SAR 420,000 with that wording.\n- The late-delivery credit of 2% of the order's value (c9) is the only service-level term."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_018fN3cqTcbGN2uQWyQuN7w5",
+        "name": "record_terms",
+        "input": {
+          "fields": [
+            {
+              "key": "parties",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": "Al-Mada Group; Gulf Print Co.",
+                  "valueNum": null,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": null,
+                  "clauseId": "c2",
+                  "quote": "between Al-Mada Group, commercial registration 1010100200, Riyadh (the “Client”), and Gulf Print Co., commercial registration 4030556677, Jeddah (the “Printer”)",
+                  "confidence": 0.97,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "contract_type",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": "Printing Services Agreement",
+                  "valueNum": null,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": null,
+                  "clauseId": "c2",
+                  "quote": "This Printing Services Agreement is made on 10 December 2026 between Al-Mada Group",
+                  "confidence": 0.95,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "start_date",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": null,
+                  "valueNum": null,
+                  "valueDate": "2027-01-01",
+                  "valueBool": null,
+                  "unit": null,
+                  "clauseId": "c4",
+                  "quote": "This Agreement starts on 1 January 2027 and ends on 31 December 2028.",
+                  "confidence": 0.97,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "end_date",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": null,
+                  "valueNum": null,
+                  "valueDate": "2028-12-31",
+                  "valueBool": null,
+                  "unit": null,
+                  "clauseId": "c4",
+                  "quote": "This Agreement starts on 1 January 2027 and ends on 31 December 2028.",
+                  "confidence": 0.97,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "governing_law",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": "Laws of the Kingdom of Saudi Arabia",
+                  "valueNum": null,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": null,
+                  "clauseId": "c13",
+                  "quote": "This Agreement is governed by the laws of the Kingdom of Saudi Arabia.",
+                  "confidence": 0.97,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "contract_language",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": "English",
+                  "valueNum": null,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": null,
+                  "clauseId": "c14",
+                  "quote": "This Agreement is made in English.",
+                  "confidence": 0.95,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "prevailing_language",
+              "found": false,
+              "values": []
+            },
+            {
+              "key": "auto_renew",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": null,
+                  "valueNum": null,
+                  "valueDate": null,
+                  "valueBool": true,
+                  "unit": null,
+                  "clauseId": "c5",
+                  "quote": "This Agreement renews automatically for successive twelve (12) month periods unless either party gives at least sixty (60) days’ written notice of non-renewal.",
+                  "confidence": 0.97,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "renewal_term_months",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": null,
+                  "valueNum": 12,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": "months",
+                  "clauseId": "c5",
+                  "quote": "This Agreement renews automatically for successive twelve (12) month periods unless either party gives at least sixty (60) days’ written notice of non-renewal.",
+                  "confidence": 0.97,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "notice_days",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": null,
+                  "valueNum": 60,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": "days",
+                  "clauseId": "c5",
+                  "quote": "unless either party gives at least sixty (60) days’ written notice of non-renewal",
+                  "confidence": 0.95,
+                  "note": "Non-renewal notice; termination for convenience also requires 60 days (c11)."
+                }
+              ]
+            },
+            {
+              "key": "break_option_from",
+              "found": false,
+              "values": []
+            },
+            {
+              "key": "break_option_to",
+              "found": false,
+              "values": []
+            },
+            {
+              "key": "annual_value",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": null,
+                  "valueNum": 420000,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": "SAR",
+                  "clauseId": "c6",
+                  "quote": "The Client commits to yearly print spend of SAR 420,000 at the rates in Schedule 1, excluding value added tax at 15%.",
+                  "confidence": 0.9,
+                  "note": "Excludes VAT at 15%."
+                }
+              ]
+            },
+            {
+              "key": "total_value",
+              "found": false,
+              "values": []
+            },
+            {
+              "key": "payment_terms",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": "Printer invoices monthly for delivered orders; Client pays within 30 days of invoice date",
+                  "valueNum": null,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": null,
+                  "clauseId": "c8",
+                  "quote": "The Printer invoices monthly for delivered orders. The Client pays within thirty (30) days of the invoice date.",
+                  "confidence": 0.97,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "price_increase_pct",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": null,
+                  "valueNum": 3,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": "%",
+                  "clauseId": "c7",
+                  "quote": "Rates may increase on each renewal by up to three per cent (3%), and never by more than 3% in any year.",
+                  "confidence": 0.9,
+                  "note": "Maximum increase on each renewal."
+                }
+              ]
+            },
+            {
+              "key": "price_increase_cap_pct",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": null,
+                  "valueNum": 3,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": "%",
+                  "clauseId": "c7",
+                  "quote": "Rates may increase on each renewal by up to three per cent (3%), and never by more than 3% in any year.",
+                  "confidence": 0.95,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "guarantee_amount",
+              "found": false,
+              "values": []
+            },
+            {
+              "key": "guarantee_expiry",
+              "found": false,
+              "values": []
+            },
+            {
+              "key": "liability_cap_amount",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": null,
+                  "valueNum": 420000,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": "SAR",
+                  "clauseId": "c10",
+                  "quote": "Each party’s total liability under this Agreement is limited to SAR 420,000.",
+                  "confidence": 0.97,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "liability_cap_basis",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": "Fixed amount per party: total liability under the Agreement limited to SAR 420,000",
+                  "valueNum": null,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": null,
+                  "clauseId": "c10",
+                  "quote": "Each party’s total liability under this Agreement is limited to SAR 420,000.",
+                  "confidence": 0.85,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "termination_summary",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": "Either party may terminate for convenience on 60 days’ written notice",
+                  "valueNum": null,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": null,
+                  "clauseId": "c11",
+                  "quote": "Either party may terminate this Agreement for convenience by giving sixty (60) days’ written notice.",
+                  "confidence": 0.95,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "termination_for_convenience",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": null,
+                  "valueNum": null,
+                  "valueDate": null,
+                  "valueBool": true,
+                  "unit": null,
+                  "clauseId": "c11",
+                  "quote": "Either party may terminate this Agreement for convenience by giving sixty (60) days’ written notice.",
+                  "confidence": 0.97,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "data_protection",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": "Printer uses personal data in artwork only to fulfil the order, in line with the PDPL, and deletes it within 90 days",
+                  "valueNum": null,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": null,
+                  "clauseId": "c12",
+                  "quote": "the Printer uses it only to fulfil the order, in line with the Personal Data Protection Law, and deletes it within 90 days.",
+                  "confidence": 0.95,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "key": "personal_data",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": null,
+                  "valueNum": null,
+                  "valueDate": null,
+                  "valueBool": true,
+                  "unit": null,
+                  "clauseId": "c12",
+                  "quote": "If artwork contains personal data, the Printer uses it only to fulfil the order",
+                  "confidence": 0.75,
+                  "note": "Conditional: applies only if artwork contains personal data."
+                }
+              ]
+            },
+            {
+              "key": "sla_summary",
+              "found": true,
+              "values": [
+                {
+                  "lang": "en",
+                  "valueText": "Delivery within 5 working days of proof approval; 2% credit of order value for each late order",
+                  "valueNum": null,
+                  "valueDate": null,
+                  "valueBool": null,
+                  "unit": null,
+                  "clauseId": "c9",
+                  "quote": "Orders are delivered within 5 working days of proof approval. For each late order the Client receives a credit of 2% of that order’s value.",
+                  "confidence": 0.95,
+                  "note": null
+                }
+              ]
+            }
+          ],
+          "clauseTopics": [
+            {
+              "clauseId": "c2",
+              "topic": "parties"
+            },
+            {
+              "clauseId": "c3",
+              "topic": "scope"
+            },
+            {
+              "clauseId": "c4",
+              "topic": "term"
+            },
+            {
+              "clauseId": "c5",
+              "topic": "renewal"
+            },
+            {
+              "clauseId": "c6",
+              "topic": "fees"
+            },
+            {
+              "clauseId": "c7",
+              "topic": "price_increase"
+            },
+            {
+              "clauseId": "c8",
+              "topic": "payment"
+            },
+            {
+              "clauseId": "c9",
+              "topic": "sla"
+            },
+            {
+              "clauseId": "c10",
+              "topic": "liability"
+            },
+            {
+              "clauseId": "c11",
+              "topic": "termination"
+            },
+            {
+              "clauseId": "c12",
+              "topic": "data_protection"
+            },
+            {
+              "clauseId": "c13",
+              "topic": "governing_law"
+            },
+            {
+              "clauseId": "c14",
+              "topic": "language"
+            }
+          ],
+          "obligations": [
+            {
+              "title": "Pay monthly invoices within 30 days",
+              "type": "payment",
+              "direction": "ours",
+              "dueDate": null,
+              "recurrence": "monthly; within 30 days of invoice date",
+              "amount": null,
+              "ownerHint": "Finance",
+              "consequence": null,
+              "clauseId": "c8",
+              "quote": "The Printer invoices monthly for delivered orders. The Client pays within thirty (30) days of the invoice date.",
+              "confidence": 0.93
+            },
+            {
+              "title": "Yearly print spend commitment",
+              "type": "payment",
+              "direction": "ours",
+              "dueDate": null,
+              "recurrence": "yearly",
+              "amount": 420000,
+              "ownerHint": "Procurement",
+              "consequence": null,
+              "clauseId": "c6",
+              "quote": "The Client commits to yearly print spend of SAR 420,000 at the rates in Schedule 1, excluding value added tax at 15%.",
+              "confidence": 0.85
+            },
+            {
+              "title": "Deliver orders within 5 working days of proof approval",
+              "type": "service_level",
+              "direction": "theirs",
+              "dueDate": null,
+              "recurrence": "per order",
+              "amount": null,
+              "ownerHint": null,
+              "consequence": "Client receives a credit of 2% of the late order’s value",
+              "clauseId": "c9",
+              "quote": "Orders are delivered within 5 working days of proof approval. For each late order the Client receives a credit of 2% of that order’s value.",
+              "confidence": 0.93
+            },
+            {
+              "title": "Delete personal data in artwork within 90 days",
+              "type": "compliance",
+              "direction": "theirs",
+              "dueDate": null,
+              "recurrence": "per order containing personal data",
+              "amount": null,
+              "ownerHint": null,
+              "consequence": null,
+              "clauseId": "c12",
+              "quote": "the Printer uses it only to fulfil the order, in line with the Personal Data Protection Law, and deletes it within 90 days.",
+              "confidence": 0.85
+            },
+            {
+              "title": "Give non-renewal notice at least 60 days before term end",
+              "type": "notice",
+              "direction": "ours",
+              "dueDate": "2028-11-01",
+              "recurrence": null,
+              "amount": null,
+              "ownerHint": "Legal",
+              "consequence": "Agreement renews automatically for 12 months",
+              "clauseId": "c5",
+              "quote": "This Agreement renews automatically for successive twelve (12) month periods unless either party gives at least sixty (60) days’ written notice of non-renewal.",
+              "confidence": 0.7
+            }
+          ],
+          "prevailingLanguage": null,
+          "documentDates": {
+            "signedDate": null,
+            "effectiveDate": {
+              "date": "2027-01-01",
+              "clauseId": "c4",
+              "quote": "This Agreement starts on 1 January 2027 and ends on 31 December 2028."
+            }
+          }
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1373,
+      "cache_creation_input_tokens": 2570,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 2570,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 4463,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

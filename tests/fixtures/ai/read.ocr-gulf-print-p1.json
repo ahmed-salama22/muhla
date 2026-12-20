@@ -1,0 +1,49 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 4096,
+    "tool": "page_text"
+  },
+  "response": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011CiDkMDxknRrc9Zz4ojw5i",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01FLFSJyFJhBtM1DT1YDPdzV",
+        "name": "page_text",
+        "input": {
+          "text": "Ref. AMG-GULF-PRINT-SA\n\nPrinting services agreement\nAl-Mada Group and Gulf Print Co. · 10 December 2026\nمجموعة المدى · شركة الخليج للطباعة\n\n1 Parties\nThis Printing Services Agreement is made on 10 December 2026 between Al-Mada Group, commercial registration 1010100200, Riyadh (the “Client”), and Gulf Print Co., commercial registration 4030556677, Jeddah (the “Printer”).\n\n2.1 Services\nThe Printer prints and delivers business cards, letterheads, marketing brochures and event material ordered by the Client through the Printer’s online portal.\n\n3.1 Term\nThis Agreement starts on 1 January 2027 and ends on 31 December 2028.\n\n3.2 Renewal\nThis Agreement renews automatically for successive twelve (12) month periods unless either party gives at least sixty (60) days’ written notice of non-renewal.\n\n6.1 Fees\nThe Client commits to yearly print spend of SAR 420,000 at the rates in Schedule 1, excluding value added tax at 15%.\n\n6.4 Price adjustment\nRates may increase on each renewal by up to three per cent (3%), and never by more than 3% in any year.\n\n7.1 Payment\nThe Printer invoices monthly for delivered orders. The Client pays within thirty (30) days of the invoice date.\n\n9.1 Delivery\nOrders are delivered within 5 working days of proof approval. For each late order the Client receives a credit of 2% of that order’s value.\n\n12.1 Limitation of liability\nEach party’s total liability under this Agreement is limited to SAR 420,000.\n\n15.3 Termination\nEither party may terminate this Agreement for convenience by giving sixty (60) days’ written notice.\n\n16.1 Data protection\nIf artwork contains personal data, the Printer uses it only to fulfil the order, in line with the Personal Data Protection Law, and deletes it within 90 days.\n\n27.1 Governing law\nThis Agreement is governed by the laws of the Kingdom of Saudi Arabia.\n\n27.2 Language\nThis Agreement is made in English.\n\nFor Al-Mada Group\nName: Khalid Al-Saud\nTitle: Chief Financial Officer\nSignature: ___________________\nDate: ___________________\n\nFor Gulf Print Co.\nName: ___________________\nTitle: ___________________\nSignature: ___________________\nDate: ___________________\n\nPage 1 of 1 · Sample document — fictional parties",
+          "language": "bilingual",
+          "illegibleRatio": 0
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 3460,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 931,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

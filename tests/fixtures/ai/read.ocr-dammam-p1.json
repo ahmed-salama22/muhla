@@ -1,0 +1,49 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 4096,
+    "tool": "page_text"
+  },
+  "response": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011CiDkMMBqFCS68WeoXwPq2",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01DsMq2GHYAC9pzHPsVwkwVS",
+        "name": "page_text",
+        "input": {
+          "text": "Ref. AMG-DAMMAM-LEASE\nعقد إيجار مستودع — الدمام\nبين مجموعة المدى وشركة الشرقية للمجمعات اللوجستية · 20 نوفمبر 2026م\nالبند 1: الأطراف\nأُبرم عقد الإيجار هذا بتاريخ 20 نوفمبر 2026م بين شركة الشرقية للمجمعات اللوجستية، سجل تجاري رقم 2050112244، الدمام (\"المؤجر\")، ومجموعة المدى، سجل تجاري رقم 1010100200، الرياض (\"المستأجر\").\nالبند 2: العين المؤجرة\nمستودع رقم (B-14) بمساحة 3,500 متر مربع في المدينة الصناعية الثانية بالدمام، مع ساحة تحميل ومكاتب ملحقة.\nالبند 3.1: المدة\nتبدأ مدة الإيجار في 1 ديسمبر 2026م وتنتهي في 30 نوفمبر 2029م.\nالبند 3.2: التجديد\nلا يتجدد هذا العقد تلقائياً، ويجوز تجديده باتفاق مكتوب جديد.\nPage 1 of 3 · Sample document — fictional parties",
+          "language": "bilingual",
+          "illegibleRatio": 0
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 3460,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 535,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

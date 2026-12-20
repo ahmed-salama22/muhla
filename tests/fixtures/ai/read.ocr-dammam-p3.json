@@ -1,0 +1,49 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 4096,
+    "tool": "page_text"
+  },
+  "response": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011CiDkNJiHCYY1qQhmZEdBx",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_011BTwdmYTeFMm98EbXn7bgW",
+        "name": "page_text",
+        "input": {
+          "text": "البند 19.1: حدود المسؤولية\nلا تتجاوز مسؤولية أي من الطرفين بموجب هذا العقد مبلغ [illegible] ريال سعودي.\nالبند 19.2: الإنهاء\nيحق لأي من الطرفين إنهاء العقد في حال إخلال الطرف الآخر بالتزاماته وعدم معالجة الإخلال خلال ثلاثين (30) يوماً من إشعاره كتابياً.\nالبند 20.1: النظام\nيخضع هذا العقد لأنظمة المملكة العربية السعودية.\nالبند 21.1: اللغة\nتم هذا العقد باللغة العربية.\nعن مجموعة المدى\nالاسم: خالد آل سعود\nالصفة: الرئيس التنفيذي للمالية\nالتوقيع:\nالتاريخ:\nعن شركة الشرقية للمستشفيات الوطنية\nالاسم:\nالصفة:\nالتوقيع:\nالتاريخ:\nPage 3 of 3 · Sample document — fictional parties",
+          "language": "bilingual",
+          "illegibleRatio": 0.35
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 3460,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 461,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

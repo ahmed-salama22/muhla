@@ -1,0 +1,1 @@
+ALTER TABLE "documents" ADD COLUMN "date_quotes" jsonb;

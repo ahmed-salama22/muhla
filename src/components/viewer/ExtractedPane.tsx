@@ -54,6 +54,7 @@ export function ExtractedPane({
                 key={f.key}
                 className="ef"
                 data-testid={`field-${f.key}`}
+                title={f.quotes.length ? f.quotes.map((q) => `“${q}”`).join("\n") : undefined}
                 onClick={() => onField(f)}
               >
                 <span className="el">{f.label}</span>
