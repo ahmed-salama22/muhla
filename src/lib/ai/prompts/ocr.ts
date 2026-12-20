@@ -1,7 +1,7 @@
 // read.ocr (Sonnet): transcribe one page that has no usable text layer (05 §1).
 import { z } from "zod";
 
-export const PROMPT_VERSION = "read.ocr@1";
+export const PROMPT_VERSION = "read.ocr@2"; // @2: the page is sent as a 150 dpi image, not a PDF block;
 export const TOOL_NAME = "page_text";
 
 export const SYSTEM =

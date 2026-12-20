@@ -1,7 +1,7 @@
 // Read (05 §1): text per page. Code first (PDF text layer, .docx); Claude OCR only for the pages the quality
 // check flags, one page per call, never the whole document.
 import mammoth from "mammoth";
-import { PDFDocument } from "pdf-lib";
+import { renderPageAsImage } from "unpdf";
 import { AiOutputError, callStructured, type MessageParam } from "@/lib/ai/gateway";
 import * as ocr from "@/lib/ai/prompts/ocr";
 import type { PageWord } from "@/lib/db/schema";
@@ -35,9 +35,7 @@ export interface ReadResult {
   hardPages: number[];
 }
 
-type OcrSource =
-  | { type: "document"; source: { type: "base64"; media_type: "application/pdf"; data: string } }
-  | { type: "image"; source: { type: "base64"; media_type: "image/jpeg" | "image/png"; data: string } };
+type OcrSource = { type: "image"; source: { type: "base64"; media_type: "image/jpeg" | "image/png"; data: string } };
 
 async function ocrPage(orgId: string, block: OcrSource, pageNo: number): Promise<ocr.OcrOutput> {
   const messages: MessageParam[] = [
@@ -61,17 +59,24 @@ async function ocrPage(orgId: string, block: OcrSource, pageNo: number): Promise
   }
 }
 
-/** Page `n` (1-based) of a PDF as its own one-page PDF, base64. */
-export async function singlePagePdf(src: PDFDocument, n: number): Promise<string> {
-  const out = await PDFDocument.create();
-  const [page] = await out.copyPages(src, [n - 1]);
-  out.addPage(page!);
-  return Buffer.from(await out.save()).toString("base64");
+/** OCR input resolution (05 §1). */
+export const OCR_DPI = 150;
+
+/**
+ * Page `n` (1-based) rendered to a PNG, base64. An image, not the page as a PDF document block: a PDF block
+ * also hands the model the page's broken text layer, and the first live run copied its reversed ligatures
+ * ("رشكة" for "شركة") into the transcription (BUILD-LOG T6).
+ */
+export async function pageImage(bytes: Uint8Array, n: number): Promise<string> {
+  const png = await renderPageAsImage(new Uint8Array(bytes), n, {
+    canvasImport: () => import("@napi-rs/canvas"),
+    scale: OCR_DPI / 72,
+  });
+  return Buffer.from(png).toString("base64");
 }
 
 async function readPdf(orgId: string, bytes: Uint8Array): Promise<ReadPage[]> {
   const layer = await readTextLayer(bytes);
-  let src: PDFDocument | undefined;
   const pages: ReadPage[] = [];
   for (const [i, p] of layer.pages.entries()) {
     const pageNo = i + 1;
@@ -80,9 +85,8 @@ async function readPdf(orgId: string, bytes: Uint8Array): Promise<ReadPage[]> {
       pages.push({ pageNo, text: normalizeStored(p.text), words: p.words, source: "text_layer", quality });
       continue;
     }
-    src ??= await PDFDocument.load(bytes, { ignoreEncryption: true });
-    const data = await singlePagePdf(src, pageNo);
-    const out = await ocrPage(orgId, { type: "document", source: { type: "base64", media_type: "application/pdf", data } }, pageNo);
+    const data = await pageImage(bytes, pageNo);
+    const out = await ocrPage(orgId, { type: "image", source: { type: "base64", media_type: "image/png", data } }, pageNo);
     pages.push({
       pageNo,
       text: normalizeStored(out.text),

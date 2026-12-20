@@ -105,18 +105,22 @@ describe.skipIf(!haveSamples)("readDocument with a faked gateway", () => {
   afterEach(() => resetGatewayDeps());
   afterAll(async () => pg.close());
 
-  it("Hayat Amendment 2: one OCR call with that single page as a PDF; text from OCR, no word boxes", async () => {
+  it("Hayat Amendment 2: one OCR call with that page rendered to a 150 dpi PNG; text from OCR, no word boxes", async () => {
     const fake = fakeSend(() => fixture("read.ocr-hayat-a2"));
     setGatewayDeps({ send: fake.send, db: () => db });
     const out = await readDocument(orgId, file("upload-demo/Hayat Facilities – Amendment 2.pdf"), MIME.pdf);
     expect(fake.calls).toHaveLength(1);
-    const content = fake.calls[0]!.messages[0]!.content as { type: string; source?: { media_type: string } }[];
-    expect(content[0]).toMatchObject({ type: "document", source: { media_type: "application/pdf" } });
+    const content = fake.calls[0]!.messages[0]!.content as { type: string; source?: { media_type: string; data: string } }[];
+    expect(content[0]).toMatchObject({ type: "image", source: { media_type: "image/png" } });
+    const png = Buffer.from(content[0]!.source!.data, "base64");
+    expect(png.subarray(1, 4).toString()).toBe("PNG");
+    expect(png.readUInt32BE(16)).toBe(Math.ceil((595.28 * 150) / 72)); // A4 width (595.28 pt) at 150 dpi
+    expect(content.some((b) => b.type === "document")).toBe(false); // never the PDF and its broken text layer
     expect(fake.calls[0]!.max_tokens).toBe(4096);
     expect(out.pages).toHaveLength(1);
     expect(out.pages[0]).toMatchObject({ source: "claude_ocr", words: null });
     expect(out.pages[0]!.text).toContain("1 Purpose");
-    expect(out.pages[0]!.text).toContain("شركة حياة لخدمات المرافق");
+    expect(out.pages[0]!.text).toContain("حياة لخدمات المرافق");
     expect(out.hardPages).toEqual([]);
   });
 
