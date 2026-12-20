@@ -7,7 +7,7 @@ import type { ViewerField } from "@/lib/contracts/viewer-fields";
 import type { DocumentDetail } from "@/lib/documents/queries";
 import type { Word } from "@/lib/pdf/text-layer";
 import { pagesLabel } from "../contracts/ContractsTable";
-import { NOT_YET } from "../ToastButton";
+import { SIMULATED_ANSWER } from "@/lib/ask/route";
 import { useShell } from "../shell/ShellContext";
 import { ExtractedPane, type FieldAction } from "./ExtractedPane";
 import { runFieldAction } from "./field-actions";
@@ -91,6 +91,13 @@ export function Viewer({
     else router.push("/contracts");
   }
 
+  // Prototype 'brief': close the viewer, then the Assistant streams the brief for this contract.
+  function brief() {
+    if (!contract) return;
+    back();
+    shell.openBrief(contract.contract.id, contract.vendor.name);
+  }
+
   const isPdf = d.mime === "application/pdf" && !!doc.fileUrl;
   const meta = `${orgName} and ${vendor} · ${d.date}`;
 
@@ -125,7 +132,7 @@ export function Viewer({
           </select>
         )}
         {contract && (
-          <button className="btn btn-sm btn-poutline" onClick={() => shell.toast(NOT_YET)}>
+          <button className="btn btn-sm btn-poutline" onClick={brief}>
             <i className="fa-solid fa-wand-magic-sparkles" />
             Renewal brief
           </button>
@@ -188,7 +195,11 @@ export function Viewer({
                 </p>
                 <div className="sugs">
                   {ASK_CHIPS.map((x) => (
-                    <button key={x} className="sug" onClick={() => shell.toast(NOT_YET)}>
+                    <button
+                      key={x}
+                      className="sug"
+                      onClick={() => (x === ASK_CHIPS[0] ? brief() : shell.toast(SIMULATED_ANSWER))}
+                    >
                       {x}
                     </button>
                   ))}
@@ -198,7 +209,7 @@ export function Viewer({
                 className="af"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  shell.toast(NOT_YET);
+                  shell.toast(SIMULATED_ANSWER);
                 }}
               >
                 <div className="abox">

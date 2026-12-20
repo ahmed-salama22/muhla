@@ -16,7 +16,7 @@ One task per agent session, in order. Each task lists what to read, what to buil
 | ✅ | T6 ★ | LLM gateway + Read + Segment + Classify | 05 §0–2 |
 | ✅ | T7 ★ | Extract + Check + live upload flow | 05 §3–4, 01 §4.4 |
 | ✅ | T10 ★ | Dates engine + Renewals + reminder rules | 05 §8, 01 §4.7 |
-| 3 | T12 ★ | Renewal brief + cite check (brief only) | 05 §9, 01 §4.6 |
+| ✅ | T12 ★ | Renewal brief + cite check (brief only) | 05 §9, 01 §4.6 |
 | 4 | T11 | Simulated screens: Quick Search, Saved searches, AI reports, Obligations, Vendors, Agents, Knowledge base, Integrations | 01 §4 scope note, prototype |
 | 5 | T16 | Hardening (trimmed) | 01 §5, 02 |
 | 6 | T17 | Deploy + README + E2E flows | 01 §2 |

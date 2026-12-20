@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { DrawerHead } from "@/components/DrawerHead";
 import { useShell } from "@/components/shell/ShellContext";
-import { NOT_YET } from "@/components/ToastButton";
 import { daysBetween } from "@/lib/dates/days";
 import { obligationStatus } from "@/lib/dates/engine";
 import { ruleApplies, ruleSentence } from "@/lib/dates/reminders";
@@ -176,7 +175,13 @@ export function EventDrawer({
             Open contract
           </Link>
         ) : null}
-        <button className="btn btn-primary" onClick={() => shell.toast(NOT_YET)}>
+        <button
+          className="btn btn-primary"
+          onClick={() => {
+            shell.closeAll();
+            shell.openBrief(c.id, c.vendor);
+          }}
+        >
           <i className="fa-solid fa-wand-magic-sparkles" />
           Renewal brief
         </button>

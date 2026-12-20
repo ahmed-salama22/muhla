@@ -11,6 +11,10 @@ export interface ShellApi {
   closeAll: () => void;
   toast: (text: string) => void;
   toggleAssistant: () => void;
+  /** Open the Assistant and ask a question (null scope = all contracts; omitted = keep the current scope). */
+  ask: (question: string, scope?: { contractId: string; vendor: string } | null) => void;
+  /** "Renewal brief" buttons: open the Assistant on the contract and stream its brief. */
+  openBrief: (contractId: string, vendor: string) => void;
 }
 
 export const ShellContext = createContext<ShellApi | null>(null);

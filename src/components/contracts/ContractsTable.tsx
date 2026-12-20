@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useMemo, useState } from "react";
 import { filterRows, type ContractRow } from "@/lib/contracts/list-filter";
-import { NOT_YET } from "../ToastButton";
 import { useShell } from "../shell/ShellContext";
 import { RowMenu } from "./RowMenu";
 
@@ -131,7 +130,7 @@ export function ContractsTable({ rows }: { rows: ContractRow[] }) {
                         className="btn btn-sm btn-poutline"
                         onClick={(e) => {
                           e.stopPropagation();
-                          shell.toast(NOT_YET);
+                          shell.openBrief(c.id, c.vendorName);
                         }}
                       >
                         <i className="fa-solid fa-wand-magic-sparkles" />

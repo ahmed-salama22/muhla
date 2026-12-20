@@ -128,4 +128,17 @@ test("Flow B: Hayat is most urgent, the timeline, the event drawer, a new remind
   await expect(page.getByTestId("drawer-reminders").locator("li")).toContainText([
     "60 days before the opt-out deadline → Contract owner, by Slack",
   ]);
+
+  // T12: the drawer's "Renewal brief" opens the brief in the Assistant (recorded Suggested ask: no API call).
+  await page.setExtraHTTPHeaders({ "x-mohla-ai-fixture": "brief-hayat" });
+  await page.locator(".drawer .df").getByRole("button", { name: "Renewal brief" }).click();
+  await expect(page.getByTestId("event-drawer")).toBeHidden();
+  await expect(page.getByTestId("brief").locator("h4").first()).toHaveText(
+    "Renewal brief: Hayat Facilities Services",
+  );
+  await expect(page.getByTestId("brief")).toContainText("Arabic prevails");
+  await expect(page.getByTestId("suggested-ask").getByTestId("cite").first()).toBeVisible();
+  // "Ask a follow-up" asks the prototype's portfolio question: Simulated in this slice.
+  await page.getByRole("button", { name: "Ask a follow-up" }).click();
+  await expect(page.getByTestId("answer-simulated")).toContainText("Simulated in this slice");
 });

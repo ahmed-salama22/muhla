@@ -132,7 +132,10 @@ export function RenewalsView({ data }: { data: RenewalsData }) {
               Generated today from {data.contractCount} contracts · {fd(today)}
             </p>
           </div>
-          <button className="btn btn-sm btn-outline" onClick={shell.toggleAssistant}>
+          <button
+            className="btn btn-sm btn-outline"
+            onClick={() => shell.ask("What needs a decision in the next 90 days?", null)}
+          >
             Ask a follow-up
           </button>
         </div>

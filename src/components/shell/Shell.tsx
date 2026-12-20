@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { DemoUser, Role } from "@/lib/roles";
+import { useAssistant } from "../assistant/useAssistant";
 import { AssistantPanel } from "./AssistantPanel";
 import { MainNav } from "./MainNav";
 import { ShellContext, type ShellApi } from "./ShellContext";
@@ -23,7 +24,8 @@ interface Props {
 // App frame: port of the prototype's #frame (nav, content, assistant, scrim, drawer, modal, menu, toast).
 export function Shell({ user, role, orgName, children }: Props) {
   const [navOpen, setNavOpen] = useState(true);
-  const [asstOpen, setAsstOpen] = useState(false);
+  const asst = useAssistant();
+  const { toggle: toggleAsst, ask, openBrief } = asst;
   const [menuOpen, setMenuOpen] = useState(false);
   const [drawer, setDrawer] = useState<Overlay | null>(null);
   const [modal, setModal] = useState<Overlay | null>(null);
@@ -55,9 +57,11 @@ export function Shell({ user, role, orgName, children }: Props) {
         if (toastTimer.current) clearTimeout(toastTimer.current);
         toastTimer.current = setTimeout(() => setToastText(null), 2600);
       },
-      toggleAssistant: () => setAsstOpen((v) => !v),
+      toggleAssistant: toggleAsst,
+      ask,
+      openBrief: (contractId, vendor) => openBrief({ contractId, vendor }),
     }),
-    [closeAll],
+    [closeAll, toggleAsst, ask, openBrief],
   );
 
   useEffect(() => {
@@ -87,7 +91,7 @@ export function Shell({ user, role, orgName, children }: Props) {
         <MainNav
           open={navOpen}
           onToggle={() => setNavOpen((v) => !v)}
-          assistantOpen={asstOpen}
+          assistantOpen={asst.open}
           onAssistant={api.toggleAssistant}
           user={user}
           orgName={orgName}
@@ -98,7 +102,7 @@ export function Shell({ user, role, orgName, children }: Props) {
           <main className="content" id="content">
             {children}
           </main>
-          <AssistantPanel open={asstOpen} onClose={() => setAsstOpen(false)} />
+          <AssistantPanel state={asst} role={role} />
         </div>
         <div className={`scrim ${overlayOn ? "on" : ""}`} onClick={closeAll} />
         <div
