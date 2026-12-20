@@ -126,7 +126,7 @@ test("Hayat's notice field highlights both the English 60-day and the Arabic 90-
   page,
 }) => {
   await openHayat(page);
-  await page.getByTestId("field-notice_days").click();
+  await page.getByTestId("field-notice_days").locator(".el").click();
   const en = page.locator("[data-testid='hl-box'][data-lang='en']");
   const ar = page.locator("[data-testid='hl-box'][data-lang='ar']");
   await expect(en).toHaveCount(1);
@@ -137,10 +137,18 @@ test("Hayat's notice field highlights both the English 60-day and the Arabic 90-
   const pageOf = (l: typeof en) =>
     l.evaluate((el) => el.closest("[data-testid='pdf-page']")!.getAttribute("data-page"));
   expect(await pageOf(en)).toBe(await pageOf(ar));
-  const a = (await en.boundingBox())!;
-  const b = (await ar.boundingBox())!;
-  expect(a.x + a.width).toBeLessThanOrEqual(b.x + 2);
-  expect(Math.abs(a.y - b.y)).toBeLessThan(4);
+  // Both boxes measured in one frame: the viewer smooth-scrolls to the highlight, so two separate
+  // boundingBox() calls can land at different scroll positions.
+  const [a, b] = await page.evaluate(() =>
+    ["en", "ar"].map((l) => {
+      const r = document
+        .querySelector(`[data-testid='hl-box'][data-lang='${l}']`)!
+        .getBoundingClientRect();
+      return { x: r.x, y: r.y, width: r.width };
+    }),
+  );
+  expect(a!.x + a!.width).toBeLessThanOrEqual(b!.x + 2);
+  expect(Math.abs(a!.y - b!.y)).toBeLessThan(4);
   // They are the two wordings of the renewal clause: 60 days in English, 90 (تسعين) in Arabic.
   const docId = new URL(page.url()).pathname.split("/").pop();
   const doc = (await (await page.request.get(`/api/documents/${docId}`)).json()) as {
@@ -163,7 +171,7 @@ test("Al-Waha (scan) shows the page image and the text panel, with the clause hi
   await page.getByTestId("doc-row").filter({ hasText: "scanned" }).click();
   await expect(page.getByTestId("text-panel")).toBeVisible();
   await expect(page.locator(".pdfcol[data-state='ready']")).toBeVisible({ timeout: 20_000 });
-  await page.getByTestId("field-notice_days").click();
+  await page.getByTestId("field-notice_days").locator(".el").click();
   await expect(page.locator("[data-testid='text-panel'] .cl.hl")).toHaveCount(1);
   await expect(page.locator("[data-testid='text-panel'] .cl.hl")).toContainText("60");
   await expect(page.getByTestId("hl-box").first()).toBeVisible();

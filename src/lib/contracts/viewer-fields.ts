@@ -1,6 +1,7 @@
 // The viewer's Extracted tab: groups and rows exactly as the prototype's extracted() (app.js), built from
 // the contract's current extracted_fields rows. Every row keeps the clause(s) it came from, so clicking it
 // can highlight the source; a field in conflict points at both the Arabic and the English clause.
+import { getField, isFieldKey, type FieldType } from "../fields";
 import { formatDate, formatMoney } from "../format";
 import { optOutDate } from "./status";
 import type { Trust } from "./labels";
@@ -34,10 +35,54 @@ export interface ViewerField {
   /** The clauses to highlight; the first one decides the document to show. */
   clauseIds: string[];
   documentId: string | null;
-  /** Field rows behind this value (for T9's verify / resolve actions). */
+  /** Field rows behind this value (for verify / resolve). */
   fieldIds: string[];
+  /** The same rows with what the Edit form needs: registry label and type, and the current value. */
+  rows: EditableRow[];
+  /** For a conflict: the id shared by the Arabic and English values (POST /api/conflicts/:group/resolve). */
+  conflictGroup: string | null;
   /** For a conflict: the contract's language clause ("Arabic prevails"), when it has one. */
   prevailing: string | null;
+}
+
+export interface EditableRow {
+  id: string;
+  fieldKey: string;
+  label: string;
+  type: FieldType;
+  trust: Trust;
+  /** The value as an input holds it: ISO date, number, "true"/"false", or text. */
+  input: string;
+}
+
+// Edit-form labels where two rows of one viewer field share a registry label.
+const EDIT_LABEL: Record<string, string> = {
+  break_option_from: "From",
+  break_option_to: "To",
+  price_increase_pct: "Increase",
+  price_increase_cap_pct: "Cap",
+  guarantee_amount: "Amount",
+  guarantee_expiry: "Until",
+  annual_value: "A year",
+  total_value: "Total",
+};
+
+function editableRow(r: FieldRow): EditableRow {
+  const def = isFieldKey(r.fieldKey) ? getField(r.fieldKey) : null;
+  const type = def?.type ?? "text";
+  const input =
+    type === "date"
+      ? (r.valueDate ?? "")
+      : type === "num"
+        ? (r.valueNum ?? "")
+        : type === "bool"
+          ? r.valueBool == null
+            ? ""
+            : String(r.valueBool)
+          : (r.valueText ?? "");
+  const unit = def?.unit ? ` (${def.unit})` : "";
+  const label = (EDIT_LABEL[r.fieldKey] ?? def?.label ?? r.fieldKey) + unit;
+  return { id: r.id, fieldKey: r.fieldKey, label, type, trust: r.trust, input };
 }
 
 export interface ViewerGroup {
@@ -91,6 +136,8 @@ export function buildViewerGroups(rows: FieldRow[], ctx: ViewerContext): ViewerG
       clauseIds,
       documentId: src.find((r) => r.clauseId)?.documentId ?? null,
       fieldIds: src.map((r) => r.id),
+      rows: src.map(editableRow),
+      conflictGroup: conflict?.conflictGroup ?? null,
       prevailing: conflict ? prevailingLine(lang) : null,
     };
   };

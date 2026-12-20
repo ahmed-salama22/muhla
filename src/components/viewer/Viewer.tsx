@@ -9,7 +9,8 @@ import type { Word } from "@/lib/pdf/text-layer";
 import { pagesLabel } from "../contracts/ContractsTable";
 import { NOT_YET } from "../ToastButton";
 import { useShell } from "../shell/ShellContext";
-import { ExtractedPane } from "./ExtractedPane";
+import { ExtractedPane, type FieldAction } from "./ExtractedPane";
+import { runFieldAction } from "./field-actions";
 import { PdfPages } from "./PdfPages";
 import { TextPanel } from "./TextPanel";
 
@@ -23,7 +24,7 @@ const ASK_CHIPS = [
 // document on the left (pdf.js pages, or the page image plus a text panel for scans) and the
 // Extracted / Ask tabs on the right. Route: /documents/[id]?clause=<id>.
 export function Viewer({
-  contract,
+  contract: initialContract,
   initialDoc,
   initialHighlight,
   orgName,
@@ -39,6 +40,20 @@ export function Viewer({
   const [highlight, setHighlight] = useState<string[]>(initialHighlight);
   const [tab, setTab] = useState<"extracted" | "ask">("extracted");
   const [loading, setLoading] = useState(false);
+  const [contract, setContract] = useState(initialContract);
+  const [busy, setBusy] = useState(false);
+
+  // Verify / edit / resolve, then reload the contract so values, badges and the opt-out date update.
+  async function onAction(a: FieldAction): Promise<boolean> {
+    if (!contract || busy) return false;
+    setBusy(true);
+    const r = await runFieldAction(a, contract.groups);
+    const res = await fetch(`/api/contracts/${contract.contract.id}`).catch(() => null);
+    if (res?.ok) setContract((await res.json()) as ContractDetail);
+    setBusy(false);
+    shell.toast(r.toast);
+    return r.ok;
+  }
 
   const d = doc.document;
   const vendor = contract?.vendor.name ?? "Pending review";
@@ -151,8 +166,11 @@ export function Viewer({
                 <ExtractedPane
                   groups={contract.groups}
                   obligations={contract.obligations}
+                  audit={contract.audit}
+                  busy={busy}
                   onField={onField}
                   onClause={onClause}
+                  onAction={onAction}
                 />
               ) : (
                 <p className="muted">

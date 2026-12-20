@@ -3,6 +3,7 @@
 import { eq, sql } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { schema } from "../db/client";
+import { recomputeContract } from "../dates/recompute";
 import type { SeedPlan } from "./build";
 
 // Works with postgres-js (app, CLI) and PGlite (tests).
@@ -55,5 +56,7 @@ export async function writeSeed(db: AnyDb, plan: SeedPlan): Promise<void> {
     await insertAll(tx, schema.reports, plan.reports);
     await insertAll(tx, schema.integrations, plan.integrations);
     await insertAll(tx, schema.reminderRules, plan.reminderRules);
+    // Calculated events, the same code that runs after every change to a value (T9).
+    for (const c of plan.contracts) await recomputeContract(tx, plan.org.id!, c.id!);
   });
 }

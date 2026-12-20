@@ -52,7 +52,7 @@ test("screens: contracts (sample portfolio) and the viewer on Hayat's notice con
   await page.screenshot({ path: `${OUT}contracts-app.png` });
   await page.getByTestId("doc-row").first().click();
   await expect(page.locator(".pdfcol[data-state='ready']")).toBeVisible({ timeout: 20_000 });
-  await page.getByTestId("field-notice_days").click();
+  await page.getByTestId("field-notice_days").locator(".el").click();
   await page.waitForTimeout(800); // smooth scroll to the highlight
   await page.screenshot({ path: `${OUT}viewer-app.png` });
 });

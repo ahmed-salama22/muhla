@@ -3,6 +3,7 @@
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { getDb, schema } from "../db/client";
 import { formatDate } from "../format";
+import type { AuditEntry } from "./audit";
 import { docKindLabel, sourceLabel, type Trust } from "./labels";
 import { buildViewerGroups, type FieldRow, type ViewerGroup } from "./viewer-fields";
 
@@ -37,7 +38,7 @@ export interface ContractDetail {
   groups: ViewerGroup[];
   obligations: ViewerObligation[];
   events: { type: string; date: string; label: string }[];
-  audit: { action: string; at: string; note: string | null }[];
+  audit: AuditEntry[];
 }
 
 export async function getContractDetail(
@@ -131,8 +132,10 @@ export async function getContractDetail(
         action: schema.auditLog.action,
         at: schema.auditLog.createdAt,
         note: schema.auditLog.note,
+        user: schema.users.name,
       })
       .from(schema.auditLog)
+      .leftJoin(schema.users, eq(schema.users.id, schema.auditLog.userId))
       .where(and(eq(schema.auditLog.orgId, orgId), eq(schema.auditLog.contractId, id)))
       .orderBy(desc(schema.auditLog.createdAt))
       .limit(5),
@@ -173,6 +176,7 @@ export async function getContractDetail(
       action: a.action,
       at: a.at.toISOString(),
       note: a.note,
+      user: a.user,
     })),
   };
 }
