@@ -86,6 +86,23 @@ test("Reset demo data asks to confirm first", async ({ page }) => {
   await expect(page.locator(".modal.on")).toHaveCount(0);
 });
 
+// T4: the confirm modal re-seeds through POST /api/demo/reset (uses the real database; leaves it seeded).
+test("Reset to sample portfolio re-seeds the demo data", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto("/");
+  await page.getByTestId("user-block").click();
+  await page.getByRole("menuitem", { name: "Reset demo data" }).click();
+  const done = page.waitForResponse((r) => r.url().endsWith("/api/demo/reset"), {
+    timeout: 80_000,
+  });
+  await page
+    .locator(".modal.on")
+    .getByRole("button", { name: /Reset to sample/ })
+    .click();
+  expect((await done).status()).toBe(200);
+  await expect(page.getByText("Demo data reset to the sample portfolio")).toBeVisible();
+});
+
 test("Assistant toggles its panel; Upload shows a toast", async ({ page }) => {
   await page.goto("/contracts");
   const nav = page.getByRole("navigation", { name: "Main" });

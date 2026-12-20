@@ -58,7 +58,7 @@ export function UserMenu({ role, onClose }: { role: Role; onClose: () => void })
   );
 }
 
-// "Re-runs the seed; confirms first" (01 §3). Calls POST /api/demo/reset {mode}, which T4 builds.
+// "Re-runs the seed; confirms first" (01 §3). Calls POST /api/demo/reset {mode} (T4).
 function ResetDemoModal() {
   const shell = useShell();
   const router = useRouter();
@@ -74,7 +74,7 @@ function ResetDemoModal() {
     setBusy(false);
     shell.closeAll();
     if (!res || !res.ok) {
-      shell.toast("Reset is not available yet");
+      shell.toast("Reset failed. Try again, or run npm run db:seed");
       return;
     }
     router.refresh();

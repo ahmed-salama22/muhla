@@ -1,0 +1,43 @@
+// Supabase Storage for contract files. Server-side only: the secret key never reaches the browser.
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
+let client: SupabaseClient | undefined;
+
+function supabase(): SupabaseClient {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) {
+    throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set (see .env.example).");
+  }
+  client ??= createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  return client;
+}
+
+export function bucketName(): string {
+  return process.env.SUPABASE_BUCKET || "contracts";
+}
+
+/** Create the private bucket if it does not exist yet. */
+export async function ensureBucket(): Promise<void> {
+  const sb = supabase();
+  const { data } = await sb.storage.getBucket(bucketName());
+  if (data) return;
+  const { error } = await sb.storage.createBucket(bucketName(), { public: false });
+  if (error && !/already exists/i.test(error.message)) {
+    throw new Error(`Storage: could not create bucket "${bucketName()}": ${error.message}`);
+  }
+}
+
+export async function putFile(key: string, bytes: Uint8Array, mime: string): Promise<void> {
+  const { error } = await supabase()
+    .storage.from(bucketName())
+    .upload(key, bytes, { contentType: mime, upsert: true });
+  if (error) throw new Error(`Storage: upload of ${key} failed: ${error.message}`);
+}
+
+export async function getFile(key: string): Promise<Uint8Array> {
+  const { data, error } = await supabase().storage.from(bucketName()).download(key);
+  if (error || !data)
+    throw new Error(`Storage: ${key} not found${error ? `: ${error.message}` : ""}`);
+  return new Uint8Array(await data.arrayBuffer());
+}
