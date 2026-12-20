@@ -5,3 +5,7 @@ samples/out
 docs
 db
 package-lock.json
+
+# Ported verbatim from prototype/ (08-DESIGN rule 1); keep byte-identical
+src/app/globals.css
+src/styles/ds-tokens.css
