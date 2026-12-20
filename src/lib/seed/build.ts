@@ -619,6 +619,8 @@ export async function buildSeedPlan(opts: SeedOptions): Promise<SeedPlan> {
       ownerRole: c.ownerRole,
       source,
       slug: c.slug,
+      // One second apart in the sample's order, so same-day events list in the prototype's order.
+      createdAt: new Date(Date.parse(`${opts.today}T08:00:00Z`) + plan.contracts.length * 1000),
     });
 
     const lang = c.fields.contract_language?.value;

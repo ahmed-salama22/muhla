@@ -9,7 +9,6 @@ const PROTO = new URL("../../prototype/index.html", import.meta.url).href;
 const OUT = fileURLToPath(new URL("../screens/", import.meta.url));
 const PAGES: [name: string, protoKey: string, path: string][] = [
   ["home", "home", "/"],
-  ["renewals", "renewals", "/renewals"],
   ["saved", "saved", "/saved"],
 ];
 
@@ -56,6 +55,36 @@ test("screens: contracts (sample portfolio) and the viewer on Hayat's notice con
   await page.getByTestId("field-notice_days").locator(".el").click();
   await page.waitForTimeout(800); // smooth scroll to the highlight
   await page.screenshot({ path: `${OUT}viewer-app.png` });
+});
+
+test("screens: renewals calendar and timeline (sample portfolio), drawer and reminder rules", async ({
+  page,
+}) => {
+  for (const year of ["2027", "2026"]) {
+    for (const view of ["calendar", "timeline"] as const) {
+      await page.goto(PROTO);
+      await page.locator('.mainnav [data-act="nav"][data-arg="renewals"]').click();
+      await page.locator("#year").selectOption(year);
+      if (view === "timeline")
+        await page.locator('[data-act="renView"][data-arg="timeline"]').click();
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator("#frame").screenshot({ path: `${OUT}renewals-${view}-${year}-proto.png` });
+
+      await page.goto("/renewals");
+      await page.getByLabel("Year").selectOption(year);
+      if (view === "timeline") await page.getByRole("button", { name: "Timeline" }).click();
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: `${OUT}renewals-${view}-${year}-app.png` });
+    }
+  }
+  await page.getByTestId("summary-chip").first().click();
+  await expect(page.getByTestId("event-drawer")).toBeVisible();
+  await page.waitForTimeout(300); // drawer slide-in
+  await page.screenshot({ path: `${OUT}renewals-drawer-app.png` });
+  await page.getByRole("button", { name: "Edit reminder rules" }).click();
+  await expect(page.getByTestId("rules-modal")).toBeVisible();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${OUT}renewals-rules-app.png` });
 });
 
 test("screens: collapsed nav", async ({ page }) => {

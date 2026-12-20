@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { auditLine } from "@/lib/contracts/audit";
 import { buildViewerGroups, type FieldRow } from "@/lib/contracts/viewer-fields";
 import { schema } from "@/lib/db/client";
-import { deriveEvents, type EventField } from "@/lib/dates/recompute";
+import { computeEvents, type EventField } from "@/lib/dates/engine";
 import {
   editField,
   resolveConflict,
@@ -19,6 +19,7 @@ import {
 import { buildSeedPlan } from "@/lib/seed/build";
 import { SAMPLES_OUT, readLocalBoxes, readLocalFile } from "@/lib/seed/local";
 import { writeSeed, type AnyDb } from "@/lib/seed/run";
+import { createRule, deleteRule } from "@/lib/renewals/rules";
 
 // T9: verify / edit / resolve on the golden seed (PGlite), with audit rows and recomputed events.
 const F = schema.extractedFields;
@@ -34,27 +35,31 @@ const ev = (p: Partial<EventField> & Pick<EventField, "fieldKey">): EventField =
   ...p,
 });
 
-describe("deriveEvents (pure)", () => {
+describe("computeEvents (pure, field rules)", () => {
   const hayat = (notices: EventField[]) => [
     ev({ fieldKey: "end_date", valueDate: "2027-03-31" }),
     ev({ fieldKey: "auto_renew", valueBool: true }),
     ...notices,
   ];
   it("in conflict, the opt-out uses the larger notice (the earlier date)", () => {
-    const out = deriveEvents(
+    const out = computeEvents(
       hayat([
         ev({ fieldKey: "notice_days", lang: "ar", valueNum: "90", trust: "conflict" }),
         ev({ fieldKey: "notice_days", lang: "en", valueNum: "60", trust: "conflict" }),
       ]),
+      [],
       "Facility management",
+      "2026-12-20",
     );
     const oo = out.find((e) => e.type === "optout")!;
     expect(oo.date).toBe("2026-12-31");
-    expect(oo.basis).toContain("notice in conflict");
+    expect(oo.basis).toContain(
+      "Arabic 90 vs English 60 — using the earlier deadline until resolved",
+    );
     expect(out.find((e) => e.type === "renewal")?.date).toBe("2027-03-31");
   });
   it("English prevails → 60 days → 30 Jan 2027, with the reason in the basis", () => {
-    const out = deriveEvents(
+    const out = computeEvents(
       hayat([
         ev({
           fieldKey: "notice_days",
@@ -63,20 +68,24 @@ describe("deriveEvents (pure)", () => {
           trustReason: "Resolved: English prevails",
         }),
       ]),
+      [],
       "Facility management",
+      "2026-12-20",
     );
     const oo = out.find((e) => e.type === "optout")!;
     expect(oo.date).toBe("2027-01-30");
     expect(oo.basis).toBe("End 31 Mar 2027 − 60 days notice (English prevails)");
   });
   it("no auto-renewal: an end (or policy end) event, no opt-out; not-found values are ignored", () => {
-    const out = deriveEvents(
+    const out = computeEvents(
       [
         ev({ fieldKey: "end_date", valueDate: "2027-06-30" }),
         ev({ fieldKey: "auto_renew", valueBool: false }),
         ev({ fieldKey: "guarantee_expiry", valueDate: "2027-01-15", trust: "not_found" }),
       ],
+      [],
       "Insurance policy",
+      "2026-12-20",
     );
     expect(out).toHaveLength(1);
     expect(out[0]).toMatchObject({ type: "expiry", label: "Policy ends", date: "2027-06-30" });
@@ -149,6 +158,57 @@ describe.skipIf(!existsSync(SAMPLES_OUT))("field actions on the golden seed", ()
     expect(fleet.find((e) => e.type === "guarantee_expiry")?.date).toBe("2027-01-15");
     const all = await db.select({ c: E.contractId }).from(E);
     expect(new Set(all.map((r) => r.c)).size).toBe(11);
+  });
+
+  it("the seed plans simulated reminders from the prototype's rules (T10)", async () => {
+    const rows = await db
+      .select({
+        status: schema.reminders.status,
+        sendOn: schema.reminders.sendOn,
+        type: E.type,
+        c: E.contractId,
+      })
+      .from(schema.reminders)
+      .innerJoin(E, eq(E.id, schema.reminders.eventId));
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every((r) => r.status === "simulated")).toBe(true);
+    // Hayat's opt-out (31 Dec 2026): 90 days before by Slack, 30 days before by Email.
+    const hayat = rows
+      .filter((r) => r.c === ids.hayat && r.type === "optout")
+      .map((r) => r.sendOn)
+      .sort();
+    expect(hayat).toEqual(["2026-10-02", "2026-12-01"]);
+    // Every event type the engine makes is stored, decision windows and open obligations included.
+    const types = new Set((await db.select({ t: E.type }).from(E)).map((r) => r.t));
+    for (const t of [
+      "optout",
+      "decision_window",
+      "renewal",
+      "expiry",
+      "option_opens",
+      "option_closes",
+      "guarantee_expiry",
+      "obligation",
+    ])
+      expect(types.has(t as never)).toBe(true);
+  });
+
+  it("a new reminder rule plans simulated reminders; deleting it removes them (other orgs refused)", async () => {
+    const { rule, planned } = await createRule(db, actor.orgId, {
+      days_before: 60,
+      event_kind: "opt-out deadline",
+      scope: "All contracts",
+      notify: "Contract owner",
+      channel: "Slack",
+    });
+    expect(planned).toBe(6); // one per opt-out deadline in the sample portfolio
+    const mine = () =>
+      db.select().from(schema.reminders).where(eq(schema.reminders.ruleId, rule.id));
+    const hayatOptOut = (await events("hayat")).find((e) => e.type === "optout")!;
+    expect((await mine()).find((r) => r.eventId === hayatOptOut.id)?.sendOn).toBe("2026-11-01");
+    expect(await deleteRule(db, crypto.randomUUID(), rule.id)).toBe(false);
+    expect(await deleteRule(db, actor.orgId, rule.id)).toBe(true);
+    expect(await mine()).toHaveLength(0);
   });
 
   it("verify refuses a value in conflict and an unknown or other-org id", async () => {

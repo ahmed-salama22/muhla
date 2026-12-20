@@ -1,125 +1,58 @@
-// Rebuilds a contract's calculated events (contract_events) from its current extracted fields.
-// Runs after every change to a value (verify, edit, resolve) and at the end of the seed, so the events
-// never drift from the values. Plain code (CLAUDE.md "AI reads; code decides").
-//
-// T9 scope: the key dates the viewer and Contracts table already use (opt-out, renewal or end, break
-// option, guarantee). T10 replaces deriveEvents() with the full engine (decision windows, obligations,
-// 05 §8) and keeps recomputeContract() as the entry point.
-import { and, eq, isNull } from "drizzle-orm";
+// Rebuilds a contract's calculated events (contract_events) and its simulated reminders from its current
+// extracted fields and obligations. Runs after every change to a value (verify, edit, resolve), after an
+// upload's Check step and at the end of the seed, so events never drift from the values (05 §8).
+// The rules live in engine.ts (pure) and reminders.ts (pure); this file only reads and writes rows.
+import { and, eq, sql } from "drizzle-orm";
 import { schema } from "../db/client";
 import type { AnyDb } from "../seed/run";
-import { formatDate } from "../format";
-import { optOutDate } from "../contracts/status";
+import { getToday } from "./today";
+import { computeEvents, type DerivedEvent } from "./engine";
+import { plannedReminders, type RuleLike, type ScopeContract } from "./reminders";
 
-export interface EventField {
-  id: string;
-  fieldKey: string;
-  lang: string | null;
-  valueNum: string | null;
-  valueDate: string | null;
-  valueBool: boolean | null;
-  trust: string;
-  trustReason: string | null;
+export type { DerivedEvent, EventField, EventType } from "./engine";
+
+/** Department and value of a contract, for a rule's "Applies to". */
+async function scopeOf(tx: AnyDb, orgId: string, contractIds: string[]) {
+  if (!contractIds.length) return new Map<string, ScopeContract>();
+  const rows = (await tx.execute(sql`
+    select contract_id, department, coalesce(annual_value, total_value) as value
+      from v_contract_terms
+     where org_id = ${orgId} and contract_id in (${sql.join(
+       contractIds.map((id) => sql`${id}::uuid`),
+       sql`, `,
+     )})`)) as unknown as {
+    contract_id: string;
+    department: string | null;
+    value: string | null;
+  }[];
+  const list = Array.isArray(rows) ? rows : ((rows as { rows: typeof rows }).rows ?? []);
+  return new Map(
+    list.map((r) => [
+      r.contract_id,
+      { department: r.department, value: r.value == null ? null : Number(r.value) },
+    ]),
+  );
 }
 
-export type EventType = (typeof schema.eventType.enumValues)[number];
-
-export interface DerivedEvent {
-  type: EventType;
-  date: string;
-  endDate: string | null;
-  label: string;
-  basis: string;
-  sourceFieldIds: string[];
+async function activeRules(tx: AnyDb, orgId: string): Promise<RuleLike[]> {
+  return tx
+    .select({
+      id: schema.reminderRules.id,
+      daysBefore: schema.reminderRules.daysBefore,
+      eventKind: schema.reminderRules.eventKind,
+      scope: schema.reminderRules.scope,
+      active: schema.reminderRules.active,
+    })
+    .from(schema.reminderRules)
+    .where(and(eq(schema.reminderRules.orgId, orgId), eq(schema.reminderRules.active, true)));
 }
 
-const usable = (r: EventField | undefined) => (r && r.trust !== "not_found" ? r : undefined);
-
-/** The contract's key-date events, from its current fields. Pure. */
-export function deriveEvents(rows: EventField[], contractType: string): DerivedEvent[] {
-  const pick = (key: string) => {
-    const list = rows.filter((r) => r.fieldKey === key && r.trust !== "not_found");
-    return list.find((r) => r.lang === "en") ?? list[0];
-  };
-  const out: DerivedEvent[] = [];
-  const end = usable(pick("end_date"));
-  const autoRenew = usable(pick("auto_renew"));
-  const notices = rows.filter((r) => r.fieldKey === "notice_days" && r.trust !== "not_found");
-  const noticeDays = notices.length
-    ? Math.max(...notices.map((r) => Number(r.valueNum ?? 0)))
-    : null;
-  const inConflict = notices.some((r) => r.trust === "conflict");
-
-  const oo = optOutDate({
-    autoRenew: autoRenew?.valueBool ?? null,
-    noticeDays,
-    endDate: end?.valueDate ?? null,
-  });
-  if (oo && end) {
-    const resolved = notices.find((r) => /prevails/.test(r.trustReason ?? ""))?.trustReason;
-    const why = inConflict
-      ? ` (notice in conflict: the larger value, ${noticeDays} days, is used)`
-      : resolved
-        ? ` (${resolved.replace(/^Resolved: /, "")})`
-        : "";
-    out.push({
-      type: "optout",
-      date: oo,
-      endDate: null,
-      label: "Opt-out deadline",
-      basis: `End ${formatDate(end.valueDate)} − ${noticeDays} days notice${why}`,
-      sourceFieldIds: [end.id, ...(autoRenew ? [autoRenew.id] : []), ...notices.map((r) => r.id)],
-    });
-  }
-  if (end?.valueDate) {
-    const renews = !!autoRenew?.valueBool;
-    out.push({
-      type: renews ? "renewal" : "expiry",
-      date: end.valueDate,
-      endDate: null,
-      label: renews ? "Renews" : contractType === "Insurance policy" ? "Policy ends" : "Ends",
-      basis: `End date ${formatDate(end.valueDate)}`,
-      sourceFieldIds: [end.id, ...(autoRenew ? [autoRenew.id] : [])],
-    });
-  }
-  const bFrom = usable(pick("break_option_from"));
-  const bTo = usable(pick("break_option_to"));
-  if (bFrom?.valueDate)
-    out.push({
-      type: "option_opens",
-      date: bFrom.valueDate,
-      endDate: bTo?.valueDate ?? null,
-      label: "Break option opens",
-      basis: `Break option from ${formatDate(bFrom.valueDate)}`,
-      sourceFieldIds: [bFrom.id],
-    });
-  if (bTo?.valueDate)
-    out.push({
-      type: "option_closes",
-      date: bTo.valueDate,
-      endDate: null,
-      label: "Break option closes",
-      basis: `Break option until ${formatDate(bTo.valueDate)}`,
-      sourceFieldIds: [bTo.id],
-    });
-  const gExp = usable(pick("guarantee_expiry"));
-  if (gExp?.valueDate)
-    out.push({
-      type: "guarantee_expiry",
-      date: gExp.valueDate,
-      endDate: null,
-      label: "Guarantee expires",
-      basis: `Guarantee valid until ${formatDate(gExp.valueDate)}`,
-      sourceFieldIds: [gExp.id],
-    });
-  return out.sort((a, b) => a.date.localeCompare(b.date));
-}
-
-/** Delete and rebuild the contract's field-based events (obligation events are left alone). */
+/** Delete and rebuild the contract's events (deleting them also removes their reminders), then its reminders. */
 export async function recomputeContract(
   tx: AnyDb,
   orgId: string,
   contractId: string,
+  today: string = getToday(),
 ): Promise<DerivedEvent[]> {
   const [contract] = await tx
     .select({ type: schema.contracts.type })
@@ -127,36 +60,67 @@ export async function recomputeContract(
     .where(and(eq(schema.contracts.orgId, orgId), eq(schema.contracts.id, contractId)))
     .limit(1);
   if (!contract) return [];
-  const rows = await tx
-    .select({
-      id: schema.extractedFields.id,
-      fieldKey: schema.extractedFields.fieldKey,
-      lang: schema.extractedFields.lang,
-      valueNum: schema.extractedFields.valueNum,
-      valueDate: schema.extractedFields.valueDate,
-      valueBool: schema.extractedFields.valueBool,
-      trust: schema.extractedFields.trust,
-      trustReason: schema.extractedFields.trustReason,
-    })
-    .from(schema.extractedFields)
-    .where(
-      and(
-        eq(schema.extractedFields.orgId, orgId),
-        eq(schema.extractedFields.contractId, contractId),
-        eq(schema.extractedFields.isCurrent, true),
-      ),
-    );
-  const events = deriveEvents(rows, contract.type);
-  await tx
-    .delete(schema.contractEvents)
-    .where(
-      and(
-        eq(schema.contractEvents.orgId, orgId),
-        eq(schema.contractEvents.contractId, contractId),
-        isNull(schema.contractEvents.obligationId),
-      ),
-    );
-  if (events.length)
-    await tx.insert(schema.contractEvents).values(events.map((e) => ({ ...e, orgId, contractId })));
+  const F = schema.extractedFields;
+  const O = schema.obligations;
+  const [fields, obligations] = await Promise.all([
+    tx
+      .select({
+        id: F.id,
+        fieldKey: F.fieldKey,
+        lang: F.lang,
+        valueNum: F.valueNum,
+        valueDate: F.valueDate,
+        valueBool: F.valueBool,
+        trust: F.trust,
+        trustReason: F.trustReason,
+      })
+      .from(F)
+      .where(and(eq(F.orgId, orgId), eq(F.contractId, contractId), eq(F.isCurrent, true))),
+    tx
+      .select({ id: O.id, title: O.title, dueDate: O.dueDate, doneAt: O.doneAt })
+      .from(O)
+      .where(and(eq(O.orgId, orgId), eq(O.contractId, contractId))),
+  ]);
+  const events = computeEvents(fields, obligations, contract.type, today);
+
+  const E = schema.contractEvents;
+  await tx.delete(E).where(and(eq(E.orgId, orgId), eq(E.contractId, contractId)));
+  if (!events.length) return events;
+  const inserted = await tx
+    .insert(E)
+    .values(events.map((e) => ({ ...e, orgId, contractId })))
+    .returning({ id: E.id, type: E.type, date: E.date });
+
+  const [rules, scopes] = await Promise.all([
+    activeRules(tx, orgId),
+    scopeOf(tx, orgId, [contractId]),
+  ]);
+  const planned = plannedReminders(
+    rules,
+    inserted,
+    scopes.get(contractId) ?? { department: null, value: null },
+  );
+  if (planned.length)
+    await tx
+      .insert(schema.reminders)
+      .values(planned.map((r) => ({ ...r, orgId, status: "simulated" })));
   return events;
+}
+
+/** Simulated reminders for one (new) rule across every event in the org. Returns how many were planned. */
+export async function remindersForRule(tx: AnyDb, orgId: string, rule: RuleLike): Promise<number> {
+  const E = schema.contractEvents;
+  const events = await tx
+    .select({ id: E.id, type: E.type, date: E.date, contractId: E.contractId })
+    .from(E)
+    .where(eq(E.orgId, orgId));
+  const scopes = await scopeOf(tx, orgId, [...new Set(events.map((e) => e.contractId))]);
+  const planned = events.flatMap((e) =>
+    plannedReminders([rule], [e], scopes.get(e.contractId) ?? { department: null, value: null }),
+  );
+  if (planned.length)
+    await tx
+      .insert(schema.reminders)
+      .values(planned.map((r) => ({ ...r, orgId, status: "simulated" })));
+  return planned.length;
 }
