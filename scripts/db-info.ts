@@ -18,6 +18,9 @@ try {
   );
   console.log(rels.map((r) => `  ${r.kind.padEnd(5)} ${r.relname}`).join("\n") || "  (empty)");
   console.log(`drizzle migrations table: ${migrations[0]?.n ? "present" : "absent"}`);
+  const scratch = await sql<{ n: number }[]>`
+    select count(*)::int as n from pg_namespace where nspname = 'mohla_schema_check'`;
+  console.log(`db:check scratch schema left behind: ${scratch[0]?.n ? "yes" : "no"}`);
 } finally {
   await sql.end();
 }
