@@ -37,3 +37,18 @@ Started 20 Dec 2026. Coordinator: Claude Code (Opus 5.5), one fresh sub-agent pe
 - **Decisions:** fixed-term end shown as "Contract ends" (prototype) rather than "Expiry" (05 §8); "Bank guarantee expires" label (prototype); obligation status derived from today at read time; reminders planned for every matching event even if the send date has passed; rule changes not audited; the seed spaces contract `created_at` 1 s apart to reproduce the prototype's ordering; rules form layout fixed so Channel is visible (the prototype pushes it out of the modal).
 - **Left for T12:** "Ask a follow-up" doesn't pre-fill the question; the drawer's "Renewal brief" shows "Not available yet".
 - **For the person:** nothing. The shared Supabase DB was re-seeded with `db:seed` (AI history kept).
+
+## T12 — Renewal brief + cite check ✅
+
+- **Commits:** `a96f231` feat(assistant), `9939926` docs. On origin/main.
+- **Coordinator verification:** typecheck, lint, test (235/235), build pass; live URL returns 200. The fixture-replay header (`x-mohla-ai-fixture`) only accepts `[a-z0-9-]` names and is ignored in production.
+- **Done-when:**
+  - Hayat brief matches the prototype's sections and facts word for word (one live call; a unit test locks the text before and after Resolve); every citation chip opens its clause ✅
+  - Forced fake citation dropped (`tests/brief.test.ts`, 15 tests) ✅
+  - Flow A end to end, with a recorded response by default and `LIVE_AI=1` for live ✅. Flow B also checks the drawer's Renewal brief.
+  - API key unset → facts still render, Suggested ask shows "AI unavailable: …", no crash ✅
+  - Production check: Hayat brief generated on https://mohla-three.vercel.app, 7 citation chips, none dropped, chip 1 opens clause 3.2.
+- **Tests:** 235 unit. e2e 27 passed + 1 skipped (upload-live).
+- **Spend:** +$0.0166 (3 live briefs; 2 no-key calls at $0). Running total **$0.3473**.
+- **Decisions:** facts are computed in code and the AI writes only the Suggested ask; on AI failure only that section is replaced; the ask may cite only clauses the facts cite; small wording differences from the prototype for non-Hayat contracts ("No playbook issues found.", acronyms upper case); free chat replies "Simulated in this slice"; no cache for briefs (~$0.005 per click; T16 adds rate limits).
+- **For the person:** nothing.
