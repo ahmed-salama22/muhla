@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.vercel/
+out/
+coverage/
+playwright-report/
+test-results/
+tests/screens/
+samples/out/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.DS_Store
+*.log

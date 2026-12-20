@@ -1,0 +1,217 @@
+/* =============================================================
+   Lucidya Design System — Tokens
+   Sourced from DS Components UI 3.0 Figma file.
+   ============================================================= */
+
+/* ---- Webfonts ----
+   Figtree is loaded locally (brand-supplied TTFs in /fonts).
+   IBM Plex Sans Arabic + Inter are loaded from Google Fonts.
+   Font Awesome from CDN.
+*/
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css");
+
+/* Figtree — local brand TTFs. Note: Black (900) is intentionally omitted from
+   the variable scale — usage caps at 800 (ExtraBold) per the Figma file. */
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 300; font-display: swap; src: url("fonts/Figtree-Light.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-style: italic; font-weight: 300; font-display: swap; src: url("fonts/Figtree-LightItalic.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/Figtree-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/Figtree-Italic.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/Figtree-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-style: italic; font-weight: 500; font-display: swap; src: url("fonts/Figtree-MediumItalic.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/Figtree-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-style: italic; font-weight: 600; font-display: swap; src: url("fonts/Figtree-SemiBoldItalic.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/Figtree-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-style: italic; font-weight: 700; font-display: swap; src: url("fonts/Figtree-BoldItalic.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/Figtree-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-style: italic; font-weight: 800; font-display: swap; src: url("fonts/Figtree-ExtraBoldItalic.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 900; font-display: swap; src: url("fonts/Figtree-Black.ttf") format("truetype"); }
+@font-face { font-family: "Figtree"; font-style: italic; font-weight: 900; font-display: swap; src: url("fonts/Figtree-BlackItalic.ttf") format("truetype"); }
+
+:root {
+  /* ---- Brand ---- */
+  --lc-primary:        #456EB2;  /* rgb(69,110,178) — primary blue */
+  --lc-primary-hover:  #3E63A0;
+  --lc-primary-press:  #355488;
+  --lc-primary-soft:   rgba(69,110,178,0.08);
+  --lc-primary-ring:   rgba(69,110,178,0.16);
+  --lc-primary-deep:   #1F3B81;  /* rgb(31,59,129) — illustrations */
+  --lc-primary-ink:    #1A174F;  /* rgb(26,23,79) — deep text */
+
+  /* ---- Slate (neutrals) ---- */
+  --lc-slate-50:  #F8FAFC;
+  --lc-slate-100: #F1F5F9;
+  --lc-slate-200: #E2E8F0;
+  --lc-slate-300: #CBD5E1;
+  --lc-slate-400: #94A3B8;
+  --lc-slate-500: #64748B;
+  --lc-slate-600: #475569;
+  --lc-slate-700: #334155;
+  --lc-slate-800: #1E293B;
+  --lc-slate-900: #0F172A;
+  --lc-slate-950: #0F172A;
+
+  /* ---- Black-grey scale (used in dark surfaces & text) ---- */
+  --lc-ink-1f:   #1F1F1F;
+  --lc-ink-4d:   #4D4D4D;
+  --lc-ink-15:   #151515;
+  --lc-ink-17:   #171717;
+  --lc-ink-21:   #151515;
+
+  /* ---- Semantic — Error / Negative ---- */
+  --lc-error:        #E31B0C;
+  --lc-error-deep:   #CF0921;
+  --lc-error-fg:     #C92316;
+  --lc-error-bg:     #FFF5F5;
+  --lc-error-border: #FAC5C3;
+
+  /* ---- Semantic — Warning ---- */
+  --lc-warning:        #E27122;
+  --lc-warning-fg:     #B95711;
+  --lc-warning-bg:     #FEF7F2;
+  --lc-warning-border: #F8C7A1;
+
+  /* ---- Semantic — Success ---- */
+  --lc-success:        #3B873E;
+  --lc-success-fg:     #2C6E2F;
+  --lc-success-bg:     #F1F9F1;
+  --lc-success-border: #B8DDB9;
+
+  /* ---- Semantic — Info ---- */
+  --lc-info:        #1877F2;
+  --lc-info-soft:   #5692D7;
+  --lc-info-bg:     #E6F3FC;
+  --lc-info-border: #B6D9F4;
+
+  /* ---- Sentiment (social listening) ---- */
+  --lc-sentiment-positive: #3B873E;
+  --lc-sentiment-neutral:  #64748B;
+  --lc-sentiment-negative: #E31B0C;
+  --lc-sentiment-mixed:    #E27122;
+
+  /* ---- Highlight / accent ---- */
+  --lc-highlight: #FFDA2C;       /* yellow notification dot */
+
+  /* ---- Surface tokens ---- */
+  --lc-bg-app:     #F1F5F9;      /* showcase / app background */
+  --lc-bg-card:    #FFFFFF;
+  --lc-bg-canvas:  #F8FAFC;
+  --lc-bg-overlay: rgba(15,23,42,0.50);
+  --lc-bg-dark:    #0F172A;
+
+  /* ---- Foreground tokens ---- */
+  --lc-fg-1:    #0F172A;   /* titles, primary text */
+  --lc-fg-2:    #334155;   /* body */
+  --lc-fg-3:    #64748B;   /* secondary / labels */
+  --lc-fg-4:    #94A3B8;   /* placeholders / hints */
+  --lc-fg-on-primary: #FFFFFF;
+  --lc-fg-on-dark:    #FFFFFF;
+  --lc-fg-link:       #456EB2;
+
+  /* ---- Borders ---- */
+  --lc-border-1:    #E2E8F0;   /* default */
+  --lc-border-2:    #CBD5E1;   /* hover */
+  --lc-border-3:    #94A3B8;   /* divider strong */
+  --lc-border-focus: #456EB2;
+
+  /* ---- Type families ---- */
+  --lc-font-sans:    "Figtree", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --lc-font-arabic:  "IBM Plex Sans Arabic", "Figtree", system-ui, sans-serif;
+  --lc-font-display: "Figtree", system-ui, sans-serif;
+  --lc-font-mono:    "Inter", ui-monospace, "SF Mono", monospace;
+  --lc-font-icon:    "Font Awesome 6 Free", "Font Awesome 6 Brands";
+
+  /* ---- Type scale ---- */
+  --lc-fs-display:  72px;   /* hero */
+  --lc-fs-h1:       40px;
+  --lc-fs-h2:       30px;
+  --lc-fs-h3:       24px;
+  --lc-fs-h4:       20px;
+  --lc-fs-lg:       18px;
+  --lc-fs-md:       16px;
+  --lc-fs-base:     14px;   /* body default */
+  --lc-fs-sm:       12px;
+  --lc-fs-xs:       10px;
+  --lc-fs-icon:     14px;
+
+  /* ---- Line heights ---- */
+  --lc-lh-tight:   1.0;
+  --lc-lh-snug:    1.2;
+  --lc-lh-normal:  1.4;
+  --lc-lh-relaxed: 1.5;
+
+  /* ---- Letter spacing ---- */
+  --lc-tracking-display: -0.02em;
+  --lc-tracking-tight:   -0.01em;
+  --lc-tracking-normal:  0;
+
+  /* ---- Spacing (4-pt grid) ---- */
+  --lc-sp-1:  4px;
+  --lc-sp-2:  8px;
+  --lc-sp-3:  12px;
+  --lc-sp-4:  16px;
+  --lc-sp-5:  20px;
+  --lc-sp-6:  24px;
+  --lc-sp-7:  30px;
+  --lc-sp-8:  32px;
+  --lc-sp-10: 40px;
+  --lc-sp-12: 48px;
+  --lc-sp-15: 60px;
+  --lc-sp-16: 64px;
+  --lc-sp-24: 96px;
+  --lc-sp-25: 100px;
+
+  /* ---- Radii ---- */
+  --lc-radius-xs:   2px;
+  --lc-radius-sm:   4px;
+  --lc-radius:      6px;    /* buttons */
+  --lc-radius-md:   8px;    /* inputs */
+  --lc-radius-lg:   11px;   /* dark hero */
+  --lc-radius-xl:   16px;   /* cards */
+  --lc-radius-2xl:  32px;   /* showcase frame */
+  --lc-radius-pill: 9999px;
+
+  /* ---- Shadow / elevation ---- */
+  --lc-shadow-0: none;
+  --lc-shadow-1: 0 1px 2px rgba(0,0,0,0.05);
+  --lc-shadow-2: 0 2px 6px rgba(0,0,0,0.06);
+  --lc-shadow-3: 0 4px 12px rgba(0,0,0,0.08);
+  --lc-shadow-4: 0 8px 24px rgba(0,0,0,0.10);
+  --lc-shadow-focus: 0 0 0 4px var(--lc-primary-ring);
+
+  /* ---- Motion ---- */
+  --lc-ease:      cubic-bezier(0.4, 0, 0.2, 1);
+  --lc-dur-fast:  120ms;
+  --lc-dur:       180ms;
+  --lc-dur-slow:  240ms;
+
+  /* ---- Heights ---- */
+  --lc-h-input-sm:  32px;
+  --lc-h-input:     40px;
+  --lc-h-input-lg:  48px;
+  --lc-h-btn-sm:    36px;
+  --lc-h-btn:       40px;
+  --lc-h-row:       40px;
+  --lc-h-topbar:    56px;
+  --lc-w-sidebar:   240px;
+  --lc-w-sidebar-collapsed: 72px;
+}
+
+/* ---- Semantic typography ---- */
+html { font-family: var(--lc-font-sans); color: var(--lc-fg-1); -webkit-font-smoothing: antialiased; }
+[dir="rtl"], .lc-arabic { font-family: var(--lc-font-arabic); }
+
+.lc-display { font: 800 var(--lc-fs-display)/var(--lc-lh-tight) var(--lc-font-display); letter-spacing: var(--lc-tracking-display); }
+.lc-h1 { font: 700 var(--lc-fs-h1)/var(--lc-lh-snug) var(--lc-font-display); letter-spacing: var(--lc-tracking-tight); }
+.lc-h2 { font: 700 var(--lc-fs-h2)/var(--lc-lh-snug) var(--lc-font-display); letter-spacing: var(--lc-tracking-tight); }
+.lc-h3 { font: 600 var(--lc-fs-h3)/var(--lc-lh-snug) var(--lc-font-display); }
+.lc-h4 { font: 600 var(--lc-fs-h4)/var(--lc-lh-snug) var(--lc-font-display); }
+.lc-lg { font: 500 var(--lc-fs-lg)/var(--lc-lh-normal) var(--lc-font-sans); }
+.lc-md { font: 500 var(--lc-fs-md)/var(--lc-lh-normal) var(--lc-font-sans); }
+.lc-body, p { font: 400 var(--lc-fs-base)/var(--lc-lh-normal) var(--lc-font-sans); color: var(--lc-fg-2); }
+.lc-body-strong { font-weight: 500; }
+.lc-sm { font: 400 var(--lc-fs-sm)/var(--lc-lh-normal) var(--lc-font-sans); color: var(--lc-fg-3); }
+.lc-xs { font: 500 var(--lc-fs-xs)/var(--lc-lh-tight) var(--lc-font-sans); color: var(--lc-fg-3); }
+.lc-mono { font: 500 var(--lc-fs-sm)/var(--lc-lh-tight) var(--lc-font-mono); }
+.lc-link { color: var(--lc-fg-link); text-decoration: none; }
+.lc-link:hover { text-decoration: underline; }

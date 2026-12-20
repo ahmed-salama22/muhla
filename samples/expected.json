@@ -1,0 +1,1541 @@
+{
+  "note": "Ground truth for evals and the golden seed. Generated from prototype/data.js. Values in SAR, days, months, %. trust = what the seed and the viewer should show.",
+  "today": "2026-12-20",
+  "org": "Al-Mada Group",
+  "users": {
+    "legal": {
+      "name": "Reem Al-Harbi",
+      "initials": "RA",
+      "role": "Legal counsel",
+      "home": "home"
+    },
+    "procurement": {
+      "name": "Fahad Al-Qahtani",
+      "initials": "FQ",
+      "role": "Procurement manager",
+      "home": "home"
+    },
+    "executive": {
+      "name": "Khalid Al-Saud",
+      "initials": "KS",
+      "role": "CFO",
+      "home": "home"
+    }
+  },
+  "vendors": [
+    {
+      "id": "hayat",
+      "name": "Hayat Facilities Services",
+      "category": "Facilities",
+      "cr": "1010456789",
+      "city": "Riyadh",
+      "critical": false,
+      "contacts": [
+        {
+          "name": "Majed Hassan",
+          "role": "Account manager",
+          "email": "majed.hassan@hayatfm.sa",
+          "phone": "+966 55 410 2231"
+        },
+        {
+          "name": "Huda Al-Ghamdi",
+          "role": "Finance",
+          "email": "ar@hayatfm.sa",
+          "phone": "+966 11 465 0090"
+        }
+      ]
+    },
+    {
+      "id": "alwaha",
+      "name": "Al-Waha Security",
+      "category": "Facilities",
+      "cr": "1010223344",
+      "city": "Riyadh",
+      "critical": true,
+      "contacts": [
+        {
+          "name": "Turki Al-Mutairi",
+          "role": "Operations director",
+          "email": "turki@alwaha-sec.sa",
+          "phone": "+966 50 771 0045"
+        }
+      ]
+    },
+    {
+      "id": "rihla",
+      "name": "Rihla Cloud",
+      "category": "IT",
+      "cr": "1010998877",
+      "city": "Riyadh",
+      "critical": true,
+      "contacts": [
+        {
+          "name": "Sara Al-Dosari",
+          "role": "Customer success",
+          "email": "sara@rihla.cloud",
+          "phone": "+966 56 300 1188"
+        },
+        {
+          "name": "Legal team",
+          "role": "Contract notices",
+          "email": "legal@rihla.cloud",
+          "phone": ""
+        }
+      ]
+    },
+    {
+      "id": "burj",
+      "name": "Burj Tower Real Estate",
+      "category": "Real estate",
+      "cr": "1010112233",
+      "city": "Riyadh",
+      "critical": false,
+      "contacts": [
+        {
+          "name": "Nasser Al-Shehri",
+          "role": "Leasing manager",
+          "email": "leasing@burjtower.sa",
+          "phone": "+966 11 210 7700"
+        }
+      ]
+    },
+    {
+      "id": "fleet",
+      "name": "Saudi Fleet Logistics",
+      "category": "Logistics",
+      "cr": "2050334455",
+      "city": "Dammam",
+      "critical": false,
+      "contacts": [
+        {
+          "name": "Omar Bakr",
+          "role": "Key account",
+          "email": "omar.bakr@sfleet.sa",
+          "phone": "+966 54 909 1200"
+        }
+      ]
+    },
+    {
+      "id": "sehha",
+      "name": "Sehha Medical Insurance",
+      "category": "HR benefits",
+      "cr": "1010667788",
+      "city": "Riyadh",
+      "critical": false,
+      "contacts": [
+        {
+          "name": "Lama Al-Otaibi",
+          "role": "Corporate accounts",
+          "email": "corporate@sehha-ins.sa",
+          "phone": "+966 9200 12345"
+        }
+      ]
+    },
+    {
+      "id": "fajr",
+      "name": "Al-Fajr Catering",
+      "category": "Facilities",
+      "cr": "1010445566",
+      "city": "Riyadh",
+      "critical": false,
+      "contacts": [
+        {
+          "name": "Yousef Saleh",
+          "role": "Owner",
+          "email": "yousef@alfajr-catering.sa",
+          "phone": "+966 55 120 4455"
+        }
+      ]
+    },
+    {
+      "id": "nour",
+      "name": "Nour Telecom",
+      "category": "IT",
+      "cr": "1010556677",
+      "city": "Riyadh",
+      "critical": false,
+      "contacts": [
+        {
+          "name": "Rakan Al-Zahrani",
+          "role": "Enterprise sales",
+          "email": "rakan@nourtel.sa",
+          "phone": "+966 50 222 3011"
+        }
+      ]
+    },
+    {
+      "id": "tamkeen",
+      "name": "Tamkeen HR Cloud",
+      "category": "IT",
+      "cr": "1010778899",
+      "city": "Jeddah",
+      "critical": false,
+      "contacts": [
+        {
+          "name": "Mona Fares",
+          "role": "Account manager",
+          "email": "mona@tamkeenhr.sa",
+          "phone": "+966 56 880 7122"
+        }
+      ]
+    },
+    {
+      "id": "asas",
+      "name": "Asas Fit-out",
+      "category": "Projects",
+      "cr": "1010889900",
+      "city": "Riyadh",
+      "critical": false,
+      "contacts": [
+        {
+          "name": "Fawaz Al-Anazi",
+          "role": "Project director",
+          "email": "fawaz@asasfitout.sa",
+          "phone": "+966 50 600 4410"
+        }
+      ]
+    },
+    {
+      "id": "tharwa",
+      "name": "Tharwa Advisory",
+      "category": "Advisory",
+      "cr": "1010990011",
+      "city": "Riyadh",
+      "critical": false,
+      "contacts": [
+        {
+          "name": "Dana Kamal",
+          "role": "Partner",
+          "email": "dana@tharwa.sa",
+          "phone": "+966 11 299 3300"
+        }
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "slug": "c-hayat",
+      "vendor": "hayat",
+      "title": "Facility management services",
+      "department": "Facilities",
+      "owner": "Saad Al-Otaibi",
+      "ownerRole": "Head of Facilities",
+      "source": "Signit",
+      "documents": [
+        {
+          "id": "d-hayat-msa",
+          "name": "Master services agreement",
+          "kind": "Master",
+          "date": "2024-04-01",
+          "pages": 18
+        },
+        {
+          "id": "d-hayat-a1",
+          "name": "Amendment 1: adds 2 sites",
+          "kind": "Amendment",
+          "date": "2025-01-15",
+          "pages": 3
+        },
+        {
+          "id": "d-hayat-sow",
+          "name": "SOW: King Fahd Road site",
+          "kind": "SOW",
+          "date": "2025-02-01",
+          "pages": 6
+        }
+      ],
+      "fields": {
+        "contract_type": {
+          "value": "Master services agreement",
+          "trust": "verified"
+        },
+        "start_date": {
+          "value": "2024-04-01",
+          "trust": "verified"
+        },
+        "end_date": {
+          "value": "2027-03-31",
+          "trust": "verified"
+        },
+        "governing_law": {
+          "value": "Saudi Arabia",
+          "trust": "verified"
+        },
+        "contract_language": {
+          "value": "Arabic and English; Arabic prevails",
+          "trust": "verified"
+        },
+        "auto_renew": {
+          "value": true,
+          "trust": "verified"
+        },
+        "renewal_term_months": {
+          "value": 12,
+          "trust": "verified"
+        },
+        "notice_days": {
+          "conflict": {
+            "ar": 90,
+            "en": 60
+          },
+          "trust": "conflict"
+        },
+        "annual_value": {
+          "value": 2400000,
+          "trust": "verified"
+        },
+        "payment_terms": {
+          "value": "Monthly, 45 days from invoice",
+          "trust": "ai_read"
+        },
+        "price_increase_pct": {
+          "value": 7,
+          "trust": "ai_read"
+        },
+        "liability_cap_amount": {
+          "found": false,
+          "trust": "not_found"
+        },
+        "termination_summary": {
+          "value": "For convenience, 60 days’ notice and a fee of one month’s fees",
+          "trust": "ai_read"
+        },
+        "termination_for_convenience": {
+          "value": true,
+          "trust": "ai_read"
+        },
+        "data_protection": {
+          "value": "Yes",
+          "trust": "ai_read"
+        },
+        "personal_data": {
+          "value": false,
+          "trust": "ai_read"
+        }
+      }
+    },
+    {
+      "slug": "c-alwaha",
+      "vendor": "alwaha",
+      "title": "Manned guarding services",
+      "department": "Facilities",
+      "owner": "Saad Al-Otaibi",
+      "ownerRole": "Head of Facilities",
+      "source": "Upload (scan)",
+      "documents": [
+        {
+          "id": "d-alwaha-sa",
+          "name": "Services agreement (scanned)",
+          "kind": "Master",
+          "date": "2024-05-01",
+          "pages": 14
+        }
+      ],
+      "fields": {
+        "contract_type": {
+          "value": "Services agreement",
+          "trust": "verified"
+        },
+        "start_date": {
+          "value": "2024-05-01",
+          "trust": "verified"
+        },
+        "end_date": {
+          "value": "2027-04-30",
+          "trust": "verified"
+        },
+        "governing_law": {
+          "value": "Saudi Arabia",
+          "trust": "verified"
+        },
+        "contract_language": {
+          "value": "Arabic",
+          "trust": "verified"
+        },
+        "auto_renew": {
+          "value": true,
+          "trust": "verified"
+        },
+        "renewal_term_months": {
+          "value": 12,
+          "trust": "verified"
+        },
+        "notice_days": {
+          "value": 60,
+          "trust": "verified"
+        },
+        "annual_value": {
+          "value": 1800000,
+          "trust": "verified"
+        },
+        "payment_terms": {
+          "value": "Monthly, 30 days from invoice",
+          "trust": "ai_read"
+        },
+        "price_increase_pct": {
+          "value": 5,
+          "trust": "ai_read"
+        },
+        "price_increase_cap_pct": {
+          "value": 5,
+          "trust": "ai_read"
+        },
+        "liability_cap_amount": {
+          "value": 1800000,
+          "trust": "ai_read"
+        },
+        "termination_summary": {
+          "value": "For material breach after a 30-day cure period",
+          "trust": "ai_read"
+        },
+        "termination_for_convenience": {
+          "value": false,
+          "trust": "ai_read"
+        },
+        "data_protection": {
+          "value": "Yes",
+          "trust": "ai_read"
+        },
+        "personal_data": {
+          "value": true,
+          "trust": "ai_read"
+        },
+        "sla_summary": {
+          "value": "98% patrol coverage each month; 5% service credit per month below target, claim within 30 days",
+          "trust": "ai_read"
+        }
+      }
+    },
+    {
+      "slug": "c-rihla",
+      "vendor": "rihla",
+      "title": "Cloud hosting and managed services",
+      "department": "IT",
+      "owner": "Abdulrahman Al-Faisal",
+      "ownerRole": "CIO",
+      "source": "Signit",
+      "documents": [
+        {
+          "id": "d-rihla-msa",
+          "name": "Master services agreement",
+          "kind": "Master",
+          "date": "2024-07-01",
+          "pages": 32
+        },
+        {
+          "id": "d-rihla-dpa",
+          "name": "Data processing agreement",
+          "kind": "Annex",
+          "date": "2024-07-01",
+          "pages": 8
+        },
+        {
+          "id": "d-rihla-of",
+          "name": "Order form 2026",
+          "kind": "Order form",
+          "date": "2026-01-10",
+          "pages": 2
+        }
+      ],
+      "fields": {
+        "contract_type": {
+          "value": "Master services agreement",
+          "trust": "verified"
+        },
+        "start_date": {
+          "value": "2024-07-01",
+          "trust": "verified"
+        },
+        "end_date": {
+          "value": "2027-06-30",
+          "trust": "verified"
+        },
+        "governing_law": {
+          "value": "Saudi Arabia",
+          "trust": "verified"
+        },
+        "contract_language": {
+          "value": "English",
+          "trust": "verified"
+        },
+        "auto_renew": {
+          "value": true,
+          "trust": "verified"
+        },
+        "renewal_term_months": {
+          "value": 36,
+          "trust": "verified"
+        },
+        "notice_days": {
+          "value": 90,
+          "trust": "verified"
+        },
+        "annual_value": {
+          "value": 3200000,
+          "trust": "verified"
+        },
+        "payment_terms": {
+          "value": "Quarterly in advance",
+          "trust": "ai_read"
+        },
+        "price_increase_pct": {
+          "value": 4,
+          "trust": "needs_review"
+        },
+        "liability_cap_amount": {
+          "value": 4500000,
+          "trust": "verified"
+        },
+        "termination_summary": {
+          "value": "No termination for convenience",
+          "trust": "ai_read"
+        },
+        "termination_for_convenience": {
+          "value": false,
+          "trust": "ai_read"
+        },
+        "data_protection": {
+          "value": "Yes",
+          "trust": "ai_read"
+        },
+        "personal_data": {
+          "value": true,
+          "trust": "ai_read"
+        },
+        "sla_summary": {
+          "value": "99.5% monthly uptime; service credits up to 10% of monthly fees",
+          "trust": "ai_read"
+        }
+      }
+    },
+    {
+      "slug": "c-burj",
+      "vendor": "burj",
+      "title": "Head office lease, floors 12–14",
+      "department": "Real estate",
+      "owner": "Saad Al-Otaibi",
+      "ownerRole": "Head of Facilities",
+      "source": "Upload (PDF)",
+      "documents": [
+        {
+          "id": "d-burj-lease",
+          "name": "Lease agreement",
+          "kind": "Master",
+          "date": "2022-04-01",
+          "pages": 22
+        }
+      ],
+      "fields": {
+        "contract_type": {
+          "value": "Lease",
+          "trust": "verified"
+        },
+        "start_date": {
+          "value": "2022-04-01",
+          "trust": "verified"
+        },
+        "end_date": {
+          "value": "2029-03-31",
+          "trust": "verified"
+        },
+        "governing_law": {
+          "value": "Saudi Arabia",
+          "trust": "verified"
+        },
+        "contract_language": {
+          "value": "Arabic",
+          "trust": "verified"
+        },
+        "auto_renew": {
+          "value": false,
+          "trust": "verified"
+        },
+        "break_option_from": {
+          "value": "2027-02-01",
+          "trust": "needs_review"
+        },
+        "break_option_to": {
+          "value": "2027-04-30",
+          "trust": "needs_review"
+        },
+        "annual_value": {
+          "value": 2100000,
+          "trust": "verified"
+        },
+        "payment_terms": {
+          "value": "Quarterly in advance",
+          "trust": "ai_read"
+        },
+        "price_increase_pct": {
+          "value": 3,
+          "trust": "ai_read"
+        },
+        "price_increase_cap_pct": {
+          "value": 3,
+          "trust": "ai_read"
+        },
+        "liability_cap_amount": {
+          "value": 6300000,
+          "trust": "ai_read"
+        },
+        "termination_summary": {
+          "value": "One-time break option, 1 Feb to 30 Apr 2027",
+          "trust": "ai_read"
+        },
+        "termination_for_convenience": {
+          "value": false,
+          "trust": "ai_read"
+        },
+        "data_protection": {
+          "value": "n/a",
+          "trust": "ai_read"
+        },
+        "personal_data": {
+          "value": false,
+          "trust": "ai_read"
+        }
+      }
+    },
+    {
+      "slug": "c-fleet",
+      "vendor": "fleet",
+      "title": "Fleet and delivery services",
+      "department": "Operations",
+      "owner": "Hind Al-Rashid",
+      "ownerRole": "Head of Operations",
+      "source": "Upload (scan)",
+      "documents": [
+        {
+          "id": "d-fleet-sa",
+          "name": "Services agreement (scanned)",
+          "kind": "Master",
+          "date": "2025-01-01",
+          "pages": 11
+        },
+        {
+          "id": "d-fleet-bg",
+          "name": "Performance bank guarantee",
+          "kind": "Guarantee",
+          "date": "2025-01-15",
+          "pages": 1
+        }
+      ],
+      "fields": {
+        "contract_type": {
+          "value": "Services agreement",
+          "trust": "verified"
+        },
+        "start_date": {
+          "value": "2025-01-01",
+          "trust": "verified"
+        },
+        "end_date": {
+          "value": "2027-12-31",
+          "trust": "verified"
+        },
+        "governing_law": {
+          "value": "Saudi Arabia",
+          "trust": "verified"
+        },
+        "contract_language": {
+          "value": "Arabic",
+          "trust": "verified"
+        },
+        "auto_renew": {
+          "value": false,
+          "trust": "verified"
+        },
+        "notice_days": {
+          "value": 30,
+          "trust": "ai_read"
+        },
+        "annual_value": {
+          "value": 1500000,
+          "trust": "verified"
+        },
+        "payment_terms": {
+          "value": "Monthly, 60 days from invoice",
+          "trust": "ai_read"
+        },
+        "liability_cap_amount": {
+          "found": false,
+          "trust": "not_found"
+        },
+        "termination_summary": {
+          "value": "For convenience, 30 days’ notice",
+          "trust": "ai_read"
+        },
+        "termination_for_convenience": {
+          "value": true,
+          "trust": "ai_read"
+        },
+        "data_protection": {
+          "value": "No",
+          "trust": "ai_read"
+        },
+        "personal_data": {
+          "value": true,
+          "trust": "ai_read"
+        },
+        "guarantee_amount": {
+          "value": 150000,
+          "trust": "ai_read"
+        },
+        "guarantee_expiry": {
+          "value": "2027-01-15",
+          "trust": "ai_read"
+        }
+      }
+    },
+    {
+      "slug": "c-sehha",
+      "vendor": "sehha",
+      "title": "Staff medical insurance policy",
+      "department": "HR",
+      "owner": "Nora Al-Shammari",
+      "ownerRole": "HR Director",
+      "source": "Signit",
+      "documents": [
+        {
+          "id": "d-sehha-pol",
+          "name": "Policy schedule 2026",
+          "kind": "Master",
+          "date": "2026-02-01",
+          "pages": 9
+        }
+      ],
+      "fields": {
+        "contract_type": {
+          "value": "Insurance policy",
+          "trust": "verified"
+        },
+        "start_date": {
+          "value": "2026-02-01",
+          "trust": "verified"
+        },
+        "end_date": {
+          "value": "2027-01-31",
+          "trust": "verified"
+        },
+        "governing_law": {
+          "value": "Saudi Arabia",
+          "trust": "verified"
+        },
+        "contract_language": {
+          "value": "Arabic and English",
+          "trust": "verified"
+        },
+        "auto_renew": {
+          "value": false,
+          "trust": "verified"
+        },
+        "annual_value": {
+          "value": 5600000,
+          "trust": "verified"
+        },
+        "payment_terms": {
+          "value": "Four instalments",
+          "trust": "ai_read"
+        },
+        "termination_summary": {
+          "value": "Ends on expiry; renewal by new quote",
+          "trust": "ai_read"
+        },
+        "termination_for_convenience": {
+          "value": false,
+          "trust": "ai_read"
+        },
+        "data_protection": {
+          "value": "Yes",
+          "trust": "ai_read"
+        },
+        "personal_data": {
+          "value": true,
+          "trust": "ai_read"
+        }
+      }
+    },
+    {
+      "slug": "c-fajr",
+      "vendor": "fajr",
+      "title": "Staff catering",
+      "department": "Facilities",
+      "owner": "Saad Al-Otaibi",
+      "ownerRole": "Head of Facilities",
+      "source": "Signit",
+      "documents": [
+        {
+          "id": "d-fajr-sa",
+          "name": "Services agreement",
+          "kind": "Master",
+          "date": "2025-07-01",
+          "pages": 10
+        }
+      ],
+      "fields": {
+        "contract_type": {
+          "value": "Services agreement",
+          "trust": "verified"
+        },
+        "start_date": {
+          "value": "2025-07-01",
+          "trust": "verified"
+        },
+        "end_date": {
+          "value": "2027-06-30",
+          "trust": "verified"
+        },
+        "governing_law": {
+          "value": "Saudi Arabia",
+          "trust": "verified"
+        },
+        "contract_language": {
+          "value": "Arabic",
+          "trust": "verified"
+        },
+        "auto_renew": {
+          "value": true,
+          "trust": "verified"
+        },
+        "renewal_term_months": {
+          "value": 12,
+          "trust": "verified"
+        },
+        "notice_days": {
+          "value": 90,
+          "trust": "verified"
+        },
+        "annual_value": {
+          "value": 900000,
+          "trust": "verified"
+        },
+        "payment_terms": {
+          "value": "Monthly, 30 days from invoice",
+          "trust": "ai_read"
+        },
+        "price_increase_pct": {
+          "value": 5,
+          "trust": "verified"
+        },
+        "price_increase_cap_pct": {
+          "value": 5,
+          "trust": "verified"
+        },
+        "liability_cap_amount": {
+          "value": 900000,
+          "trust": "verified"
+        },
+        "termination_summary": {
+          "value": "For convenience, 60 days’ notice",
+          "trust": "ai_read"
+        },
+        "termination_for_convenience": {
+          "value": true,
+          "trust": "ai_read"
+        },
+        "data_protection": {
+          "value": "n/a",
+          "trust": "ai_read"
+        },
+        "personal_data": {
+          "value": false,
+          "trust": "ai_read"
+        }
+      }
+    },
+    {
+      "slug": "c-nour",
+      "vendor": "nour",
+      "title": "Corporate connectivity",
+      "department": "IT",
+      "owner": "Abdulrahman Al-Faisal",
+      "ownerRole": "CIO",
+      "source": "Google Drive",
+      "documents": [
+        {
+          "id": "d-nour-sa",
+          "name": "Services agreement",
+          "kind": "Master",
+          "date": "2024-09-01",
+          "pages": 16
+        },
+        {
+          "id": "d-nour-sla",
+          "name": "Service level annex",
+          "kind": "Annex",
+          "date": "2024-09-01",
+          "pages": 4
+        }
+      ],
+      "fields": {
+        "contract_type": {
+          "value": "Services agreement",
+          "trust": "verified"
+        },
+        "start_date": {
+          "value": "2024-09-01",
+          "trust": "verified"
+        },
+        "end_date": {
+          "value": "2027-08-31",
+          "trust": "verified"
+        },
+        "governing_law": {
+          "value": "Saudi Arabia",
+          "trust": "verified"
+        },
+        "contract_language": {
+          "value": "English",
+          "trust": "verified"
+        },
+        "auto_renew": {
+          "value": true,
+          "trust": "verified"
+        },
+        "renewal_term_months": {
+          "value": 12,
+          "trust": "verified"
+        },
+        "notice_days": {
+          "value": 60,
+          "trust": "verified"
+        },
+        "annual_value": {
+          "value": 1100000,
+          "trust": "verified"
+        },
+        "payment_terms": {
+          "value": "Monthly, 30 days from invoice",
+          "trust": "ai_read"
+        },
+        "price_increase_pct": {
+          "value": 0,
+          "trust": "ai_read"
+        },
+        "liability_cap_amount": {
+          "value": 500000,
+          "trust": "verified"
+        },
+        "termination_summary": {
+          "value": "For convenience, 90 days’ notice",
+          "trust": "ai_read"
+        },
+        "termination_for_convenience": {
+          "value": true,
+          "trust": "ai_read"
+        },
+        "data_protection": {
+          "value": "Yes",
+          "trust": "ai_read"
+        },
+        "personal_data": {
+          "value": false,
+          "trust": "ai_read"
+        }
+      }
+    },
+    {
+      "slug": "c-tamkeen",
+      "vendor": "tamkeen",
+      "title": "HR and payroll software",
+      "department": "HR",
+      "owner": "Nora Al-Shammari",
+      "ownerRole": "HR Director",
+      "source": "OneDrive",
+      "documents": [
+        {
+          "id": "d-tamkeen-sub",
+          "name": "Subscription agreement",
+          "kind": "Master",
+          "date": "2025-10-01",
+          "pages": 12
+        }
+      ],
+      "fields": {
+        "contract_type": {
+          "value": "SaaS subscription",
+          "trust": "verified"
+        },
+        "start_date": {
+          "value": "2025-10-01",
+          "trust": "verified"
+        },
+        "end_date": {
+          "value": "2027-09-30",
+          "trust": "verified"
+        },
+        "governing_law": {
+          "value": "Saudi Arabia",
+          "trust": "verified"
+        },
+        "contract_language": {
+          "value": "English",
+          "trust": "verified"
+        },
+        "auto_renew": {
+          "value": true,
+          "trust": "verified"
+        },
+        "renewal_term_months": {
+          "value": 12,
+          "trust": "verified"
+        },
+        "notice_days": {
+          "value": 30,
+          "trust": "verified"
+        },
+        "annual_value": {
+          "value": 640000,
+          "trust": "verified"
+        },
+        "payment_terms": {
+          "value": "Annually in advance",
+          "trust": "ai_read"
+        },
+        "price_increase_pct": {
+          "value": 6,
+          "trust": "ai_read"
+        },
+        "liability_cap_amount": {
+          "value": 640000,
+          "trust": "ai_read"
+        },
+        "termination_summary": {
+          "value": "For convenience at renewal only",
+          "trust": "ai_read"
+        },
+        "termination_for_convenience": {
+          "value": true,
+          "trust": "ai_read"
+        },
+        "data_protection": {
+          "value": "No",
+          "trust": "ai_read"
+        },
+        "personal_data": {
+          "value": true,
+          "trust": "ai_read"
+        }
+      }
+    },
+    {
+      "slug": "c-asas",
+      "vendor": "asas",
+      "title": "Head office fit-out, floor 14",
+      "department": "Projects",
+      "owner": "Faisal Al-Harthy",
+      "ownerRole": "Projects Manager",
+      "source": "Signit",
+      "documents": [
+        {
+          "id": "d-asas-wc",
+          "name": "Works contract",
+          "kind": "Master",
+          "date": "2026-06-01",
+          "pages": 26
+        },
+        {
+          "id": "d-asas-v1",
+          "name": "Variation order 1",
+          "kind": "Amendment",
+          "date": "2026-10-12",
+          "pages": 2
+        }
+      ],
+      "fields": {
+        "contract_type": {
+          "value": "Works contract",
+          "trust": "verified"
+        },
+        "start_date": {
+          "value": "2026-06-01",
+          "trust": "verified"
+        },
+        "end_date": {
+          "value": "2027-05-31",
+          "trust": "verified"
+        },
+        "governing_law": {
+          "value": "Saudi Arabia",
+          "trust": "verified"
+        },
+        "contract_language": {
+          "value": "Arabic",
+          "trust": "verified"
+        },
+        "auto_renew": {
+          "value": false,
+          "trust": "verified"
+        },
+        "total_value": {
+          "value": 2800000,
+          "trust": "verified"
+        },
+        "payment_terms": {
+          "value": "Milestones; 10% retention",
+          "trust": "ai_read"
+        },
+        "liability_cap_amount": {
+          "value": 2800000,
+          "trust": "ai_read"
+        },
+        "termination_summary": {
+          "value": "For default, 14 days after written warning",
+          "trust": "ai_read"
+        },
+        "termination_for_convenience": {
+          "value": false,
+          "trust": "ai_read"
+        },
+        "data_protection": {
+          "value": "n/a",
+          "trust": "ai_read"
+        },
+        "personal_data": {
+          "value": false,
+          "trust": "ai_read"
+        }
+      }
+    },
+    {
+      "slug": "c-tharwa",
+      "vendor": "tharwa",
+      "title": "Mutual non-disclosure agreement",
+      "department": "Strategy",
+      "owner": "Reem Al-Harbi",
+      "ownerRole": "Legal counsel",
+      "source": "Signit",
+      "documents": [
+        {
+          "id": "d-tharwa-nda",
+          "name": "Mutual NDA",
+          "kind": "Master",
+          "date": "2025-01-15",
+          "pages": 4
+        }
+      ],
+      "fields": {
+        "contract_type": {
+          "value": "NDA",
+          "trust": "verified"
+        },
+        "start_date": {
+          "value": "2025-01-15",
+          "trust": "verified"
+        },
+        "end_date": {
+          "value": "2028-01-15",
+          "trust": "verified"
+        },
+        "governing_law": {
+          "value": "Saudi Arabia",
+          "trust": "verified"
+        },
+        "contract_language": {
+          "value": "English",
+          "trust": "verified"
+        },
+        "auto_renew": {
+          "value": false,
+          "trust": "verified"
+        },
+        "payment_terms": {
+          "value": "n/a",
+          "trust": "ai_read"
+        },
+        "liability_cap_amount": {
+          "found": false,
+          "trust": "not_found"
+        },
+        "termination_summary": {
+          "value": "Either party, 30 days’ notice; confidentiality survives 3 years",
+          "trust": "ai_read"
+        },
+        "termination_for_convenience": {
+          "value": false,
+          "trust": "ai_read"
+        },
+        "data_protection": {
+          "value": "n/a",
+          "trust": "ai_read"
+        },
+        "personal_data": {
+          "value": false,
+          "trust": "ai_read"
+        }
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "o1",
+      "title": "Pay first-quarter hosting fees",
+      "type": "Payment",
+      "dir": "ours",
+      "contract": "c-rihla",
+      "owner": "Finance",
+      "due": "2027-01-01",
+      "recur": "Quarterly",
+      "status": "upcoming",
+      "amount": 800000,
+      "clause": "Clause 7.1",
+      "consequence": "Late fee of 1% a month; suspension after 30 days"
+    },
+    {
+      "id": "o2",
+      "title": "Monthly cleaning and maintenance report",
+      "type": "Reporting",
+      "dir": "theirs",
+      "contract": "c-hayat",
+      "owner": "Saad Al-Otaibi",
+      "due": "2027-01-05",
+      "recur": "Monthly, by the 5th",
+      "status": "upcoming",
+      "clause": "Clause 9.3",
+      "consequence": "Withhold 2% of the monthly fee until received"
+    },
+    {
+      "id": "o3",
+      "title": "Renew performance bank guarantee (SAR 150K)",
+      "type": "Guarantee",
+      "dir": "theirs",
+      "contract": "c-fleet",
+      "owner": "Hind Al-Rashid",
+      "due": "2027-01-15",
+      "recur": "Once",
+      "status": "due",
+      "clause": "Clause 11.2",
+      "consequence": "We may suspend payments until a new guarantee is provided"
+    },
+    {
+      "id": "o4",
+      "title": "Claim December service credits for patrol coverage",
+      "type": "SLA",
+      "dir": "ours",
+      "contract": "c-alwaha",
+      "owner": "Saad Al-Otaibi",
+      "due": "2027-01-30",
+      "recur": "Monthly, within 30 days",
+      "status": "upcoming",
+      "amount": 7500,
+      "clause": "Schedule 2, 3.4",
+      "consequence": "Right to the credit is lost after 30 days"
+    },
+    {
+      "id": "o5",
+      "title": "Request renewal quotes for staff medical cover",
+      "type": "Renewal",
+      "dir": "ours",
+      "contract": "c-sehha",
+      "owner": "Nora Al-Shammari",
+      "due": "2026-12-15",
+      "recur": "Once",
+      "status": "overdue",
+      "clause": "Clause 4.1",
+      "consequence": "Cover ends 31 Jan 2027 with no grace period"
+    },
+    {
+      "id": "o6",
+      "title": "Hand over floor 14",
+      "type": "Delivery",
+      "dir": "theirs",
+      "contract": "c-asas",
+      "owner": "Faisal Al-Harthy",
+      "due": "2027-02-28",
+      "recur": "Once",
+      "status": "upcoming",
+      "clause": "Clause 5.1",
+      "consequence": "Delay penalty of 0.1% a day, capped at 10%"
+    },
+    {
+      "id": "o7",
+      "title": "Release 10% retention after handover",
+      "type": "Payment",
+      "dir": "ours",
+      "contract": "c-asas",
+      "owner": "Finance",
+      "due": "2027-05-29",
+      "recur": "Once",
+      "status": "upcoming",
+      "amount": 280000,
+      "clause": "Clause 8.4",
+      "consequence": "Interest on late release"
+    },
+    {
+      "id": "o8",
+      "title": "Annual penetration test report",
+      "type": "Compliance",
+      "dir": "theirs",
+      "contract": "c-rihla",
+      "owner": "Abdulrahman Al-Faisal",
+      "due": "2027-03-31",
+      "recur": "Yearly",
+      "status": "upcoming",
+      "clause": "Annex DPA 6.2",
+      "consequence": "Material breach if not provided within 30 days of request"
+    },
+    {
+      "id": "o9",
+      "title": "Keep insurance certificates current",
+      "type": "Insurance",
+      "dir": "theirs",
+      "contract": "c-hayat",
+      "owner": "Saad Al-Otaibi",
+      "due": "2027-04-01",
+      "recur": "Yearly",
+      "status": "upcoming",
+      "clause": "Clause 13.1",
+      "consequence": "We may arrange cover and charge the cost"
+    },
+    {
+      "id": "o10",
+      "title": "Return or destroy confidential information",
+      "type": "Confidentiality",
+      "dir": "ours",
+      "contract": "c-tharwa",
+      "owner": "Reem Al-Harbi",
+      "due": "2028-01-15",
+      "recur": "On expiry",
+      "status": "upcoming",
+      "clause": "Clause 6",
+      "consequence": "Breach of confidentiality"
+    },
+    {
+      "id": "o11",
+      "title": "Pay November catering invoice",
+      "type": "Payment",
+      "dir": "ours",
+      "contract": "c-fajr",
+      "owner": "Finance",
+      "due": "2026-12-10",
+      "recur": "Monthly",
+      "status": "done",
+      "amount": 75000,
+      "clause": "Clause 6.2",
+      "consequence": "Late fee of 1% a month"
+    }
+  ],
+  "pending": [
+    {
+      "name": "Gulf Print Co. – Printing services.pdf",
+      "source": "Upload",
+      "issue": "Ready for review",
+      "pages": 7
+    },
+    {
+      "name": "Saudi Fleet Logistics – Bank guarantee.pdf",
+      "source": "Upload (scan)",
+      "issue": "Amount unreadable on page 1",
+      "pages": 1
+    },
+    {
+      "name": "Rihla Cloud – Order form 2027 (draft).docx",
+      "source": "OneDrive",
+      "issue": "Not signed: keep as draft?",
+      "pages": 2
+    }
+  ],
+  "playbook": [
+    {
+      "clause": "Liability cap",
+      "preferred": "At least 1× yearly fees",
+      "fallback": "0.75× yearly fees for low-risk services",
+      "no": "No cap on vendor liability for data breaches below 1×",
+      "applies": "All vendor contracts"
+    },
+    {
+      "clause": "Price increase on renewal",
+      "preferred": "At most 3% a year",
+      "fallback": "Up to 5% a year with 90 days’ notice",
+      "no": "Uncapped increases",
+      "applies": "Services, SaaS"
+    },
+    {
+      "clause": "Renewal term",
+      "preferred": "12 months",
+      "fallback": "24 months with exit right",
+      "no": "36 months or more with no exit right",
+      "applies": "All vendor contracts"
+    },
+    {
+      "clause": "Notice period to stop renewal",
+      "preferred": "30–60 days",
+      "fallback": "Up to 90 days",
+      "no": "More than 90 days",
+      "applies": "All vendor contracts"
+    },
+    {
+      "clause": "Data protection",
+      "preferred": "Clause aligned with the Saudi PDPL",
+      "fallback": "Separate data processing agreement",
+      "no": "None, when the vendor handles personal data",
+      "applies": "Vendors handling personal data"
+    },
+    {
+      "clause": "Termination for convenience",
+      "preferred": "Ours, 30–60 days’ notice",
+      "fallback": "Ours, 90 days with a fee up to 1 month",
+      "no": "None",
+      "applies": "Services, SaaS"
+    }
+  ],
+  "laws": [
+    {
+      "name": "Saudi Personal Data Protection Law and its implementing regulations",
+      "juris": "Saudi Arabia",
+      "area": "Data protection",
+      "used": true,
+      "added": "2026-10-02"
+    },
+    {
+      "name": "Saudi Civil Transactions Law",
+      "juris": "Saudi Arabia",
+      "area": "Contracts",
+      "used": true,
+      "added": "2026-10-02"
+    },
+    {
+      "name": "Government Tenders and Procurement Law (new law in force 2 Jan 2027)",
+      "juris": "Saudi Arabia",
+      "area": "Public procurement",
+      "used": true,
+      "added": "2026-11-20"
+    },
+    {
+      "name": "UAE Civil Transactions Law (Federal Law No. 5 of 1985)",
+      "juris": "United Arab Emirates",
+      "area": "Contracts",
+      "used": true,
+      "added": "2026-11-03"
+    },
+    {
+      "name": "UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021)",
+      "juris": "United Arab Emirates",
+      "area": "Data protection",
+      "used": false,
+      "added": "2026-11-03"
+    }
+  ],
+  "companyDocs": [
+    {
+      "name": "Procurement policy v4.pdf",
+      "area": "Policy",
+      "used": true,
+      "added": "2026-09-14"
+    },
+    {
+      "name": "Delegation of authority matrix.xlsx",
+      "area": "Approvals",
+      "used": true,
+      "added": "2026-09-14"
+    },
+    {
+      "name": "Standard vendor terms (Arabic and English).docx",
+      "area": "Template",
+      "used": true,
+      "added": "2026-08-30"
+    }
+  ],
+  "agents": [
+    {
+      "id": "ag1",
+      "name": "Renewal heads-up",
+      "trigger": "90 days before an opt-out date",
+      "cond": "Contract value above SAR 500K",
+      "task": "Prepare a renewal brief for the contract and ask the owner to choose renew, renegotiate or exit.",
+      "action": "Slack: #procurement and a DM to the owner",
+      "on": true,
+      "last": "Today, 08:00 · 1 contract"
+    },
+    {
+      "id": "ag2",
+      "name": "Weekly obligations digest",
+      "trigger": "Every Sunday at 08:00",
+      "cond": "Obligations due in the next 14 days",
+      "task": "List obligations due, grouped by owner, with the clause for each.",
+      "action": "Gmail: finance@almada.sa",
+      "on": true,
+      "last": "15 Dec, 08:00 · 6 items"
+    },
+    {
+      "id": "ag3",
+      "name": "New contract check",
+      "trigger": "A new contract is signed on Signit or uploaded",
+      "cond": "Any contract",
+      "task": "Check the contract against the playbook and list deviations with clauses.",
+      "action": "Microsoft Teams: Legal channel",
+      "on": true,
+      "last": "18 Dec, 14:12 · Gulf Print Co."
+    },
+    {
+      "id": "ag4",
+      "name": "Guarantee expiry reminder",
+      "trigger": "30 days before a guarantee expires",
+      "cond": "Any guarantee",
+      "task": "Draft a request to the vendor for a renewed guarantee.",
+      "action": "Gmail draft to the vendor contact (a person sends it)",
+      "on": false,
+      "last": "Never run"
+    }
+  ],
+  "reports": [
+    {
+      "id": "r1",
+      "q": "What is our committed spend by department for 2027?",
+      "last": "19 Dec, 09:40"
+    },
+    {
+      "id": "r2",
+      "q": "Which contracts renew or expire in the next 6 months?",
+      "last": "18 Dec, 16:05"
+    },
+    {
+      "id": "r3",
+      "q": "Which vendors hold more than half of their category’s spend?",
+      "last": "12 Dec, 11:20"
+    },
+    {
+      "id": "r4",
+      "q": "Which contracts break our playbook, and on what?",
+      "last": "10 Dec, 10:02"
+    }
+  ],
+  "integrations": [
+    {
+      "name": "Signit",
+      "icon": "fa-solid fa-file-signature",
+      "desc": "Contracts arrive at the moment of signing.",
+      "on": true
+    },
+    {
+      "name": "Google Drive",
+      "icon": "fa-brands fa-google-drive",
+      "desc": "Import contracts from shared folders.",
+      "on": true
+    },
+    {
+      "name": "Microsoft OneDrive",
+      "icon": "fa-brands fa-microsoft",
+      "desc": "Import contracts from OneDrive and SharePoint.",
+      "on": true
+    },
+    {
+      "name": "Slack",
+      "icon": "fa-brands fa-slack",
+      "desc": "Agents post alerts and briefs to channels and DMs.",
+      "on": true
+    },
+    {
+      "name": "Gmail",
+      "icon": "fa-solid fa-envelope",
+      "desc": "Agents send emails or save drafts.",
+      "on": true
+    },
+    {
+      "name": "Microsoft Teams",
+      "icon": "fa-brands fa-microsoft",
+      "desc": "Agents post to Teams channels.",
+      "on": false
+    }
+  ]
+}
