@@ -53,6 +53,14 @@ This repository is being built as a **real first slice** of the product for a pr
 - If a spec is ambiguous, pick the option that matches the prototype, note it in `docs/DECISIONS.md`, and continue. Stop and ask only if a choice can't be undone (deleting data, changing the stack, spending money).
 - Do not add features, screens or dependencies that the specs don't call for.
 
+## Deployment (already set up — don't redo it)
+
+- Vercel project `mohla` is linked to GitHub `ahmed-salama22/muhla`. **Every push to `main` deploys to production automatically**: https://mohla-three.vercel.app. Other branches get preview URLs.
+- Vercel function region is Frankfurt (`fra1`), set in the dashboard. All 12 variables from `.env.example` are set in Vercel for Production and Preview.
+- So: never run `vercel` deploy commands (they're blocked). To deploy, commit and push. After a push that changes behavior, check the live URL loads.
+- Code must build on Vercel: no reliance on local-only files, no writes to the filesystem outside `/tmp` at runtime, long routes set `export const maxDuration`.
+- The production database is the same Supabase project as local development in this slice.
+
 ## Commands (create these in T0)
 
 - `npm run dev` — local app
