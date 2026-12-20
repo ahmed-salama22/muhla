@@ -26,7 +26,7 @@ Contracts → open Hayat Facilities → the master agreement opens in the viewer
 **Flow B — Procurement: deadlines and reminders.**
 Renewals → the 90-day summary names Hayat as most urgent → Timeline view shows the decision window bar ending at the opt-out diamond → click → event drawer with dates, money, people, reminders → "Reminder rules" → add "60 days before opt-out deadline → contract owner → Slack" (saved; sending Simulated).
 
-**Flow C — CFO: a portfolio question becomes a report.**
+**Flow C — CFO: a portfolio question becomes a report.** *(Simulated: the screen and saved report r1 use real numbers from the database; generating is scripted.)*
 AI reports → type "committed spend by department for 2027" → Generate → KPI tiles + bars computed from the database → "Run again" gives the same numbers → it appears under Saved reports → "Export to PowerPoint" (Simulated: toast).
 
 Plus one live-AI moment for the demo: **Upload** a new contract (e.g. "Hayat Facilities – Amendment 2.pdf") → watch it read, classify, extract, check → it joins the Hayat family and its values appear with trust badges.
@@ -48,11 +48,11 @@ First-day state: when the org has no contracts (after "Reset demo data → empty
 
 ## 4. Screens
 
-> **Scope decision (20 Dec 2026).** Built for real: **Quick Search** (with Saved searches and Compare vendors), **Contracts** (table, Pending review, viewer, verify/edit/resolve, renewal brief, **live upload**: Read → Classify → Extract → Check), **Renewals**, **AI reports**.
-> **Simulated** (same screens as the prototype, read-only, every action shows a "Simulated" toast): Obligations, Vendors, Agents, Knowledge base, Integrations, free-chat Assistant.
-> Simulated screens read the seeded database where a view already exists (`v_obligations`, vendors + `v_contract_terms`); otherwise they use static data copied from `prototype/data.js`. No AI calls, no writes.
+> **Scope decision (20 Dec 2026, revised).** Built for real: **Contracts** (table, Pending review, viewer, verify/edit/resolve, **live upload**: Read → Classify → Extract → Check), **Renewals** (summary, calendar, timeline, event drawer, reminder rules; sending Simulated), and the **renewal brief** in the Assistant panel.
+> **Simulated** (same screens as the prototype, read-only, every action shows a "Simulated" toast): Quick Search, Saved searches, AI reports (saved reports show real numbers from the database views; generating a new one is Simulated), Obligations, Vendors, Agents, Knowledge base, Integrations, free-chat Assistant.
+> Simulated screens read the seeded database where a view already exists (`v_obligations`, `v_contract_terms`); otherwise they use static data copied from `prototype/data.js`. No AI calls, no writes.
 
-### 4.1 Quick Search — Build
+### 4.1 Quick Search — Simulated (see scope note)
 Route `/` (home) and `/search` (results). Prototype: `pHome`, `pSearch`, `runSearch`, `runCompare`, `cmpBody`.
 
 Two modes in a segmented switch: **Search clauses** and **Compare vendors**. Each mode has its own placeholder, suggested chips per role, and submit label.
@@ -75,7 +75,7 @@ Two modes in a segmented switch: **Search clauses** and **Compare vendors**. Eac
 
 Acceptance: chips from the prototype for each role return non-empty, sensible results on seed data; "termination without penalty" returns termination clauses with Meaning match badges; Arabic query "الإنهاء" returns termination clauses; compare "Liability caps across vendors" flags Hayat and Saudi Fleet (no cap found) and Nour (SAR 500K, 0.45× fees, below 1×); Sehha (insurance) shows "Not applicable".
 
-### 4.2 Saved searches — Build
+### 4.2 Saved searches — Simulated (see scope note)
 Prototype `pSaved`. Table: Search (query + "Search/Compare · concepts"), Results last run, Saved, Last run, actions (Run, Delete). Clicking a row re-runs it in the right mode on current data and updates "Last run" and the count. Empty state as prototype.
 
 ### 4.3 Contracts (repository) — Build
@@ -142,7 +142,7 @@ Prototype `pVendors`, `vendorDrawer`, `vendorRows`.
 - Drawer: KPIs, contacts, contracts (with next date), Export, Renewal brief.
 - Vendors are created by classification/extraction (party names) and matched to existing ones by normalized name or CR number.
 
-### 4.10 AI reports — Build (PowerPoint export Simulated)
+### 4.10 AI reports — Simulated (see scope note)
 Prototype `pReports`, `dash`, `genReport`.
 - Left card **Saved reports** (+ New). Right: the question box "What do you want to report? — try …" + Generate; the current report card with title, "Last run … · from N contracts", Run again, Export to PowerPoint.
 - Generate: AI step `report.plan` (Sonnet) turns the question into a **query spec** (validated); code compiles it to SQL on read-only views and renders KPI tiles, bar lists and tables like `dash()`. Unsupported → "The contracts do not hold the data this question needs. Mohla will not estimate it."

@@ -26,7 +26,8 @@ Postgres (Supabase) + Storage           Anthropic API (Haiku, Sonnet)
 | API | Next.js route handlers | Build | One demo org; role from a cookie set by "View as" |
 | API | Audit log | Build | Table `audit_log` |
 | API | SSO, roles, row-level security | Later | Keep `org_id` on every table now |
-| Services | Contracts, Dates engine, Search (Quick Search + compare), Renewal brief, Reports | Build | |
+| Services | Contracts (incl. upload), Dates engine, Renewal brief | Build | |
+| Services | Quick Search, Saved searches, AI reports | Simulated | saved reports read real numbers from views |
 | Services | Knowledge base, Obligations, Vendors, free-chat Assistant | Simulated | read-only screens, see 01 §4 scope note |
 | Services | Agents | Simulated | |
 | Services | Integrations | Simulated | |
@@ -36,9 +37,9 @@ Postgres (Supabase) + Storage           Anthropic API (Haiku, Sonnet)
 | AI | Extract (Sonnet) | Build (T7) | |
 | AI | Check (code) | Build (T7) | quote, conflict, confidence, playbook, amendments |
 | AI | Chunk + embed, vector search, rerank | Later | Postgres full-text + AI query understanding instead |
-| AI | Route (code rule) | Build | contract in scope → contract path, else portfolio path |
+| AI | Route (code rule) | Simulated | contract in scope → contract path, else portfolio path |
 | AI | Generate (Sonnet) + cite check (code) | Build | |
-| AI | Plan query (Sonnet) → compile SQL (code) → run | Build | |
+| AI | Plan query (Sonnet) → compile SQL (code) → run | Simulated (saved reports run their SQL for real) | |
 | AI | LLM gateway | Build (thin) | model per step, retries, timeouts, cost log, daily budget |
 | AI | Evals | Stretch (T8) | `npm run eval` on the 11 samples |
 | Workers | Upload processed step by step, client-driven | Build (T7) | no queue |

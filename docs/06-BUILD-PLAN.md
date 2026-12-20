@@ -2,7 +2,7 @@
 
 One task per agent session, in order. Each task lists what to read, what to build, and **Done when** — checks the agent runs itself before committing. Suggested effort: **High** for tasks marked ★ (data and AI), **Medium** for the rest.
 
-> **Scope decision (20 Dec 2026):** build Quick Search, Contracts (including live upload: Read → Classify → Extract → Check), Renewals and AI reports for real; everything else is Simulated (see 01 §4). Do the tasks in the order below. Tasks marked *Stretch* are done only if the person asks after T17.
+> **Scope decision (20 Dec 2026, revised):** built for real — Contracts (table, viewer, verify/edit/resolve), **live upload** (Read → Classify → Extract → Check), **Renewals** with reminder rules, and the **renewal brief**. Everything else is Simulated (see 01 §4), including Quick Search, Saved searches and AI reports. Do the tasks in the order below.
 
 | Order | # | Task | Read |
 |---|---|---|---|
@@ -14,14 +14,14 @@ One task per agent session, in order. Each task lists what to read, what to buil
 | ✅ | T5 | Contracts tab, Pending review, document viewer (read-only) | 01 §4.3 §4.5, 08 |
 | ✅ | T9 | Viewer actions: verify, edit, resolve, audit | 01 §4.5, 04 |
 | ✅ | T6 ★ | LLM gateway + Read + Segment + Classify | 05 §0–2 |
-| 3 | T7 ★ | Extract + Check + live upload flow | 05 §3–4, 01 §4.4 |
-| 4 | T10 ★ | Dates engine + Renewals + reminder rules | 05 §8, 01 §4.7 |
-| 5 | T12 ★ | Renewal brief + cite check (brief only) | 05 §9, 01 §4.6 |
-| 6 | T13 ★ | Quick Search: search clauses, compare vendors, saved searches | 05 §5 §10, 01 §4.1–4.2 |
-| 7 | T14 ★ | AI reports | 05 §6, 01 §4.10 |
-| 8 | T11 | Simulated screens: Obligations, Vendors, Agents, Knowledge base, Integrations | 01 §4 scope note, prototype |
-| 9 | T16 | Hardening (trimmed) | 01 §5, 02 |
-| 10 | T17 | Deploy + README + E2E flows | 01 §2 |
+| 1 | T7 ★ | Extract + Check + live upload flow | 05 §3–4, 01 §4.4 |
+| 2 | T10 ★ | Dates engine + Renewals + reminder rules | 05 §8, 01 §4.7 |
+| 3 | T12 ★ | Renewal brief + cite check (brief only) | 05 §9, 01 §4.6 |
+| 4 | T11 | Simulated screens: Quick Search, Saved searches, AI reports, Obligations, Vendors, Agents, Knowledge base, Integrations | 01 §4 scope note, prototype |
+| 5 | T16 | Hardening (trimmed) | 01 §5, 02 |
+| 6 | T17 | Deploy + README + E2E flows | 01 §2 |
+| Simulated | T13 | Quick Search — now Simulated inside T11 | — |
+| Simulated | T14 | AI reports — now Simulated inside T11 | — |
 | Stretch | T8 ★ | Evals | 05 §12, 07 |
 | Cut | T15 | Agents (now Simulated inside T11) | — |
 
@@ -73,29 +73,27 @@ Build: `engine.ts` (pure, unit-tested per 05 §8), `recompute`, events API, summ
 **Done when:** unit tests: Hayat opt-out 2026-12-31 and window from 2026-09-02, Burj break window, Fleet guarantee 2027-01-15; the calendar and timeline match the prototype for 2026 and 2027; Flow B works (`flow-b.spec.ts`).
 
 ### T11 — Simulated screens
-Build: Obligations, Vendors, Agents, Knowledge base, Integrations — same layout and content as the prototype, read-only. Use the seeded DB where a view exists (`v_obligations`, vendors + `v_contract_terms`), else static data from `prototype/data.js`. Every action button shows a toast "Simulated — not part of this slice". No AI calls, no writes.
-**Done when:** each screen matches the prototype by eye (Playwright screenshots); every action shows the Simulated toast; no network call to `/api/ask` or the Anthropic API from these screens.
+Build, read-only, matching the prototype: **Quick Search** (home: search box, mode switch, role chips; submitting any query shows the prototype's result set for the closest example query, with a "Simulated" note), **Saved searches** (prototype list; run shows the stored result), **AI reports** (saved reports r1–r4 rendered from the seeded database views with real numbers; "Generate" for the prototype's example question "committed spend by department for 2027" shows report r1, any other question shows "Simulated in this slice"; Export shows a toast), **Obligations**, **Vendors**, **Agents**, **Knowledge base**, **Integrations**. Use the seeded DB where a view exists (`v_obligations`, `v_contract_terms`, report SQL over views), else static data from `prototype/data.js`. Every other action shows a toast "Simulated — not part of this slice". No AI calls, no writes.
+**Done when:** each screen matches the prototype by eye (Playwright screenshots); report r1 shows HR SAR 6.24M as largest and SAR 22.04M committed (from the DB, not hard-coded); every simulated action shows the toast; no call to the Anthropic API from these screens.
 
 ### T12 ★ — Renewal brief (Assistant, brief only)
 Build: `gateway.ts` per 05 §0 if not built yet (tool-forced output, zod, retries, daily budget, `llm_calls`), `/api/brief/:id` with cite check, Assistant panel showing the brief with numbered citation chips that open their clause in the viewer, Send (Simulated) and Copy. "Renewal brief" button in the viewer opens it. The free-chat box shows "Simulated in this slice".
 **Done when:** "Renewal brief for Hayat Facilities" matches the prototype's sections and facts, every citation opens its clause; a forced fake citation in a unit test gets dropped; Flow A works end to end (`flow-a.spec.ts`); with the API key unset the brief shows "AI unavailable" gracefully.
 
-### T13 ★ — Quick Search
-Build: (uses `gateway.ts` from T12) home with mode switch and role chips, `/api/search` (understand + full-text + topics + ranking), results page, `/api/compare` (plan + values + flags), Saved searches page and run/delete.
-**Done when:** the acceptance checks in 01 §4.1 pass; saved searches re-run with updated counts.
+### T13 — Simulated (inside T11)
 
-### T14 ★ — AI reports
-Build: ReportSpec (zod), compiler (parameterized SQL templates over the views only), runner, `/api/reports*`, Reports page with saved list, generate, run again, export toast; seed r1–r4.
-**Done when:** Flow C works (`flow-c.spec.ts`): "committed spend by department for 2027" shows HR SAR 6.24M as largest department and SAR 22.04M committed (the prototype's numbers on seed data); Run again returns identical numbers; "How much did we save last year?" returns the unsupported message.
+
+### T14 — Simulated (inside T11)
+
 
 ### T15 — Cut
 Agents and Integrations are Simulated inside T11.
 
 
 ### T16 — Hardening (trimmed)
-Build: rate limits on `/api/search`, `/api/compare`, `/api/brief`, `/api/reports/generate`; daily budget handling; error envelope on every API route; empty states and Reset demo data for the four built screens; loading states; 404 page.
-**Done when:** the four built screens have empty states (after Reset → empty); hitting a limit shows the friendly message; with `ANTHROPIC_API_KEY` unset, Contracts, Renewals, saved searches and saved reports still work and the AI actions show "AI unavailable" gracefully.
+Build: rate limits on `/api/uploads` and `/api/brief`; daily budget handling; error envelope on every API route; empty states and Reset demo data for Contracts and Renewals; loading states; 404 page; block Delete on seeded contracts in production (toast "Use Reset demo data") so reviewers can't break the demo.
+**Done when:** hitting a limit shows the friendly message; with `ANTHROPIC_API_KEY` unset, Contracts, Renewals and all simulated screens still work, and Upload/brief show "AI unavailable" gracefully.
 
 ### T17 — Deploy, README, E2E
-Build: Vercel project linked to GitHub, env vars set by the person in Vercel (list them in README), Supabase production database migrated and seeded, Playwright flows A, B, C against the deployed URL, README (what it is, the 3 flows, what is built vs Simulated, run steps, architecture picture, "Left out, and why", AI tools used, data note), final BUILD-LOG entry.
-**Done when:** the deployed link runs flows A, B, C; README run steps work on a clean clone.
+Build: Vercel project linked to GitHub, env vars set by the person in Vercel (list them in README), Supabase production database migrated and seeded, Playwright flows A (with brief), B and live upload against the deployed URL; Flow C walked through the simulated AI reports screen, README (what it is, the 3 flows, what is built vs Simulated, run steps, architecture picture, "Left out, and why", AI tools used, data note), final BUILD-LOG entry.
+**Done when:** the deployed link runs flows A, B and upload, and Flow C shows report r1; README run steps work on a clean clone.
