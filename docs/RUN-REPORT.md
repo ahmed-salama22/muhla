@@ -22,3 +22,18 @@ Started 20 Dec 2026. Coordinator: Claude Code (Opus 5.5), one fresh sub-agent pe
 - **Spend:** $0.3192 (local run $0.17, deployed run $0.15). Running total **$0.3307**.
 - **Decisions:** document dates + quotes stored in new column `documents.date_quotes` (migration 0003, applied) instead of new registry fields; amendments record only the fields they replace; quote match treats curly/straight quotes and dash variants as equal; "N values found" counts fields with a value (20 vs the prototype mock's 18).
 - **For the person:** nothing required. Note that Retry in Pending review calls Claude for real (~$0.05–0.10 per file). Classify labelled the Dammam lease "other" in one run and "master" in another, which is a candidate for T8 evals.
+
+## T10 — Dates engine, Renewals, reminder rules ✅
+
+- **Commit:** `14309c4` feat(renewals). On origin/main.
+- **Coordinator verification:** typecheck, lint, test (220/220), build pass; https://mohla-three.vercel.app/renewals returns 200.
+- **Done-when:**
+  - Unit tests: Hayat opt-out 2026-12-31, window from 2026-09-02; Burj break 2027-02-01 → 2027-04-30; Fleet guarantee 2027-01-15 ✅
+  - Calendar and timeline match the prototype for 2026 and 2027 ✅. A unit test runs the prototype's own `events()` on `prototype/data.js` and compares every dated event; screenshots were checked by eye.
+  - Flow B (`flow-b.spec.ts`) ✅
+- **Tests:** 220 unit (14 new). e2e 26 passed + 1 skipped (live AI).
+- **Fix outside scope:** full e2e runs hung because queries pipelined on one connection stalled behind Supabase's transaction pooler. Set `max_pipeline: 1` and `idle_timeout: 20` in `src/lib/db/client.ts`; the suite went from 4.1 to 2.5 min. This is the likely cause of T7's flaky waits.
+- **Spend:** $0.00. Running total **$0.3307**.
+- **Decisions:** fixed-term end shown as "Contract ends" (prototype) rather than "Expiry" (05 §8); "Bank guarantee expires" label (prototype); obligation status derived from today at read time; reminders planned for every matching event even if the send date has passed; rule changes not audited; the seed spaces contract `created_at` 1 s apart to reproduce the prototype's ordering; rules form layout fixed so Channel is visible (the prototype pushes it out of the modal).
+- **Left for T12:** "Ask a follow-up" doesn't pre-fill the question; the drawer's "Renewal brief" shows "Not available yet".
+- **For the person:** nothing. The shared Supabase DB was re-seeded with `db:seed` (AI history kept).
