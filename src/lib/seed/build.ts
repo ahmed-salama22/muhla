@@ -5,12 +5,14 @@
 //   clause from each document's `evidence` map) → obligations o1–o11 → the 3 pending documents.
 import type { schema } from "../db/client";
 import { FIELDS, getField, isFieldKey, valueColumn, type FieldDef } from "../fields";
+import { boxesFileName, boxesFor, parseBoxesFile, type BoxesFile } from "../pdf/boxes";
 import { readTextLayer, type PdfPage } from "../pdf/text-layer";
 import { normalizeVendorName } from "../vendors/normalize";
 import {
   CONTRACT_FILES,
   EXPECTED,
   PENDING_FILES,
+  clauseRef,
   type Clause,
   type ExpectedField,
   type SampleDoc,
@@ -61,6 +63,8 @@ export interface SeedOptions {
   today: string;
   /** Returns the bytes of a generated sample file (local disk in the CLI, Storage in the API). */
   readFile: (file: SeedFile) => Promise<Uint8Array>;
+  /** Returns a document's clause boxes file, or null when there is none (highlight falls back to words). */
+  readBoxes?: (file: SeedFile) => Promise<Uint8Array | null>;
   newId?: () => string;
 }
 
@@ -68,8 +72,20 @@ const PDF = "application/pdf";
 const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
 /** Storage keys of the generated sample files: samples/out/<docSlug>.pdf and samples/out/pending/<name>. */
-export function seedFiles(orgSlug: string): { contracts: SeedFile[]; pending: SeedFile[] } {
+export function seedFiles(orgSlug: string): {
+  contracts: SeedFile[];
+  pending: SeedFile[];
+  boxes: SeedFile[];
+} {
+  const pdfDocs = [...CONTRACT_FILES, ...PENDING_FILES]
+    .flatMap((f) => f.documents)
+    .filter((d) => d.format !== "docx");
   return {
+    boxes: pdfDocs.map((d) => ({
+      key: `${orgSlug}/seed/${boxesFileName(d.docSlug)}`,
+      fileName: boxesFileName(d.docSlug),
+      mime: "application/json",
+    })),
     contracts: CONTRACT_FILES.flatMap((f) =>
       f.documents.map((d) => ({
         key: `${orgSlug}/seed/${d.docSlug}.pdf`,
@@ -132,8 +148,6 @@ const ABSENCE_REASON: Record<string, string> = {
   payment_terms: "No payment clause in the contract",
   liability_cap_amount: "No liability cap clause in the contract",
 };
-
-const clauseRef = (c: Clause) => (c.schedule ? `Schedule ${c.schedule}, ${c.no}` : c.no);
 
 function layoutLang(doc: SampleDoc): "ar" | "en" | "bilingual" {
   if (doc.layout === "ar") return "ar";
@@ -258,6 +272,7 @@ async function buildDocument(
   doc: SampleDoc,
   file: SeedFile,
   bytes: Uint8Array,
+  boxes: BoxesFile | null,
   extra: Partial<Insert<typeof schema.documents>>,
 ): Promise<DocBuild> {
   const docId = ids();
@@ -350,6 +365,7 @@ async function buildDocument(
         pageTo: page,
         charStart: at?.start ?? null,
         charEnd: at?.end ?? null,
+        boxes: boxesFor(boxes, ref, lang),
       };
       plan.clauses.push(row);
       build.clauseRows.set(id, row);
@@ -548,6 +564,11 @@ export async function buildSeedPlan(opts: SeedOptions): Promise<SeedPlan> {
   plan.reminderRules = reminderRuleRows(orgId, ids);
 
   const files = seedFiles(opts.orgSlug);
+  const boxesOf = async (doc: SampleDoc): Promise<BoxesFile | null> => {
+    const f = files.boxes.find((b) => b.fileName === boxesFileName(doc.docSlug));
+    if (!f || !opts.readBoxes) return null;
+    return parseBoxesFile(await opts.readBoxes(f).catch(() => null));
+  };
   const fileFor = (name: string, list: SeedFile[]) => {
     const f = list.find((x) => x.fileName === name);
     if (!f) throw new Error(`Seed: no file ${name}`);
@@ -613,9 +634,17 @@ export async function buildSeedPlan(opts: SeedOptions): Promise<SeedPlan> {
             ? "en"
             : null;
       builds.push(
-        await buildDocument(plan, ids, orgId, contractId, doc, f, await opts.readFile(f), {
-          prevailingLanguage: prevailing,
-        }),
+        await buildDocument(
+          plan,
+          ids,
+          orgId,
+          contractId,
+          doc,
+          f,
+          await opts.readFile(f),
+          await boxesOf(doc),
+          { prevailingLanguage: prevailing },
+        ),
       );
     }
     docsBySlug.set(c.slug, builds);
@@ -678,10 +707,20 @@ export async function buildSeedPlan(opts: SeedOptions): Promise<SeedPlan> {
     if (!sample) throw new Error(`Seed: pending file "${p.name}" has no samples/extra entry`);
     const doc = resolveFrom(sample);
     const f = fileFor(p.name, files.pending);
-    await buildDocument(plan, ids, orgId, null, doc, f, await opts.readFile(f), {
-      status: "needs_review",
-      statusReason: p.issue,
-    });
+    await buildDocument(
+      plan,
+      ids,
+      orgId,
+      null,
+      doc,
+      f,
+      await opts.readFile(f),
+      await boxesOf(doc),
+      {
+        status: "needs_review",
+        statusReason: p.issue,
+      },
+    );
   }
 
   return plan;

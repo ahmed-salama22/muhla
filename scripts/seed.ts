@@ -7,7 +7,7 @@ import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
 import { getToday } from "../src/lib/dates/today";
 import { buildSeedPlan, seedFiles } from "../src/lib/seed/build";
-import { readLocalFile } from "../src/lib/seed/local";
+import { readLocalBoxes, readLocalFile } from "../src/lib/seed/local";
 import { writeSeed, type AnyDb } from "../src/lib/seed/run";
 import { verifySeed } from "../src/lib/seed/verify";
 import { bucketName, ensureBucket, putFile } from "../src/lib/storage";
@@ -53,11 +53,26 @@ try {
     const files = seedFiles(orgSlug);
     const all = [...files.contracts, ...files.pending];
     for (const f of all) await putFile(f.key, await readLocalFile(f), f.mime);
+    let boxes = 0;
+    for (const f of files.boxes) {
+      const bytes = await readLocalBoxes(f);
+      if (bytes) {
+        await putFile(f.key, bytes, f.mime);
+        boxes++;
+      }
+    }
+    console.log(`Uploaded ${boxes} clause box files.`);
     console.log(
       `Uploaded ${all.length} files to Storage bucket "${bucketName()}" under ${orgSlug}/seed/.`,
     );
   }
-  const plan = await buildSeedPlan({ orgSlug, mode, today: getToday(), readFile: readLocalFile });
+  const plan = await buildSeedPlan({
+    orgSlug,
+    mode,
+    today: getToday(),
+    readFile: readLocalFile,
+    readBoxes: readLocalBoxes,
+  });
   await writeSeed(db, plan);
   const { problems, summary } = await verifySeed(db, orgSlug);
   console.log(

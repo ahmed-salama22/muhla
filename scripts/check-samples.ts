@@ -3,6 +3,8 @@
 //   Arabic letter by letter) and scans have none; page counts follow the short-document rule;
 //   the .docx is a valid zip with its text; two Arabic pages and two scans are rendered with pdf.js
 //   in Chromium to tests/screens/samples-*.png for a check by eye.
+//   Clause boxes (T5): every clause of every PDF has a box per language; in text PDFs the words of
+//   the text layer inside the box are that clause's words (English verbatim, Arabic by letters).
 import { readFileSync, mkdirSync, existsSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
@@ -10,7 +12,9 @@ import { chromium } from "@playwright/test";
 import { PDFDocument } from "pdf-lib";
 import { extractText, getDocumentProxy } from "unpdf";
 import { loadContracts, loadExtras } from "./make-samples/load";
-import { FOOTER, type SampleDoc } from "./make-samples/types";
+import { FOOTER, clauseRef, type SampleDoc } from "./make-samples/types";
+import { boxesFileName, parseBoxesFile, type Box } from "../src/lib/pdf/boxes";
+import { readTextLayer, type Word } from "../src/lib/pdf/text-layer";
 
 const ROOT = join(import.meta.dirname, "..");
 const OUT = join(ROOT, "samples/out");
@@ -167,6 +171,71 @@ async function screenshots(shots: { file: string; page: number; name: string }[]
   return shots.map((s) => `tests/screens/samples-${s.name}.png`);
 }
 
+const A4 = { w: 595.28, h: 841.89 };
+const inside = (w: Word, b: Box) => {
+  const cx = w.x + w.w / 2;
+  const cy = w.y + w.h / 2;
+  return cx >= b.x - 1 && cx <= b.x + b.w + 1 && cy >= b.y - 1 && cy <= b.y + b.h + 1;
+};
+const bare = (s: string) => squash(s).replace(/[\s-]/g, "");
+
+async function checkBoxes(t: Target): Promise<string> {
+  const where = boxesFileName(t.doc.docSlug);
+  const file = parseBoxesFile(
+    existsSync(join(OUT, where)) ? new Uint8Array(readFileSync(join(OUT, where))) : null,
+  );
+  if (!file) {
+    fail(where, "missing or malformed");
+    return where;
+  }
+  const layer = t.doc.scan ? null : await readTextLayer(new Uint8Array(readFileSync(t.path)));
+  let n = 0;
+  for (const c of t.doc.clauses) {
+    for (const lang of ["en", "ar"] as const) {
+      const text = c[lang];
+      if (
+        !text ||
+        (lang === "en" && t.doc.layout === "ar") ||
+        (lang === "ar" && t.doc.layout === "en")
+      )
+        continue;
+      const ref = `${clauseRef(c)} ${lang}`;
+      const boxes = file.clauses.find((x) => x.ref === clauseRef(c) && x.lang === lang)?.boxes;
+      if (!boxes?.length) {
+        fail(where, `${ref}: no box`);
+        continue;
+      }
+      n++;
+      for (const b of boxes) {
+        if (b.x < 0 || b.y < 0 || b.x + b.w > A4.w + 1 || b.y + b.h > A4.h + 1)
+          fail(where, `${ref}: box outside the page`);
+        if (t.doc.scan && b.page !== (c.page ?? 1))
+          fail(where, `${ref}: box on page ${b.page}, clause on ${c.page}`);
+      }
+      if (!layer) continue;
+      const words = boxes.flatMap((b) =>
+        (layer.pages[b.page - 1]?.words ?? []).filter((w) => inside(w, b)),
+      );
+      const got = words.map((w) => w.t).join(" ");
+      if (lang === "en") {
+        if (!bare(got).includes(bare(text)))
+          fail(where, `${ref}: box does not hold the clause text`);
+        // Precision: nothing but the heading and the clause (no neighbour clause inside the box).
+        const extra = bare(got).length - bare(`${c.no}${c.heading ?? ""}${text}`).length;
+        if (extra > 4) fail(where, `${ref}: box holds ${extra} characters of other text`);
+      } else {
+        const recall = arabicRecall(text, got);
+        if (recall < 0.98)
+          fail(where, `${ref}: box holds ${(recall * 100).toFixed(0)}% of the Arabic letters`);
+        const extra =
+          arabicLetters(got).length - arabicLetters(`البند ${c.heading_ar ?? ""}${text}`).length;
+        if (extra > 4) fail(where, `${ref}: box holds ${extra} Arabic letters of other text`);
+      }
+    }
+  }
+  return `${where}: ${n} clause boxes${layer ? " match the text layer" : " (scan)"}`;
+}
+
 async function main() {
   if (!existsSync(OUT)) throw new Error("samples/out/ is missing: run npm run samples first");
   const lines: string[] = [];
@@ -176,6 +245,12 @@ async function main() {
       continue;
     }
     lines.push(t.doc.format === "docx" ? checkDocx(t) : await checkPdf(t));
+  }
+  const seen = new Set<string>();
+  for (const t of targets()) {
+    if (t.doc.format === "docx" || seen.has(t.doc.docSlug) || !existsSync(t.path)) continue;
+    seen.add(t.doc.docSlug);
+    lines.push(await checkBoxes(t));
   }
   console.log(lines.join("\n"));
   const shots = await screenshots([

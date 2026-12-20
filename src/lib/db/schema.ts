@@ -266,6 +266,8 @@ export const clauses = pgTable(
     tsv: tsvector("tsv").generatedAlwaysAs(
       sql`to_tsvector('english', coalesce(heading, '') || ' ' || text) || to_tsvector('simple', coalesce(heading, '') || ' ' || text)`,
     ),
+    /** Where the clause sits on each page, in PDF points (top-left origin); null when unknown. */
+    boxes: jsonb("boxes").$type<{ page: number; x: number; y: number; w: number; h: number }[]>(),
   },
   (t) => [
     index("clauses_doc_idx").on(t.documentId, t.ord),

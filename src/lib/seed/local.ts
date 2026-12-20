@@ -16,3 +16,9 @@ export async function readLocalFile(file: SeedFile): Promise<Uint8Array> {
   if (!existsSync(path)) throw new Error(`${path} is missing. Run \`npm run samples\` first.`);
   return new Uint8Array(readFileSync(path));
 }
+
+/** A document's clause boxes from samples/out/, or null when the file is not there. */
+export async function readLocalBoxes(file: SeedFile): Promise<Uint8Array | null> {
+  const path = join(SAMPLES_OUT, file.fileName);
+  return existsSync(path) ? new Uint8Array(readFileSync(path)) : null;
+}

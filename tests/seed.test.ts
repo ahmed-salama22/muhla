@@ -5,7 +5,7 @@ import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildSeedPlan, locate, type SeedPlan } from "@/lib/seed/build";
-import { SAMPLES_OUT, readLocalFile } from "@/lib/seed/local";
+import { SAMPLES_OUT, readLocalBoxes, readLocalFile } from "@/lib/seed/local";
 import { writeSeed, type AnyDb } from "@/lib/seed/run";
 import { verifySeed } from "@/lib/seed/verify";
 
@@ -43,6 +43,7 @@ describe.skipIf(!haveSamples)("golden seed", () => {
       mode: "sample",
       today: TODAY,
       readFile: readLocalFile,
+      readBoxes: readLocalBoxes,
     });
     await writeSeed(db, plan);
   }, 120_000);
@@ -103,6 +104,7 @@ describe.skipIf(!haveSamples)("golden seed", () => {
       mode: "sample",
       today: TODAY,
       readFile: readLocalFile,
+      readBoxes: readLocalBoxes,
     });
     await writeSeed(db, again);
     const { problems, summary } = await verifySeed(db, "al-mada");
@@ -114,6 +116,7 @@ describe.skipIf(!haveSamples)("golden seed", () => {
       mode: "empty",
       today: TODAY,
       readFile: readLocalFile,
+      readBoxes: readLocalBoxes,
     });
     await writeSeed(db, empty);
     const after = await verifySeed(db, "al-mada");

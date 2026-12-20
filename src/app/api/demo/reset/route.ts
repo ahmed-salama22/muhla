@@ -30,6 +30,7 @@ export async function POST(req: Request) {
       mode: parsed.data.mode,
       today: getToday(),
       readFile: (f) => getFile(f.key),
+      readBoxes: (f) => getFile(f.key).catch(() => null),
     });
     await writeSeed(getDb() as unknown as AnyDb, plan);
     return NextResponse.json({ ok: true });

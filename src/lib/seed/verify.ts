@@ -174,6 +174,30 @@ export async function verifySeed(
     }
   }
 
+  // 6. Clause boxes (T5): every clause of a PDF has its boxes; Hayat's notice clause has an English and
+  //    an Arabic box on the same page (the viewer highlights both when the field is in conflict).
+  const noBoxes = await json<Row>(
+    db,
+    sql`select d.file_name, cl.clause_no, cl.lang from clauses cl join documents d on d.id = cl.document_id
+        where cl.org_id = ${orgId} and d.mime = 'application/pdf'
+          and (cl.boxes is null or jsonb_array_length(cl.boxes) = 0)`,
+  );
+  if (noBoxes.length)
+    problems.push(
+      `${noBoxes.length} PDF clauses have no boxes (run npm run samples), e.g. ${JSON.stringify(noBoxes[0])}`,
+    );
+  const noticeBoxes = await json<{ lang: string; boxes: { page: number }[] | null }>(
+    db,
+    sql`select cl.lang, cl.boxes from extracted_fields f join clauses cl on cl.id = f.clause_id
+        join contracts c on c.id = f.contract_id
+        where f.org_id = ${orgId} and c.slug = 'c-hayat' and f.field_key = 'notice_days' and f.is_current`,
+  );
+  const pagesOf = (l: string) => noticeBoxes.find((b) => b.lang === l)?.boxes?.map((b) => b.page);
+  if (!pagesOf("en")?.length || !pagesOf("ar")?.length || pagesOf("en")?.[0] !== pagesOf("ar")?.[0])
+    problems.push(
+      `c-hayat.notice_days: expected EN and AR clause boxes on one page, got ${JSON.stringify(noticeBoxes)}`,
+    );
+
   const [counts] = await json<SeedSummary>(
     db,
     sql`select

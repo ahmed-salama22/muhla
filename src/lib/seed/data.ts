@@ -18,6 +18,7 @@ import gulfPrint from "../../../samples/extra/gulf-print.json";
 import rihlaDraft from "../../../samples/extra/rihla-order-form-2027-draft.json";
 
 export type { Clause, SampleDoc, SampleFile } from "../../../scripts/make-samples/types";
+export { clauseRef } from "../../../scripts/make-samples/types";
 
 export interface ExpectedField {
   value?: string | number | boolean | null;

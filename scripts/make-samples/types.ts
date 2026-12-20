@@ -47,6 +47,10 @@ export interface Clause {
   page?: number;
 }
 
+/** How a clause is cited and stored as clause_no: "12.2", or "Schedule 2, 3.4". */
+export const clauseRef = (c: Pick<Clause, "no" | "schedule">) =>
+  c.schedule ? `Schedule ${c.schedule}, ${c.no}` : c.no;
+
 export interface Party {
   name: string;
   name_ar: string;

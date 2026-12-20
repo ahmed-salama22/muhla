@@ -143,7 +143,9 @@ create table clauses (
   tsv             tsvector generated always as (
                     to_tsvector('english', coalesce(heading, '') || ' ' || text) ||
                     to_tsvector('simple',  coalesce(heading, '') || ' ' || text)
-                  ) stored
+                  ) stored,
+  boxes           jsonb                   -- [{page, x, y, w, h}] in PDF points, top-left origin: where the clause
+                                          -- sits on each page (viewer highlight); null when unknown (added in T5)
 );
 create index clauses_doc_idx on clauses(document_id, ord);
 create index clauses_tsv_idx on clauses using gin(tsv);

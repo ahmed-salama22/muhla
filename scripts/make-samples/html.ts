@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { FOOTER, ORG, type Clause, type Party, type SampleDoc } from "./types";
+import { FOOTER, ORG, clauseRef, type Clause, type Party, type SampleDoc } from "./types";
 
 const require = createRequire(import.meta.url);
 const ROOT = join(import.meta.dirname, "../..");
@@ -86,9 +86,13 @@ function arHead(c: Clause) {
 
 function clauseHtml(doc: SampleDoc, c: Clause): string {
   const s = doc.smudge;
-  const en = c.en ? `<div class="en" lang="en">${enHead(c)}<p>${body(c.en, s)}</p></div>` : "";
+  // data-ref/data-lang let the generator measure each clause's box on the page (boxes.ts).
+  const tag = (lang: string) => `data-ref="${esc(clauseRef(c))}" data-lang="${lang}"`;
+  const en = c.en
+    ? `<div class="en" lang="en" ${tag("en")}>${enHead(c)}<p>${body(c.en, s)}</p></div>`
+    : "";
   const ar = c.ar
-    ? `<div class="ar" lang="ar" dir="rtl">${arHead(c)}<p>${body(c.ar, s)}</p></div>`
+    ? `<div class="ar" lang="ar" dir="rtl" ${tag("ar")}>${arHead(c)}<p>${body(c.ar, s)}</p></div>`
     : "";
   if (doc.layout === "bilingual-columns") return `<div class="cl cols">${en}${ar}</div>`;
   return `<div class="cl">${doc.layout === "ar" ? ar : en}${doc.layout === "bilingual-sequential" ? ar : ""}</div>`;
