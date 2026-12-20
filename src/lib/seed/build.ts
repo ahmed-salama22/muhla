@@ -13,7 +13,6 @@ import {
   EXPECTED,
   PENDING_FILES,
   clauseRef,
-  type Clause,
   type ExpectedField,
   type SampleDoc,
   type SampleFile,

@@ -41,3 +41,21 @@ export async function getFile(key: string): Promise<Uint8Array> {
     throw new Error(`Storage: ${key} not found${error ? `: ${error.message}` : ""}`);
   return new Uint8Array(await data.arrayBuffer());
 }
+
+/** A short-lived signed URL for reading a file in the browser (pdf.js, Download original). */
+export async function signedUrl(key: string, seconds = 600): Promise<string | null> {
+  const { data, error } = await supabase().storage.from(bucketName()).createSignedUrl(key, seconds);
+  if (error || !data) return null;
+  return data.signedUrl;
+}
+
+/**
+ * Remove files of deleted documents. Seed sources (<org>/seed/…) are kept: "Reset demo data" reads
+ * them back, so deleting a seeded contract must not break the next reset.
+ */
+export async function removeFiles(keys: string[]): Promise<void> {
+  const own = keys.filter((k) => !k.includes("/seed/"));
+  if (!own.length) return;
+  const { error } = await supabase().storage.from(bucketName()).remove(own);
+  if (error) console.error(`Storage: could not remove ${own.length} files: ${error.message}`);
+}

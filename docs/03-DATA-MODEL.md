@@ -25,6 +25,8 @@ orgs ─┬─ users
 - **Bilingual conflict**: an AR row and an EN row, both `is_current`, sharing `conflict_group`, both `trust='conflict'` until resolved.
 - **Person's edit**: new row `set_by='person'`, `trust='verified'`; the AI row becomes `is_current=false` (kept for history).
 
+**Where a clause sits on the page.** `pages.words` holds the text layer's word boxes; `clauses.boxes` (added in T5) holds the clause's own rectangles, `[{page, x, y, w, h}]` in PDF points from the top-left, recorded by the samples generator when it renders the PDF (`samples/out/<docSlug>.boxes.json`). The viewer highlights a clause with `boxes` in every language and falls back to `words` only when `boxes` is null (Arabic comes back from a text layer in visual order, so word matching can't place it).
+
 **Calculated values** (opt-out deadline, decision window) are never stored in `extracted_fields`. They live in `contract_events` with `basis` text and the ids of the fields they came from, and are shown with the Calculated badge.
 
 ## Field registry

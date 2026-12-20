@@ -1,0 +1,202 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+import type { ContractDetail } from "@/lib/contracts/detail";
+import type { ViewerField } from "@/lib/contracts/viewer-fields";
+import type { DocumentDetail } from "@/lib/documents/queries";
+import type { Word } from "@/lib/pdf/text-layer";
+import { pagesLabel } from "../contracts/ContractsTable";
+import { NOT_YET } from "../ToastButton";
+import { useShell } from "../shell/ShellContext";
+import { ExtractedPane } from "./ExtractedPane";
+import { PdfPages } from "./PdfPages";
+import { TextPanel } from "./TextPanel";
+
+const ASK_CHIPS = [
+  "Renewal brief for this contract",
+  "What are the termination rights?",
+  "What obligations are due?",
+];
+
+// The document viewer (01 §4.5; prototype openDoc / renderViewer): a full-screen overlay with the
+// document on the left (pdf.js pages, or the page image plus a text panel for scans) and the
+// Extracted / Ask tabs on the right. Route: /documents/[id]?clause=<id>.
+export function Viewer({
+  contract,
+  initialDoc,
+  initialHighlight,
+  orgName,
+}: {
+  contract: ContractDetail | null;
+  initialDoc: DocumentDetail;
+  initialHighlight: string[];
+  orgName: string;
+}) {
+  const router = useRouter();
+  const shell = useShell();
+  const [doc, setDoc] = useState(initialDoc);
+  const [highlight, setHighlight] = useState<string[]>(initialHighlight);
+  const [tab, setTab] = useState<"extracted" | "ask">("extracted");
+  const [loading, setLoading] = useState(false);
+
+  const d = doc.document;
+  const vendor = contract?.vendor.name ?? "Pending review";
+  const pageWords = useMemo(
+    () => new Map<number, Word[] | null>(doc.pages.map((p) => [p.pageNo, p.words])),
+    [doc.pages],
+  );
+
+  async function openDocument(id: string, hl: string[] = []) {
+    if (id === d.id) {
+      setHighlight(hl);
+      return;
+    }
+    setLoading(true);
+    const res = await fetch(`/api/documents/${id}`).catch(() => null);
+    setLoading(false);
+    if (!res?.ok) return shell.toast("Could not open that document. Try again.");
+    setDoc((await res.json()) as DocumentDetail);
+    setHighlight(hl);
+    window.history.replaceState(null, "", `/documents/${id}${hl[0] ? `?clause=${hl[0]}` : ""}`);
+  }
+
+  function onClause(documentId: string | null, clauseIds: string[]) {
+    if (!clauseIds.length || !documentId) {
+      shell.toast("No clause to show: Mohla found no such clause in this contract");
+      return;
+    }
+    void openDocument(documentId, clauseIds);
+  }
+
+  const onField = (f: ViewerField) => onClause(f.documentId, f.clauseIds);
+
+  function back() {
+    if (window.history.length > 1) router.back();
+    else router.push("/contracts");
+  }
+
+  const isPdf = d.mime === "application/pdf" && !!doc.fileUrl;
+  const meta = `${orgName} and ${vendor} · ${d.date}`;
+
+  return (
+    <div className="viewer on" id="viewer" data-testid="viewer">
+      <div className="vh">
+        <button className="btn btn-sm btn-flat" onClick={back}>
+          <i className="fa-solid fa-arrow-left" />
+          Back
+        </button>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <b>
+            {vendor} · {d.name}
+          </b>
+          <div className="muted sm">
+            {d.kind} · {d.date} · {pagesLabel(d.pages)} · source{" "}
+            {contract?.contract.source ?? "Upload"}
+          </div>
+        </div>
+        {contract && contract.documents.length > 0 && (
+          <select
+            className="sel"
+            aria-label="Document in this contract"
+            value={d.id}
+            onChange={(e) => void openDocument(e.target.value)}
+          >
+            {contract.documents.map((x) => (
+              <option key={x.id} value={x.id}>
+                {x.name}
+              </option>
+            ))}
+          </select>
+        )}
+        {contract && (
+          <button className="btn btn-sm btn-poutline" onClick={() => shell.toast(NOT_YET)}>
+            <i className="fa-solid fa-wand-magic-sparkles" />
+            Renewal brief
+          </button>
+        )}
+      </div>
+      <div className="vb">
+        <div className={`vdoc ${d.isScan ? "scan" : ""}`} data-loading={loading || undefined}>
+          {isPdf && (
+            <PdfPages
+              key={d.id}
+              url={doc.fileUrl!}
+              pageCount={d.pages ?? doc.pages.length}
+              width={d.isScan ? 440 : 720}
+              clauses={doc.clauses}
+              pageWords={pageWords}
+              highlight={highlight}
+            />
+          )}
+          {(d.isScan || !isPdf) && (
+            <TextPanel title={d.name} meta={meta} clauses={doc.clauses} highlight={highlight} />
+          )}
+        </div>
+        <div className="vside">
+          <div className="tabs">
+            <button
+              className={`tab ${tab === "extracted" ? "on" : ""}`}
+              onClick={() => setTab("extracted")}
+            >
+              Extracted
+            </button>
+            <button className={`tab ${tab === "ask" ? "on" : ""}`} onClick={() => setTab("ask")}>
+              Ask this contract
+            </button>
+          </div>
+          {tab === "extracted" ? (
+            <div className="vpane">
+              {contract ? (
+                <ExtractedPane
+                  groups={contract.groups}
+                  obligations={contract.obligations}
+                  onField={onField}
+                  onClause={onClause}
+                />
+              ) : (
+                <p className="muted">
+                  {d.statusReason ? `${d.statusReason}. ` : ""}This document is not filed under a
+                  contract yet, so no values are shown.
+                </p>
+              )}
+            </div>
+          ) : (
+            <>
+              <div className="vpane" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                <p className="muted">
+                  Ask anything about this contract and its {contract?.documents.length ?? 1}{" "}
+                  documents.
+                </p>
+                <div className="sugs">
+                  {ASK_CHIPS.map((x) => (
+                    <button key={x} className="sug" onClick={() => shell.toast(NOT_YET)}>
+                      {x}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <form
+                className="af"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  shell.toast(NOT_YET);
+                }}
+              >
+                <div className="abox">
+                  <textarea
+                    placeholder="Ask about this contract"
+                    aria-label="Ask about this contract"
+                  />
+                  <button className="btn btn-primary btn-sm" type="submit" aria-label="Send">
+                    <i className="fa-solid fa-arrow-up" />
+                  </button>
+                </div>
+              </form>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

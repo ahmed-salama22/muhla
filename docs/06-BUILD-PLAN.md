@@ -11,7 +11,7 @@ One task per agent session, in order. Each task lists what to read, what to buil
 | ✅ | T2 ★ | Database, Drizzle schema, migrations | 03, db/schema.sql |
 | ✅ | T3 ★ | Sample contracts and PDFs | 07 |
 | ✅ | T4 | Golden seed | 07, 03 |
-| 3 | T5 | Contracts tab, Pending review, document viewer (read-only) | 01 §4.3 §4.5, 08 |
+| ✅ | T5 | Contracts tab, Pending review, document viewer (read-only) | 01 §4.3 §4.5, 08 |
 | 4 | T9 | Viewer actions: verify, edit, resolve, audit | 01 §4.5, 04 |
 | 5 | T10 ★ | Dates engine + Renewals + reminder rules | 05 §8, 01 §4.7 |
 | 6 | T12 ★ | Renewal brief + cite check (brief only) | 05 §9, 01 §4.6 |

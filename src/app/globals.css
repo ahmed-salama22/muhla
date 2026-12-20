@@ -394,3 +394,14 @@ a{color:inherit;text-decoration:none}
 .menu .mdiv{height:1px;background:var(--bd);margin:4px 0}
 .menu button.on{font-weight:600}
 .menu button .ck{margin-left:auto;color:var(--primary);width:auto}
+
+/* Viewer (T5): pdf.js pages with clause highlights painted from recorded boxes. Same colours as .cl.hl. */
+.pdfcol{display:flex;flex-direction:column;gap:16px;flex:none}
+.pdfpage{position:relative;background:#fff;box-shadow:var(--sh-md);flex:none}
+.pdfpage canvas{display:block;width:100%;height:100%}
+.pg-hl{position:absolute;background:#FEF3C7;mix-blend-mode:multiply;box-shadow:inset 3px 0 0 #E27122;border-radius:4px;pointer-events:none}
+.pg-hl.rtl{box-shadow:inset -3px 0 0 #E27122}
+.vdoc.scan{gap:16px;align-items:flex-start}
+.vdoc.scan .page{width:auto;flex:1;max-width:720px;min-height:0}
+.vdoc[data-loading]{opacity:.6}
+.lnk[aria-disabled="true"]{color:var(--tx3);cursor:not-allowed;text-decoration:none}
