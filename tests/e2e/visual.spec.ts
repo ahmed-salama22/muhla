@@ -39,6 +39,7 @@ for (const [name, key, path] of PAGES) {
 test("screens: contracts (sample portfolio) and the viewer on Hayat's notice conflict", async ({
   page,
 }) => {
+  test.setTimeout(90_000); // the PDF comes from Storage; on a slow link it can take >30 s to be ready
   await page.goto(PROTO);
   await page.locator('.mainnav [data-act="nav"][data-arg="repository"]').click();
   await page.evaluate(() => document.fonts.ready);
@@ -51,7 +52,7 @@ test("screens: contracts (sample portfolio) and the viewer on Hayat's notice con
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: `${OUT}contracts-app.png` });
   await page.getByTestId("doc-row").first().click();
-  await expect(page.locator(".pdfcol[data-state='ready']")).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator(".pdfcol[data-state='ready']")).toBeVisible({ timeout: 40_000 });
   await page.getByTestId("field-notice_days").locator(".el").click();
   await page.waitForTimeout(800); // smooth scroll to the highlight
   await page.screenshot({ path: `${OUT}viewer-app.png` });

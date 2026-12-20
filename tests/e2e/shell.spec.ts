@@ -103,7 +103,7 @@ test("Reset to sample portfolio re-seeds the demo data", async ({ page }) => {
   await expect(page.getByText("Demo data reset to the sample portfolio")).toBeVisible();
 });
 
-test("Assistant toggles its panel; Upload shows a toast", async ({ page }) => {
+test("Assistant toggles its panel; Upload opens the upload modal", async ({ page }) => {
   await page.goto("/contracts");
   const nav = page.getByRole("navigation", { name: "Main" });
   await nav.getByRole("button", { name: "Assistant" }).click();
@@ -112,8 +112,8 @@ test("Assistant toggles its panel; Upload shows a toast", async ({ page }) => {
   await page.locator("aside.asst").getByRole("button", { name: "Close" }).click();
   await expect(page.locator("aside.asst")).not.toHaveClass(/on/);
 
-  await page.getByRole("button", { name: "Upload contracts" }).click();
-  await expect(page.locator(".toast.on")).toContainText("Not available yet");
+  await page.getByRole("button", { name: "Upload contracts" }).first().click();
+  await expect(page.locator(".modal.on")).toContainText("Drop PDF, Word or scanned files here");
 });
 
 test("Font Awesome and Figtree load from the app bundle", async ({ page }) => {

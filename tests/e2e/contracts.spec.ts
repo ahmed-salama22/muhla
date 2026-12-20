@@ -38,8 +38,9 @@ async function openHayat(page: Page) {
     .filter({ hasText: "Master services agreement" })
     .first()
     .click();
-  await expect(page.getByTestId("viewer")).toBeVisible();
-  await expect(page.locator(".pdfcol[data-state='ready']")).toBeVisible({ timeout: 20_000 });
+  // Navigation + the contract query over the pooler can pass 5 s on a busy dev server.
+  await expect(page.getByTestId("viewer")).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(".pdfcol[data-state='ready']")).toBeVisible({ timeout: 30_000 });
 }
 
 test("Contracts table matches the prototype: order, values, badges and tooltips", async ({

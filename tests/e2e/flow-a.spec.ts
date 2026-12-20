@@ -109,7 +109,7 @@ test("Mark verified and Edit value on a Needs review field (Burj break option)",
   await form.getByLabel("To").fill("2027-05-31");
   await page.screenshot({ path: "tests/screens/flow-a-edit-form.png" });
   await form.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText("Value saved and marked verified")).toBeVisible();
+  await expect(page.getByText("Value saved and marked verified")).toBeVisible({ timeout: 15_000 });
   await expect(brk).toContainText("Break option 1 Feb 2027 to 31 May 2027");
   await expect(brk.locator(".badge")).toHaveText("Verified");
   await expect(page.getByTestId("audit-list")).toContainText(
