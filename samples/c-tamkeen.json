@@ -1,0 +1,100 @@
+{
+  "slug": "c-tamkeen",
+  "vendor_ar": "شركة تمكين للحلول السحابية للموارد البشرية",
+  "documents": [
+    {
+      "docSlug": "d-tamkeen-sub",
+      "kind": "master",
+      "name": "Subscription agreement",
+      "date": "2025-10-01",
+      "effectiveDate": "2025-10-01",
+      "layout": "en",
+      "scan": false,
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Parties",
+          "topic": "parties",
+          "en": "This Software-as-a-Service Subscription Agreement is made on 1 October 2025 between Al-Mada Group, commercial registration 1010100200, Riyadh (the “Customer”), and Tamkeen HR Cloud, commercial registration 1010778899, Jeddah (the “Provider”)."
+        },
+        {
+          "no": "2.1",
+          "heading": "Service",
+          "topic": "scope",
+          "en": "The Provider gives the Customer’s HR team access to its cloud HR and payroll system for up to 450 employees. The system holds employee personal data, including national ID or iqama numbers, salaries, bank account details and GOSI records."
+        },
+        {
+          "no": "3.1",
+          "heading": "Subscription term",
+          "topic": "term",
+          "en": "The subscription starts on 1 October 2025 and ends on 30 September 2027."
+        },
+        {
+          "no": "3.2",
+          "heading": "Renewal",
+          "topic": "renewal",
+          "en": "The subscription renews automatically for successive twelve (12) month terms unless the Customer gives notice of non-renewal at least thirty (30) days before the end of the current term."
+        },
+        {
+          "no": "6.1",
+          "heading": "Subscription fee",
+          "topic": "fees",
+          "en": "The subscription fee is SAR 640,000 a year, excluding value added tax at 15%."
+        },
+        {
+          "no": "6.4",
+          "heading": "Price increase",
+          "topic": "price_increase",
+          "en": "On each renewal the Provider may increase the subscription fee by six per cent (6%)."
+        },
+        {
+          "no": "7.1",
+          "heading": "Invoicing",
+          "topic": "payment",
+          "en": "The subscription fee is invoiced annually in advance at the start of each subscription year and is payable within 30 days."
+        },
+        {
+          "no": "12.1",
+          "heading": "Limitation of liability",
+          "topic": "liability",
+          "en": "The Provider’s total liability under this Agreement is limited to the fees paid in the twelve months before the claim and in any case to SAR 640,000."
+        },
+        {
+          "no": "15.3",
+          "heading": "Termination",
+          "topic": "termination",
+          "en": "The Customer may terminate for convenience only with effect at the end of a term, at renewal, by giving notice under Clause 3.2. Fees already paid are not refunded."
+        },
+        {
+          "no": "27.1",
+          "heading": "Governing law",
+          "topic": "governing_law",
+          "en": "This Agreement is governed by the laws of the Kingdom of Saudi Arabia. The courts of Jeddah have jurisdiction."
+        },
+        {
+          "no": "27.2",
+          "heading": "Language",
+          "topic": "language",
+          "en": "This Agreement is made in English."
+        }
+      ],
+      "evidence": {
+        "contract_type": "1",
+        "personal_data": "2.1",
+        "start_date": "3.1",
+        "end_date": "3.1",
+        "auto_renew": "3.2",
+        "renewal_term_months": "3.2",
+        "notice_days": "3.2",
+        "annual_value": "6.1",
+        "price_increase_pct": "6.4",
+        "payment_terms": "7.1",
+        "liability_cap_amount": "12.1",
+        "termination_summary": "15.3",
+        "termination_for_convenience": "15.3",
+        "governing_law": "27.1",
+        "contract_language": "27.2"
+      }
+    }
+  ]
+}

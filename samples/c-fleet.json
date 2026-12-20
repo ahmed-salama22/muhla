@@ -1,0 +1,142 @@
+{
+  "slug": "c-fleet",
+  "vendor_ar": "الشركة السعودية لأساطيل النقل",
+  "documents": [
+    {
+      "docSlug": "d-fleet-sa",
+      "kind": "master",
+      "name": "Services agreement (scanned)",
+      "name_ar": "عقد تقديم خدمات النقل والتوصيل",
+      "date": "2025-01-01",
+      "effectiveDate": "2025-01-01",
+      "layout": "ar",
+      "scan": true,
+      "pages": 2,
+      "clauses": [
+        {
+          "no": "1",
+          "heading_ar": "الأطراف",
+          "topic": "parties",
+          "page": 1,
+          "ar": "أُبرم عقد تقديم خدمات النقل والتوصيل هذا بتاريخ 1 يناير 2025م بين مجموعة المدى، سجل تجاري رقم 1010100200، الرياض (\"الطرف الأول\")، والشركة السعودية لأساطيل النقل، سجل تجاري رقم 2050334455، الدمام (\"الطرف الثاني\")."
+        },
+        {
+          "no": "2",
+          "heading_ar": "موضوع العقد",
+          "topic": "scope",
+          "page": 1,
+          "ar": "يلتزم الطرف الثاني بتوفير أسطول من شاحنات التوزيع المبردة والسائقين لتوصيل منتجات الطرف الأول من مستودعه في الدمام إلى العملاء في المنطقة الشرقية، ويتعامل لهذا الغرض مع البيانات الشخصية لعملاء الطرف الأول من أسماء وعناوين وأرقام جوال."
+        },
+        {
+          "no": "3.1",
+          "heading_ar": "مدة العقد",
+          "topic": "term",
+          "page": 1,
+          "ar": "تبدأ مدة هذا العقد في 1 يناير 2025م وتنتهي في 31 ديسمبر 2027م."
+        },
+        {
+          "no": "3.2",
+          "heading_ar": "التمديد",
+          "topic": "renewal",
+          "page": 1,
+          "ar": "لا يتجدد هذا العقد تلقائياً، ويجوز تمديده باتفاق مكتوب بين الطرفين يُبرم قبل ثلاثين (30) يوماً على الأقل من تاريخ انتهائه."
+        },
+        {
+          "no": "6.1",
+          "heading_ar": "قيمة العقد",
+          "topic": "fees",
+          "page": 1,
+          "ar": "يدفع الطرف الأول للطرف الثاني مقابلاً سنوياً قدره 1,500,000 ريال سعودي، غير شامل ضريبة القيمة المضافة بنسبة 15%."
+        },
+        {
+          "no": "7.1",
+          "heading_ar": "الدفع",
+          "topic": "payment",
+          "page": 2,
+          "ar": "يصدر الطرف الثاني فاتورة شهرية بالخدمات المنفذة، ويسددها الطرف الأول خلال ستين (60) يوماً من تاريخ استلامها."
+        },
+        {
+          "no": "11.2",
+          "heading_ar": "ضمان الأداء",
+          "topic": "guarantee",
+          "page": 2,
+          "ar": "يقدم الطرف الثاني ضمان أداء بنكياً غير مشروط بمبلغ 150,000 ريال سعودي صادراً من بنك محلي، ويلتزم بتجديده قبل انتهاء صلاحيته بمدة كافية طوال مدة العقد، وإلا جاز للطرف الأول تعليق المدفوعات المستحقة إلى حين تقديم ضمان جديد."
+        },
+        {
+          "no": "15.3",
+          "heading_ar": "الإنهاء",
+          "topic": "termination",
+          "page": 2,
+          "ar": "يجوز للطرف الأول إنهاء هذا العقد في أي وقت ودون إبداء الأسباب بموجب إشعار كتابي يُرسل إلى الطرف الثاني قبل ثلاثين (30) يوماً من تاريخ الإنهاء."
+        },
+        {
+          "no": "27.1",
+          "heading_ar": "النظام الواجب التطبيق",
+          "topic": "governing_law",
+          "page": 2,
+          "ar": "يخضع هذا العقد للأنظمة المعمول بها في المملكة العربية السعودية، وتختص المحكمة التجارية بالدمام بنظر أي نزاع ينشأ عنه."
+        },
+        {
+          "no": "27.2",
+          "heading_ar": "لغة العقد",
+          "topic": "language",
+          "page": 2,
+          "ar": "حُرر هذا العقد باللغة العربية من نسختين أصليتين."
+        }
+      ],
+      "evidence": {
+        "contract_type": "1",
+        "personal_data": "2",
+        "start_date": "3.1",
+        "end_date": "3.1",
+        "auto_renew": "3.2",
+        "notice_days": "3.2",
+        "annual_value": "6.1",
+        "payment_terms": "7.1",
+        "termination_summary": "15.3",
+        "termination_for_convenience": "15.3",
+        "governing_law": "27.1",
+        "contract_language": "27.2"
+      }
+    },
+    {
+      "docSlug": "d-fleet-bg",
+      "kind": "guarantee",
+      "name": "Performance bank guarantee",
+      "date": "2025-01-15",
+      "effectiveDate": "2025-01-15",
+      "layout": "en",
+      "scan": false,
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Guarantee",
+          "topic": "guarantee",
+          "en": "Performance Guarantee No. PG-2025-0147, issued on 15 January 2025 by Gulf National Bank, Dammam branch (the “Bank”), at the request of Saudi Fleet Logistics, commercial registration 2050334455, in favour of Al-Mada Group (the “Beneficiary”), under the services agreement dated 1 January 2025."
+        },
+        {
+          "no": "2",
+          "heading": "Amount",
+          "topic": "guarantee",
+          "en": "The Bank irrevocably and unconditionally undertakes to pay the Beneficiary on first written demand any amount up to SAR 150,000 (one hundred and fifty thousand Saudi riyals), without the Beneficiary having to prove or give reasons for its demand."
+        },
+        {
+          "no": "3",
+          "heading": "Validity",
+          "topic": "guarantee",
+          "en": "This guarantee is valid until 15 January 2027. Any demand must reach the Bank at its Dammam branch on or before that date, after which the guarantee expires whether or not this document is returned."
+        },
+        {
+          "no": "4",
+          "heading": "Law",
+          "topic": "governing_law",
+          "en": "This guarantee is governed by the laws of the Kingdom of Saudi Arabia."
+        }
+      ],
+      "evidence": {
+        "guarantee_amount": "2",
+        "guarantee_expiry": "3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "slug": "x-gulf-print",
+  "outDirs": ["pending", "upload-demo"],
+  "vendor": {
+    "name": "Gulf Print Co.",
+    "name_ar": "شركة الخليج للطباعة",
+    "cr": "4030556677",
+    "city": "Jeddah",
+    "city_ar": "جدة"
+  },
+  "expected": {
+    "contract_type": { "value": "Services agreement", "trust": "ai_read" },
+    "start_date": { "value": "2027-01-01", "trust": "ai_read" },
+    "end_date": { "value": "2028-12-31", "trust": "ai_read" },
+    "governing_law": { "value": "Saudi Arabia", "trust": "ai_read" },
+    "contract_language": { "value": "English", "trust": "ai_read" },
+    "auto_renew": { "value": true, "trust": "ai_read" },
+    "renewal_term_months": { "value": 12, "trust": "ai_read" },
+    "notice_days": { "value": 60, "trust": "ai_read" },
+    "annual_value": { "value": 420000, "trust": "ai_read" },
+    "payment_terms": { "value": "Monthly, 30 days from invoice", "trust": "ai_read" },
+    "price_increase_pct": { "value": 3, "trust": "ai_read" },
+    "price_increase_cap_pct": { "value": 3, "trust": "ai_read" },
+    "liability_cap_amount": { "value": 420000, "trust": "ai_read" },
+    "termination_summary": { "value": "For convenience, 60 days’ notice", "trust": "ai_read" },
+    "termination_for_convenience": { "value": true, "trust": "ai_read" },
+    "data_protection": { "value": "Yes", "trust": "ai_read" },
+    "personal_data": { "value": false, "trust": "ai_read" },
+    "sla_summary": {
+      "value": "Delivery within 5 working days; 2% credit for each late order",
+      "trust": "ai_read"
+    }
+  },
+  "documents": [
+    {
+      "docSlug": "x-gulf-print-sa",
+      "kind": "master",
+      "name": "Printing services agreement",
+      "fileName": "Gulf Print Co. – Printing services.pdf",
+      "date": "2026-12-10",
+      "effectiveDate": "2027-01-01",
+      "layout": "en",
+      "scan": false,
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Parties",
+          "topic": "parties",
+          "en": "This Printing Services Agreement is made on 10 December 2026 between Al-Mada Group, commercial registration 1010100200, Riyadh (the “Client”), and Gulf Print Co., commercial registration 4030556677, Jeddah (the “Printer”)."
+        },
+        {
+          "no": "2.1",
+          "heading": "Services",
+          "topic": "scope",
+          "en": "The Printer prints and delivers business cards, letterheads, marketing brochures and event material ordered by the Client through the Printer’s online portal."
+        },
+        {
+          "no": "3.1",
+          "heading": "Term",
+          "topic": "term",
+          "en": "This Agreement starts on 1 January 2027 and ends on 31 December 2028."
+        },
+        {
+          "no": "3.2",
+          "heading": "Renewal",
+          "topic": "renewal",
+          "en": "This Agreement renews automatically for successive twelve (12) month periods unless either party gives at least sixty (60) days’ written notice of non-renewal."
+        },
+        {
+          "no": "6.1",
+          "heading": "Fees",
+          "topic": "fees",
+          "en": "The Client commits to yearly print spend of SAR 420,000 at the rates in Schedule 1, excluding value added tax at 15%."
+        },
+        {
+          "no": "6.4",
+          "heading": "Price adjustment",
+          "topic": "price_increase",
+          "en": "Rates may increase on each renewal by up to three per cent (3%), and never by more than 3% in any year."
+        },
+        {
+          "no": "7.1",
+          "heading": "Payment",
+          "topic": "payment",
+          "en": "The Printer invoices monthly for delivered orders. The Client pays within thirty (30) days of the invoice date."
+        },
+        {
+          "no": "9.1",
+          "heading": "Delivery",
+          "topic": "sla",
+          "en": "Orders are delivered within 5 working days of proof approval. For each late order the Client receives a credit of 2% of that order’s value."
+        },
+        {
+          "no": "12.1",
+          "heading": "Limitation of liability",
+          "topic": "liability",
+          "en": "Each party’s total liability under this Agreement is limited to SAR 420,000."
+        },
+        {
+          "no": "15.3",
+          "heading": "Termination",
+          "topic": "termination",
+          "en": "Either party may terminate this Agreement for convenience by giving sixty (60) days’ written notice."
+        },
+        {
+          "no": "16.1",
+          "heading": "Data protection",
+          "topic": "data_protection",
+          "en": "If artwork contains personal data, the Printer uses it only to fulfil the order, in line with the Personal Data Protection Law, and deletes it within 90 days."
+        },
+        {
+          "no": "27.1",
+          "heading": "Governing law",
+          "topic": "governing_law",
+          "en": "This Agreement is governed by the laws of the Kingdom of Saudi Arabia."
+        },
+        {
+          "no": "27.2",
+          "heading": "Language",
+          "topic": "language",
+          "en": "This Agreement is made in English."
+        }
+      ],
+      "evidence": {
+        "contract_type": "1",
+        "start_date": "3.1",
+        "end_date": "3.1",
+        "auto_renew": "3.2",
+        "renewal_term_months": "3.2",
+        "notice_days": "3.2",
+        "annual_value": "6.1",
+        "price_increase_pct": "6.4",
+        "price_increase_cap_pct": "6.4",
+        "payment_terms": "7.1",
+        "sla_summary": "9.1",
+        "liability_cap_amount": "12.1",
+        "termination_summary": "15.3",
+        "termination_for_convenience": "15.3",
+        "data_protection": "16.1",
+        "governing_law": "27.1",
+        "contract_language": "27.2"
+      }
+    }
+  ]
+}

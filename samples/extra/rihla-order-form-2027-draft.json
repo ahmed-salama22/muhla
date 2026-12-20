@@ -1,0 +1,51 @@
+{
+  "slug": "x-rihla-of-2027",
+  "outDirs": ["pending"],
+  "vendor": {
+    "name": "Rihla Cloud",
+    "name_ar": "شركة رحلة السحابية",
+    "cr": "1010998877",
+    "city": "Riyadh",
+    "city_ar": "الرياض"
+  },
+  "expected": {},
+  "documents": [
+    {
+      "docSlug": "x-rihla-of-2027",
+      "kind": "order_form",
+      "name": "Order form 2027 (draft)",
+      "fileName": "Rihla Cloud – Order form 2027 (draft).docx",
+      "format": "docx",
+      "draft": true,
+      "date": "2026-11-28",
+      "layout": "en",
+      "scan": false,
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Order",
+          "topic": "parties",
+          "en": "DRAFT — not signed. Order Form 2027 under the Master Services Agreement dated 1 July 2024 between Al-Mada Group and Rihla Cloud, for the contract year starting 1 January 2027."
+        },
+        {
+          "no": "2",
+          "heading": "Services and fees",
+          "topic": "fees",
+          "en": "ERP hosting, data warehouse, customer portal, managed operations and disaster recovery, plus a new analytics workspace: SAR 3,456,000 a year, payable in four quarterly instalments of SAR 864,000."
+        },
+        {
+          "no": "3",
+          "heading": "Price change",
+          "topic": "price_increase",
+          "en": "The 2027 fees include a price increase of eight per cent (8%) on the 2026 fees, of which 4% is indexation and 4% is the new analytics workspace."
+        },
+        {
+          "no": "4",
+          "heading": "Signatures",
+          "topic": "other",
+          "en": "For Al-Mada Group: ____________________   For Rihla Cloud: ____________________"
+        }
+      ]
+    }
+  ]
+}

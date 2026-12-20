@@ -1,0 +1,202 @@
+{
+  "slug": "c-hayat",
+  "vendor_ar": "شركة حياة لخدمات المرافق",
+  "documents": [
+    {
+      "docSlug": "d-hayat-msa",
+      "kind": "master",
+      "name": "Master services agreement",
+      "name_ar": "اتفاقية خدمات رئيسية",
+      "date": "2024-04-01",
+      "effectiveDate": "2024-04-01",
+      "layout": "bilingual-columns",
+      "scan": false,
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Parties",
+          "heading_ar": "الأطراف",
+          "topic": "parties",
+          "en": "This Master Services Agreement (the “Agreement”) is made on 1 April 2024 between Al-Mada Group, commercial registration 1010100200, Riyadh (the “Client”), and Hayat Facilities Services, commercial registration 1010456789, Riyadh (the “Provider”).",
+          "ar": "أُبرمت اتفاقية الخدمات الرئيسية هذه (\"الاتفاقية\") بتاريخ 1 أبريل 2024م بين مجموعة المدى، سجل تجاري رقم 1010100200، الرياض (\"الطرف الأول\" أو \"العميل\")، وشركة حياة لخدمات المرافق، سجل تجاري رقم 1010456789، الرياض (\"الطرف الثاني\" أو \"مقدم الخدمة\")."
+        },
+        {
+          "no": "2.1",
+          "heading": "Scope",
+          "heading_ar": "نطاق الخدمات",
+          "topic": "scope",
+          "en": "The Provider shall deliver cleaning, soft services and planned and reactive maintenance at the Client’s sites listed in Schedule 1, to the standards set out in Schedule 2.",
+          "ar": "يلتزم مقدم الخدمة بتقديم خدمات النظافة والخدمات المساندة والصيانة الوقائية والتصحيحية في مواقع العميل المبينة في الملحق رقم (1)، وفقاً للمعايير الواردة في الملحق رقم (2)."
+        },
+        {
+          "no": "3.1",
+          "heading": "Term",
+          "heading_ar": "مدة الاتفاقية",
+          "topic": "term",
+          "en": "This Agreement starts on 1 April 2024 and ends on 31 March 2027, unless renewed under Clause 3.2.",
+          "ar": "تبدأ مدة هذه الاتفاقية في 1 أبريل 2024م وتنتهي في 31 مارس 2027م، ما لم تُجدد وفقاً للبند 3.2."
+        },
+        {
+          "no": "3.2",
+          "heading": "Renewal",
+          "heading_ar": "التجديد",
+          "topic": "renewal",
+          "en": "This Agreement renews automatically for successive periods of twelve (12) months unless either party gives written notice of non-renewal at least sixty (60) days before the end of the then-current term.",
+          "ar": "يتجدد هذا العقد تلقائياً لمدد متتالية مدة كل منها اثنا عشر (12) شهراً ما لم يخطر أحد الطرفين الطرف الآخر كتابياً بعدم رغبته في التجديد قبل تسعين (90) يوماً على الأقل من تاريخ انتهاء المدة السارية."
+        },
+        {
+          "no": "6.1",
+          "heading": "Fees",
+          "heading_ar": "المقابل المالي",
+          "topic": "fees",
+          "en": "The yearly fees for the services are SAR 2,400,000, exclusive of value added tax at 15%, which the Client pays in addition.",
+          "ar": "يبلغ المقابل المالي السنوي للخدمات 2,400,000 ريال سعودي، غير شامل ضريبة القيمة المضافة بنسبة 15% التي يتحملها العميل."
+        },
+        {
+          "no": "6.4",
+          "heading": "Price adjustment",
+          "heading_ar": "تعديل الأسعار",
+          "topic": "price_increase",
+          "en": "On each renewal under Clause 3.2, the yearly fees increase by seven per cent (7%).",
+          "ar": "عند كل تجديد وفقاً للبند 3.2، يزداد المقابل المالي السنوي بنسبة سبعة في المائة (7%)."
+        },
+        {
+          "no": "7.1",
+          "heading": "Payment",
+          "heading_ar": "الدفع",
+          "topic": "payment",
+          "en": "The Provider invoices the fees monthly in arrears. The Client pays each undisputed invoice within forty-five (45) days of receiving it.",
+          "ar": "يصدر مقدم الخدمة فاتورة شهرية بالمقابل المالي عن الشهر المنقضي، ويسدد العميل كل فاتورة غير متنازع عليها خلال خمسة وأربعين (45) يوماً من تاريخ استلامها."
+        },
+        {
+          "no": "9.3",
+          "heading": "Monthly report",
+          "heading_ar": "التقرير الشهري",
+          "topic": "obligation",
+          "en": "By the 5th day of each month the Provider delivers a cleaning and maintenance report for the previous month. Until the report is received, the Client may withhold 2% of the monthly fee.",
+          "ar": "يقدم مقدم الخدمة في موعد أقصاه اليوم الخامس من كل شهر تقريراً عن أعمال النظافة والصيانة للشهر السابق، ويحق للعميل حجز 2% من المقابل الشهري إلى حين استلام التقرير."
+        },
+        {
+          "no": "13.1",
+          "heading": "Insurance",
+          "heading_ar": "التأمين",
+          "topic": "insurance",
+          "en": "The Provider keeps public and employer’s insurance in force for the term with a reputable insurer licensed in the Kingdom and gives the Client current certificates every year. If it fails to do so, the Client may arrange the cover and charge the cost to the Provider.",
+          "ar": "يلتزم مقدم الخدمة بالإبقاء على وثائق تأمين المسؤولية العامة وإصابات العمل سارية طوال مدة الاتفاقية لدى شركة تأمين مرخصة في المملكة، وتقديم شهادات سارية للعميل سنوياً، وإلا جاز للعميل استصدار التغطية وتحميل تكلفتها على مقدم الخدمة."
+        },
+        {
+          "no": "15.3",
+          "heading": "Termination for convenience",
+          "heading_ar": "الإنهاء دون إبداء الأسباب",
+          "topic": "termination",
+          "en": "Either party may terminate this Agreement for convenience by giving the other at least sixty (60) days’ written notice. If the Client so terminates, it pays a termination fee equal to one month’s fees.",
+          "ar": "يجوز لأي من الطرفين إنهاء هذه الاتفاقية دون إبداء الأسباب بموجب إشعار كتابي للطرف الآخر قبل ستين (60) يوماً على الأقل، وإذا أنهاها العميل على هذا النحو التزم بدفع رسوم إنهاء تعادل المقابل المالي لشهر واحد."
+        },
+        {
+          "no": "16.1",
+          "heading": "Data protection",
+          "heading_ar": "حماية البيانات",
+          "topic": "data_protection",
+          "en": "Where the Provider has access to any personal data at the sites, it processes it only on the Client’s instructions and in line with the Personal Data Protection Law.",
+          "ar": "إذا اطلع مقدم الخدمة على أي بيانات شخصية في المواقع، فلا يجوز له معالجتها إلا وفق تعليمات العميل وبما يتوافق مع نظام حماية البيانات الشخصية."
+        },
+        {
+          "no": "27.1",
+          "heading": "Governing law",
+          "heading_ar": "النظام الواجب التطبيق",
+          "topic": "governing_law",
+          "en": "This Agreement is governed by the laws of the Kingdom of Saudi Arabia. Disputes go to the competent courts in Riyadh.",
+          "ar": "تخضع هذه الاتفاقية للأنظمة المعمول بها في المملكة العربية السعودية، وتختص المحاكم المختصة في مدينة الرياض بالفصل في أي نزاع ينشأ عنها."
+        },
+        {
+          "no": "27.2",
+          "heading": "Language",
+          "heading_ar": "اللغة",
+          "topic": "language",
+          "en": "This Agreement is made in Arabic and English. If the two texts differ, the Arabic text prevails.",
+          "ar": "حُررت هذه الاتفاقية باللغتين العربية والإنجليزية، وفي حال وجود اختلاف بين النصين يكون النص العربي هو المعتمد."
+        }
+      ],
+      "evidence": {
+        "contract_type": "1",
+        "start_date": "3.1",
+        "end_date": "3.1",
+        "auto_renew": "3.2",
+        "renewal_term_months": "3.2",
+        "notice_days": "3.2",
+        "annual_value": "6.1",
+        "price_increase_pct": "6.4",
+        "payment_terms": "7.1",
+        "termination_summary": "15.3",
+        "termination_for_convenience": "15.3",
+        "data_protection": "16.1",
+        "governing_law": "27.1",
+        "contract_language": "27.2"
+      }
+    },
+    {
+      "docSlug": "d-hayat-a1",
+      "kind": "amendment",
+      "name": "Amendment 1: adds 2 sites",
+      "date": "2025-01-15",
+      "effectiveDate": "2025-01-15",
+      "layout": "en",
+      "scan": false,
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Purpose",
+          "topic": "parties",
+          "en": "This Amendment No. 1 is made on 15 January 2025 between Al-Mada Group and Hayat Facilities Services and amends the Master Services Agreement between them dated 1 April 2024 (the “Agreement”)."
+        },
+        {
+          "no": "2",
+          "heading": "Added sites",
+          "topic": "scope",
+          "en": "Two sites are added to Schedule 1 from 1 February 2025: the Olaya Street office, Riyadh, and the Al-Malqa warehouse, Riyadh. Fees for the added sites are included in the yearly fees in Clause 6.1 of the Agreement."
+        },
+        {
+          "no": "3",
+          "heading": "Effect",
+          "topic": "other",
+          "en": "Except as changed by this Amendment, the Agreement continues in full force and effect."
+        }
+      ]
+    },
+    {
+      "docSlug": "d-hayat-sow",
+      "kind": "sow",
+      "name": "SOW: King Fahd Road site",
+      "date": "2025-02-01",
+      "effectiveDate": "2025-02-01",
+      "layout": "en",
+      "scan": false,
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Background",
+          "topic": "parties",
+          "en": "This Statement of Work is issued on 1 February 2025 under the Master Services Agreement dated 1 April 2024 between Al-Mada Group and Hayat Facilities Services."
+        },
+        {
+          "no": "2",
+          "heading": "Site and services",
+          "topic": "scope",
+          "en": "Site: Al-Mada head office, King Fahd Road, Riyadh (floors 1–14 and the basement car park). Services: daily cleaning between 06:00 and 18:00, a night porter, washroom hygiene, and planned maintenance of lifts, HVAC and fire systems."
+        },
+        {
+          "no": "3",
+          "heading": "Staffing",
+          "topic": "scope",
+          "en": "The Provider assigns a resident site supervisor and at least eighteen cleaners on day shift. Replacements for absent staff arrive within four hours."
+        },
+        {
+          "no": "4",
+          "heading": "Charges",
+          "topic": "fees",
+          "en": "The services under this Statement of Work are covered by the yearly fees in Clause 6.1 of the Agreement. No separate charges apply."
+        }
+      ]
+    }
+  ]
+}

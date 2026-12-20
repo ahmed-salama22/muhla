@@ -1,0 +1,181 @@
+{
+  "slug": "c-rihla",
+  "vendor_ar": "شركة رحلة السحابية",
+  "documents": [
+    {
+      "docSlug": "d-rihla-msa",
+      "kind": "master",
+      "name": "Master services agreement",
+      "date": "2024-07-01",
+      "effectiveDate": "2024-07-01",
+      "layout": "en",
+      "scan": false,
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Parties",
+          "topic": "parties",
+          "en": "This Master Services Agreement (the “Agreement”) is made on 1 July 2024 between Al-Mada Group, commercial registration 1010100200, Riyadh (the “Customer”), and Rihla Cloud, commercial registration 1010998877, Riyadh (the “Provider”)."
+        },
+        {
+          "no": "2.1",
+          "heading": "Services",
+          "topic": "scope",
+          "en": "The Provider hosts the Customer’s ERP, data warehouse and customer portal in its cloud region in Riyadh and provides managed operations, backup and disaster recovery, as described in each Order Form."
+        },
+        {
+          "no": "3.1",
+          "heading": "Term",
+          "topic": "term",
+          "en": "This Agreement starts on 1 July 2024 and ends on 30 June 2027 (the “Initial Term”)."
+        },
+        {
+          "no": "3.2",
+          "heading": "Renewal",
+          "topic": "renewal",
+          "en": "At the end of the Initial Term this Agreement renews automatically for a further term of thirty-six (36) months, and then for successive terms of the same length, unless either party gives written notice of non-renewal at least ninety (90) days before the end of the current term."
+        },
+        {
+          "no": "6.1",
+          "heading": "Fees",
+          "topic": "fees",
+          "en": "The yearly fees for the services are SAR 3,200,000, as itemised in the current Order Form, excluding value added tax at 15%."
+        },
+        {
+          "no": "7.1",
+          "heading": "Payment",
+          "topic": "payment",
+          "en": "Fees are invoiced quarterly in advance, on 1 January, 1 April, 1 July and 1 October, and are due on the invoice date. Late amounts carry a late fee of 1% a month, and the Provider may suspend the services if an amount remains unpaid 30 days after its due date."
+        },
+        {
+          "no": "9.1",
+          "heading": "Service levels",
+          "topic": "sla",
+          "en": "The Provider makes the hosted services available at least 99.5% of each month (monthly uptime). For each month below that level the Customer receives service credits on a sliding scale of up to 10% of the monthly fees, as set out in the Order Form."
+        },
+        {
+          "no": "12.1",
+          "heading": "Limitation of liability",
+          "topic": "liability",
+          "en": "Each party’s total liability arising out of or in connection with this Agreement is limited to SAR 4,500,000 in aggregate. The limit does not apply to breach of the Data Processing Agreement, fraud or wilful misconduct."
+        },
+        {
+          "no": "15.3",
+          "heading": "Termination",
+          "topic": "termination",
+          "en": "Neither party may terminate this Agreement for convenience. Either party may terminate it for material breach that is not remedied within thirty days of written notice."
+        },
+        {
+          "no": "16.1",
+          "heading": "Data protection",
+          "topic": "data_protection",
+          "en": "The Provider processes personal data of the Customer’s employees and customers as processor, only on the Customer’s documented instructions, in line with the Personal Data Protection Law and the Data Processing Agreement attached as Annex DPA."
+        },
+        {
+          "no": "27.1",
+          "heading": "Governing law",
+          "topic": "governing_law",
+          "en": "This Agreement is governed by the laws of the Kingdom of Saudi Arabia. Disputes are finally settled by arbitration at the Saudi Center for Commercial Arbitration in Riyadh."
+        },
+        {
+          "no": "27.2",
+          "heading": "Language",
+          "topic": "language",
+          "en": "This Agreement is made in English."
+        }
+      ],
+      "evidence": {
+        "contract_type": "1",
+        "start_date": "3.1",
+        "end_date": "3.1",
+        "auto_renew": "3.2",
+        "renewal_term_months": "3.2",
+        "notice_days": "3.2",
+        "annual_value": "6.1",
+        "payment_terms": "7.1",
+        "sla_summary": "9.1",
+        "liability_cap_amount": "12.1",
+        "termination_summary": "15.3",
+        "termination_for_convenience": "15.3",
+        "data_protection": "16.1",
+        "personal_data": "16.1",
+        "governing_law": "27.1",
+        "contract_language": "27.2"
+      }
+    },
+    {
+      "docSlug": "d-rihla-dpa",
+      "kind": "annex",
+      "name": "Data processing agreement",
+      "date": "2024-07-01",
+      "effectiveDate": "2024-07-01",
+      "layout": "en",
+      "scan": false,
+      "citeAs": "Annex DPA",
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Scope",
+          "topic": "data_protection",
+          "en": "This Data Processing Agreement forms Annex DPA to the Master Services Agreement dated 1 July 2024 between Al-Mada Group (controller) and Rihla Cloud (processor). It covers the personal data of employees and customers hosted in the services."
+        },
+        {
+          "no": "3.1",
+          "heading": "Instructions",
+          "topic": "data_protection",
+          "en": "The processor processes personal data only on the controller’s documented instructions, keeps it in data centres inside the Kingdom, and does not transfer it abroad without the controller’s prior written approval."
+        },
+        {
+          "no": "5.1",
+          "heading": "Breach notification",
+          "topic": "data_protection",
+          "en": "The processor notifies the controller of any personal data breach without undue delay and in any case within 24 hours of becoming aware of it."
+        },
+        {
+          "no": "6.2",
+          "heading": "Security testing",
+          "topic": "obligation",
+          "en": "Once a year, by 31 March, the processor delivers the report of an independent penetration test of the hosting environment. Failure to provide the report within 30 days of the controller’s request is a material breach of the Agreement."
+        }
+      ]
+    },
+    {
+      "docSlug": "d-rihla-of",
+      "kind": "order_form",
+      "name": "Order form 2026",
+      "date": "2026-01-10",
+      "effectiveDate": "2026-01-01",
+      "layout": "en",
+      "scan": false,
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Order",
+          "topic": "parties",
+          "en": "Order Form 2026, signed on 10 January 2026 under the Master Services Agreement dated 1 July 2024 between Al-Mada Group and Rihla Cloud. It covers the contract year starting 1 January 2026."
+        },
+        {
+          "no": "2",
+          "heading": "Services and fees",
+          "topic": "fees",
+          "en": "ERP hosting (production and test), data warehouse, customer portal, managed operations and disaster recovery: SAR 3,200,000 a year, payable in four quarterly instalments of SAR 800,000."
+        },
+        {
+          "no": "3",
+          "heading": "Price change",
+          "topic": "price_increase",
+          "en": "The fees for 2026 include a price increase of four per cent (4%) on the 2025 fees, applied to all services in this Order Form."
+        },
+        {
+          "no": "4",
+          "heading": "Service credits",
+          "topic": "sla",
+          "en": "Monthly availability below 99.5%: 5% of monthly fees; below 99.0%: 7.5%; below 98.0%: 10%."
+        }
+      ],
+      "evidence": {
+        "price_increase_pct": "3"
+      }
+    }
+  ]
+}

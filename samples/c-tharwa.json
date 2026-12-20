@@ -1,0 +1,81 @@
+{
+  "slug": "c-tharwa",
+  "vendor_ar": "شركة ثروة للاستشارات",
+  "documents": [
+    {
+      "docSlug": "d-tharwa-nda",
+      "kind": "master",
+      "name": "Mutual NDA",
+      "date": "2025-01-15",
+      "effectiveDate": "2025-01-15",
+      "layout": "en",
+      "scan": false,
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Parties",
+          "topic": "parties",
+          "en": "This Mutual Non-Disclosure Agreement is made on 15 January 2025 between Al-Mada Group, commercial registration 1010100200, Riyadh, and Tharwa Advisory, commercial registration 1010990011, Riyadh (each a “Party”)."
+        },
+        {
+          "no": "2",
+          "heading": "Purpose",
+          "topic": "scope",
+          "en": "The Parties will exchange information to assess a possible advisory engagement on Al-Mada Group’s portfolio strategy (the “Purpose”)."
+        },
+        {
+          "no": "3.1",
+          "heading": "Term",
+          "topic": "term",
+          "en": "This Agreement starts on 15 January 2025 and ends on 15 January 2028."
+        },
+        {
+          "no": "3.2",
+          "heading": "No renewal",
+          "topic": "renewal",
+          "en": "This Agreement does not renew automatically."
+        },
+        {
+          "no": "4",
+          "heading": "Confidentiality",
+          "topic": "confidentiality",
+          "en": "Each Party keeps the other’s confidential information secret, uses it only for the Purpose and shares it only with its staff and advisers who need it and are bound by the same duty."
+        },
+        {
+          "no": "6",
+          "heading": "Return of information",
+          "topic": "confidentiality",
+          "en": "On expiry or on request, each Party returns or destroys the other’s confidential information and confirms this in writing. Keeping or using it after that is a breach of confidentiality."
+        },
+        {
+          "no": "8",
+          "heading": "Termination",
+          "topic": "termination",
+          "en": "Either Party may end this Agreement by giving thirty (30) days’ written notice. The duty of confidentiality survives for 3 years after this Agreement ends."
+        },
+        {
+          "no": "10.1",
+          "heading": "Governing law",
+          "topic": "governing_law",
+          "en": "This Agreement is governed by the laws of the Kingdom of Saudi Arabia."
+        },
+        {
+          "no": "10.2",
+          "heading": "Language",
+          "topic": "language",
+          "en": "This Agreement is made in English. The Arabic names of the Parties in the heading are for identification only."
+        }
+      ],
+      "evidence": {
+        "contract_type": "1",
+        "start_date": "3.1",
+        "end_date": "3.1",
+        "auto_renew": "3.2",
+        "termination_summary": "8",
+        "termination_for_convenience": "8",
+        "governing_law": "10.1",
+        "contract_language": "10.2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "x-fleet-bg-scan",
+  "outDirs": ["pending"],
+  "vendor": {
+    "name": "Saudi Fleet Logistics",
+    "name_ar": "الشركة السعودية لأساطيل النقل",
+    "cr": "2050334455",
+    "city": "Dammam",
+    "city_ar": "الدمام"
+  },
+  "expected": {},
+  "documents": [
+    {
+      "docSlug": "x-fleet-bg-scan",
+      "from": "c-fleet/d-fleet-bg",
+      "kind": "guarantee",
+      "name": "Performance bank guarantee (scan)",
+      "fileName": "Saudi Fleet Logistics – Bank guarantee.pdf",
+      "date": "2025-01-15",
+      "layout": "en",
+      "scan": true,
+      "pages": 1,
+      "smudge": ["SAR 150,000 (one hundred and fifty thousand Saudi riyals)"],
+      "clauses": [],
+      "evidence": {}
+    }
+  ]
+}

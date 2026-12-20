@@ -1,0 +1,122 @@
+{
+  "slug": "x-dammam-lease",
+  "outDirs": ["upload-demo"],
+  "vendor": {
+    "name": "Al-Sharqiya Logistics Parks",
+    "name_ar": "شركة الشرقية للمجمعات اللوجستية",
+    "cr": "2050112244",
+    "city": "Dammam",
+    "city_ar": "الدمام"
+  },
+  "expected": {
+    "contract_type": { "value": "Lease", "trust": "ai_read" },
+    "start_date": { "value": "2026-12-01", "trust": "ai_read" },
+    "end_date": { "value": "2029-11-30", "trust": "ai_read" },
+    "auto_renew": { "value": false, "trust": "ai_read" },
+    "annual_value": { "value": 750000, "trust": "ai_read" },
+    "payment_terms": { "value": "Quarterly in advance", "trust": "ai_read" },
+    "liability_cap_amount": { "value": 750000, "trust": "needs_review" },
+    "termination_summary": { "value": "For breach after 30 days’ notice", "trust": "needs_review" },
+    "governing_law": { "value": "Saudi Arabia", "trust": "needs_review" },
+    "contract_language": { "value": "Arabic", "trust": "needs_review" }
+  },
+  "documents": [
+    {
+      "docSlug": "x-dammam-lease",
+      "kind": "master",
+      "name": "Warehouse lease – Dammam",
+      "name_ar": "عقد إيجار مستودع — الدمام",
+      "fileName": "Warehouse lease – Dammam (scan).pdf",
+      "date": "2026-11-20",
+      "effectiveDate": "2026-12-01",
+      "layout": "ar",
+      "scan": true,
+      "pages": 3,
+      "unreadablePages": [3],
+      "clauses": [
+        {
+          "no": "1",
+          "heading_ar": "الأطراف",
+          "topic": "parties",
+          "page": 1,
+          "ar": "أُبرم عقد الإيجار هذا بتاريخ 20 نوفمبر 2026م بين شركة الشرقية للمجمعات اللوجستية، سجل تجاري رقم 2050112244، الدمام (\"المؤجر\")، ومجموعة المدى، سجل تجاري رقم 1010100200، الرياض (\"المستأجر\")."
+        },
+        {
+          "no": "2",
+          "heading_ar": "العين المؤجرة",
+          "topic": "scope",
+          "page": 1,
+          "ar": "مستودع رقم (B-14) بمساحة 3,500 متر مربع في المدينة الصناعية الثانية بالدمام، مع ساحة تحميل ومكاتب ملحقة."
+        },
+        {
+          "no": "3.1",
+          "heading_ar": "المدة",
+          "topic": "term",
+          "page": 1,
+          "ar": "تبدأ مدة الإيجار في 1 ديسمبر 2026م وتنتهي في 30 نوفمبر 2029م."
+        },
+        {
+          "no": "3.2",
+          "heading_ar": "التجديد",
+          "topic": "renewal",
+          "page": 1,
+          "ar": "لا يتجدد هذا العقد تلقائياً، ويجوز تجديده باتفاق مكتوب جديد."
+        },
+        {
+          "no": "6.1",
+          "heading_ar": "الأجرة",
+          "topic": "fees",
+          "page": 2,
+          "ar": "الأجرة السنوية 750,000 ريال سعودي غير شاملة ضريبة القيمة المضافة بنسبة 15%."
+        },
+        {
+          "no": "7.1",
+          "heading_ar": "السداد",
+          "topic": "payment",
+          "page": 2,
+          "ar": "تُسدد الأجرة على أقساط ربع سنوية مقدماً في بداية كل ربع سنة."
+        },
+        {
+          "no": "12.1",
+          "heading_ar": "حدود المسؤولية",
+          "topic": "liability",
+          "page": 3,
+          "ar": "لا تتجاوز مسؤولية أي من الطرفين بموجب هذا العقد مبلغ 750,000 ريال سعودي."
+        },
+        {
+          "no": "15.3",
+          "heading_ar": "الإنهاء",
+          "topic": "termination",
+          "page": 3,
+          "ar": "يجوز لأي من الطرفين إنهاء العقد في حال إخلال الطرف الآخر بالتزاماته وعدم معالجة الإخلال خلال ثلاثين (30) يوماً من إشعاره كتابياً."
+        },
+        {
+          "no": "27.1",
+          "heading_ar": "النظام",
+          "topic": "governing_law",
+          "page": 3,
+          "ar": "يخضع هذا العقد لأنظمة المملكة العربية السعودية."
+        },
+        {
+          "no": "27.2",
+          "heading_ar": "اللغة",
+          "topic": "language",
+          "page": 3,
+          "ar": "حُرر هذا العقد باللغة العربية."
+        }
+      ],
+      "evidence": {
+        "contract_type": "1",
+        "start_date": "3.1",
+        "end_date": "3.1",
+        "auto_renew": "3.2",
+        "annual_value": "6.1",
+        "payment_terms": "7.1",
+        "liability_cap_amount": "12.1",
+        "termination_summary": "15.3",
+        "governing_law": "27.1",
+        "contract_language": "27.2"
+      }
+    }
+  ]
+}

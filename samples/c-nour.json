@@ -1,0 +1,136 @@
+{
+  "slug": "c-nour",
+  "vendor_ar": "شركة نور للاتصالات",
+  "documents": [
+    {
+      "docSlug": "d-nour-sa",
+      "kind": "master",
+      "name": "Services agreement",
+      "date": "2024-09-01",
+      "effectiveDate": "2024-09-01",
+      "layout": "en",
+      "scan": false,
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Parties",
+          "topic": "parties",
+          "en": "This Services Agreement is made on 1 September 2024 between Al-Mada Group, commercial registration 1010100200, Riyadh (the “Customer”), and Nour Telecom, commercial registration 1010556677, Riyadh, licensed by the Communications, Space and Technology Commission (the “Provider”)."
+        },
+        {
+          "no": "2.1",
+          "heading": "Services",
+          "topic": "scope",
+          "en": "The Provider supplies dedicated internet access, an MPLS network linking the Customer’s 9 sites, and SIP trunking, as described in the Service Level Annex."
+        },
+        {
+          "no": "3.1",
+          "heading": "Term",
+          "topic": "term",
+          "en": "This Agreement starts on 1 September 2024 and ends on 31 August 2027."
+        },
+        {
+          "no": "3.2",
+          "heading": "Renewal",
+          "topic": "renewal",
+          "en": "This Agreement renews automatically for successive twelve (12) month periods unless either party gives at least sixty (60) days’ written notice of non-renewal before the end of the current period."
+        },
+        {
+          "no": "6.1",
+          "heading": "Charges",
+          "topic": "fees",
+          "en": "The yearly charges for the services are SAR 1,100,000, excluding value added tax at 15%."
+        },
+        {
+          "no": "6.4",
+          "heading": "Price adjustment",
+          "topic": "price_increase",
+          "en": "The charges are fixed for the term and for any renewal period: no increase (0%) applies."
+        },
+        {
+          "no": "7.1",
+          "heading": "Payment",
+          "topic": "payment",
+          "en": "The Provider invoices monthly. The Customer pays each invoice within thirty (30) days of receipt."
+        },
+        {
+          "no": "12.1",
+          "heading": "Limitation of liability",
+          "topic": "liability",
+          "en": "Each party’s total liability under this Agreement in any contract year is limited to SAR 500,000."
+        },
+        {
+          "no": "15.3",
+          "heading": "Termination",
+          "topic": "termination",
+          "en": "The Customer may terminate this Agreement for convenience by giving the Provider ninety (90) days’ written notice."
+        },
+        {
+          "no": "16.1",
+          "heading": "Data protection",
+          "topic": "data_protection",
+          "en": "The Provider protects any personal data carried over the network in line with the Personal Data Protection Law and does not inspect the content of the Customer’s traffic."
+        },
+        {
+          "no": "27.1",
+          "heading": "Governing law",
+          "topic": "governing_law",
+          "en": "This Agreement is governed by the laws of the Kingdom of Saudi Arabia."
+        },
+        {
+          "no": "27.2",
+          "heading": "Language",
+          "topic": "language",
+          "en": "This Agreement is made in English."
+        }
+      ],
+      "evidence": {
+        "contract_type": "1",
+        "start_date": "3.1",
+        "end_date": "3.1",
+        "auto_renew": "3.2",
+        "renewal_term_months": "3.2",
+        "notice_days": "3.2",
+        "annual_value": "6.1",
+        "price_increase_pct": "6.4",
+        "payment_terms": "7.1",
+        "liability_cap_amount": "12.1",
+        "termination_summary": "15.3",
+        "termination_for_convenience": "15.3",
+        "data_protection": "16.1",
+        "governing_law": "27.1",
+        "contract_language": "27.2"
+      }
+    },
+    {
+      "docSlug": "d-nour-sla",
+      "kind": "annex",
+      "name": "Service level annex",
+      "date": "2024-09-01",
+      "effectiveDate": "2024-09-01",
+      "layout": "en",
+      "scan": false,
+      "citeAs": "SLA Annex",
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Availability",
+          "topic": "sla",
+          "en": "Internet access and MPLS: 99.9% monthly availability per site. SIP trunking: 99.95%."
+        },
+        {
+          "no": "2",
+          "heading": "Fault response",
+          "topic": "sla",
+          "en": "Critical faults: response within 30 minutes and restoration within 4 hours, at all hours."
+        },
+        {
+          "no": "3",
+          "heading": "Service credits",
+          "topic": "sla",
+          "en": "For each full hour of unavailability below target the Customer receives a credit of 2% of that site’s monthly charge, up to 20% a month."
+        }
+      ]
+    }
+  ]
+}

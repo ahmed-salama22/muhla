@@ -1,0 +1,50 @@
+{
+  "slug": "x-hayat-a2",
+  "outDirs": ["upload-demo"],
+  "vendor": {
+    "name": "Hayat Facilities Services",
+    "name_ar": "شركة حياة لخدمات المرافق",
+    "cr": "1010456789",
+    "city": "Riyadh",
+    "city_ar": "الرياض"
+  },
+  "expected": {},
+  "documents": [
+    {
+      "docSlug": "x-hayat-a2",
+      "kind": "amendment",
+      "name": "Amendment 2: adds Al-Sulay storage site",
+      "fileName": "Hayat Facilities – Amendment 2.pdf",
+      "date": "2026-11-01",
+      "effectiveDate": "2026-12-01",
+      "layout": "en",
+      "scan": false,
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Purpose",
+          "topic": "parties",
+          "en": "This Amendment No. 2 is made on 1 November 2026 between Al-Mada Group, commercial registration 1010100200, and Hayat Facilities Services, commercial registration 1010456789, and amends the Master Services Agreement between them dated 1 April 2024, as amended by Amendment No. 1 dated 15 January 2025 (the “Agreement”)."
+        },
+        {
+          "no": "2",
+          "heading": "Added site",
+          "topic": "scope",
+          "en": "From 1 December 2026 the Al-Sulay storage site, Riyadh, is added to Schedule 1. Cleaning there is weekly rather than daily."
+        },
+        {
+          "no": "3",
+          "heading": "Fees",
+          "topic": "fees",
+          "en": "Services at the added site are included in the yearly fees in Clause 6.1 of the Agreement."
+        },
+        {
+          "no": "4",
+          "heading": "Effect",
+          "topic": "other",
+          "en": "Except as changed by this Amendment, the Agreement continues in full force and effect."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "c-sehha",
+  "vendor_ar": "شركة صحة للتأمين الطبي",
+  "documents": [
+    {
+      "docSlug": "d-sehha-pol",
+      "kind": "master",
+      "name": "Policy schedule 2026",
+      "name_ar": "جدول وثيقة التأمين الطبي 2026",
+      "date": "2026-02-01",
+      "effectiveDate": "2026-02-01",
+      "layout": "bilingual-columns",
+      "scan": false,
+      "clauses": [
+        {
+          "no": "1",
+          "heading": "Policyholder and insurer",
+          "heading_ar": "حامل الوثيقة وشركة التأمين",
+          "topic": "parties",
+          "en": "Group medical Insurance Policy No. SM-26-04471 issued by Sehha Medical Insurance, commercial registration 1010667788, Riyadh (the “Insurer”), to Al-Mada Group, commercial registration 1010100200 (the “Policyholder”), for its employees and their dependants.",
+          "ar": "وثيقة تأمين طبي جماعي رقم SM-26-04471 صادرة من شركة صحة للتأمين الطبي، سجل تجاري رقم 1010667788، الرياض (\"شركة التأمين\")، لصالح مجموعة المدى، سجل تجاري رقم 1010100200 (\"حامل الوثيقة\")، لموظفيها ومن يعولون."
+        },
+        {
+          "no": "3.1",
+          "heading": "Period of insurance",
+          "heading_ar": "مدة التأمين",
+          "topic": "term",
+          "en": "Cover starts on 1 February 2026 and ends on 31 January 2027, both days included.",
+          "ar": "تبدأ التغطية التأمينية في 1 فبراير 2026م وتنتهي في 31 يناير 2027م، شاملة اليومين."
+        },
+        {
+          "no": "4.1",
+          "heading": "Renewal",
+          "heading_ar": "التجديد",
+          "topic": "renewal",
+          "en": "This policy does not renew automatically. The Policyholder requests a renewal quotation at least 45 days before cover ends on 31 January 2027; there is no grace period after that date.",
+          "ar": "لا تتجدد هذه الوثيقة تلقائياً، ويطلب حامل الوثيقة عرض سعر للتجديد قبل 45 يوماً على الأقل من انتهاء التغطية في 31 يناير 2027م، ولا توجد فترة سماح بعد هذا التاريخ."
+        },
+        {
+          "no": "6.1",
+          "heading": "Premium",
+          "heading_ar": "قسط التأمين",
+          "topic": "fees",
+          "en": "Total annual premium for 412 members: SAR 5,600,000, including the CCHI fee and excluding value added tax at 15%.",
+          "ar": "إجمالي القسط السنوي لعدد 412 مؤمناً عليه: 5,600,000 ريال سعودي، شاملاً رسوم مجلس الضمان الصحي وغير شامل ضريبة القيمة المضافة بنسبة 15%."
+        },
+        {
+          "no": "7.1",
+          "heading": "Payment of premium",
+          "heading_ar": "سداد القسط",
+          "topic": "payment",
+          "en": "The premium is paid in four (4) equal instalments, due on 1 February, 1 May, 1 August and 1 November 2026.",
+          "ar": "يُسدد القسط على أربعة (4) أقساط متساوية تستحق في 1 فبراير و1 مايو و1 أغسطس و1 نوفمبر 2026م."
+        },
+        {
+          "no": "15.3",
+          "heading": "End of cover",
+          "heading_ar": "انتهاء التغطية",
+          "topic": "termination",
+          "en": "This policy ends on expiry of the period of insurance. Cover can continue only through renewal on a new quotation accepted by both parties.",
+          "ar": "تنتهي هذه الوثيقة بانتهاء مدة التأمين، ولا تستمر التغطية إلا بالتجديد بناءً على عرض سعر جديد يقبله الطرفان."
+        },
+        {
+          "no": "16.1",
+          "heading": "Members’ data",
+          "heading_ar": "بيانات المؤمن عليهم",
+          "topic": "data_protection",
+          "en": "The Insurer processes members’ personal data, including health data, only to administer this policy and in line with the Personal Data Protection Law and CCHI rules.",
+          "ar": "تعالج شركة التأمين البيانات الشخصية للمؤمن عليهم، ومنها البيانات الصحية، لغرض إدارة هذه الوثيقة فقط ووفقاً لنظام حماية البيانات الشخصية وقواعد مجلس الضمان الصحي."
+        },
+        {
+          "no": "27.1",
+          "heading": "Governing law",
+          "heading_ar": "النظام الواجب التطبيق",
+          "topic": "governing_law",
+          "en": "This policy is governed by the laws of the Kingdom of Saudi Arabia and the Unified Policy of the Council of Health Insurance.",
+          "ar": "تخضع هذه الوثيقة لأنظمة المملكة العربية السعودية والوثيقة الموحدة لمجلس الضمان الصحي."
+        },
+        {
+          "no": "27.2",
+          "heading": "Language",
+          "heading_ar": "اللغة",
+          "topic": "language",
+          "en": "This policy is issued in Arabic and English.",
+          "ar": "صدرت هذه الوثيقة باللغتين العربية والإنجليزية."
+        }
+      ],
+      "evidence": {
+        "contract_type": "1",
+        "start_date": "3.1",
+        "end_date": "3.1",
+        "auto_renew": "4.1",
+        "annual_value": "6.1",
+        "payment_terms": "7.1",
+        "termination_summary": "15.3",
+        "termination_for_convenience": "15.3",
+        "data_protection": "16.1",
+        "personal_data": "16.1",
+        "governing_law": "27.1",
+        "contract_language": "27.2"
+      }
+    }
+  ]
+}
