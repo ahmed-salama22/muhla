@@ -20,7 +20,8 @@ This repository is being built as a **real first slice** of the product for a pr
 ## Stack (fixed — don't swap without asking)
 
 - Next.js (App Router) + TypeScript, strict mode. Node LTS.
-- Postgres on Supabase; Drizzle ORM with `postgres` driver; migrations generated from `db/schema.sql`'s design.
+- Postgres on Supabase; Drizzle ORM with `postgres` driver; migrations generated from `db/schema.sql`'s design. `DATABASE_URL` is Supabase's transaction pooler (port 6543): create the client with `prepare: false`. Supabase project is in Frankfurt; deploy Vercel functions to `fra1`.
+- Server-side Supabase access (Storage) uses `@supabase/supabase-js` with the secret key. No Supabase Auth, no `@supabase/ssr`, no middleware in this slice.
 - Supabase Storage for contract files (server-side only, service-role key never reaches the browser).
 - `@anthropic-ai/sdk` for Claude. Every model call goes through `src/lib/ai/gateway.ts` — never call the SDK anywhere else.
 - `unpdf` for PDF text layers, `mammoth` for .docx, `pdfjs-dist` to render PDFs in the viewer.
