@@ -2,26 +2,29 @@
 
 One task per agent session, in order. Each task lists what to read, what to build, and **Done when** — checks the agent runs itself before committing. Suggested effort: **High** for tasks marked ★ (data and AI), **Medium** for the rest.
 
-| # | Task | Read |
-|---|---|---|
-| T0 | Project setup | CLAUDE.md, 02 |
-| T1 | App shell and design port | 08, 01 §3 |
-| T2 ★ | Database, Drizzle schema, migrations | 03, db/schema.sql |
-| T3 ★ | Sample contracts and PDFs | 07 |
-| T4 | Golden seed | 07, 03 |
-| T5 | Contracts tab, Pending review, document viewer (read-only) | 01 §4.3 §4.5, 08 |
-| T6 ★ | LLM gateway + Read + Segment + Classify | 05 §0–2 |
-| T7 ★ | Extract + Check + upload flow | 05 §3–4, 01 §4.4 |
-| T8 ★ | Evals | 05 §12, 07 |
-| T9 | Viewer actions: verify, edit, resolve, audit | 01 §4.5, 04 |
-| T10 ★ | Dates engine + Renewals + reminder rules | 05 §8, 01 §4.7 |
-| T11 | Obligations, Vendors, Knowledge base | 01 §4.8–4.9 §4.12, 05 §7 |
-| T12 ★ | Assistant: ask, brief, cite check | 05 §9, 01 §4.6 |
-| T13 ★ | Quick Search: search clauses, compare vendors, saved searches | 05 §5 §10, 01 §4.1–4.2 |
-| T14 ★ | AI reports | 05 §6, 01 §4.10 |
-| T15 | Agents (setup + test run) and Integrations (simulated) | 01 §4.11 §4.13, 05 §11 |
-| T16 | Hardening: limits, budget, errors, empty states, demo reset | 01 §5, 02 |
-| T17 | Deploy + README + E2E flows | 01 §2 |
+> **Scope decision (20 Dec 2026):** build Quick Search, Contracts, Renewals and AI reports for real; everything else is Simulated (see 01 §4). Do the tasks in the order below. Tasks marked *Stretch* are done only if the person asks after T17.
+
+| Order | # | Task | Read |
+|---|---|---|---|
+| ✅ | T0 | Project setup | CLAUDE.md, 02 |
+| ✅ | T1 | App shell and design port | 08, 01 §3 |
+| ✅ | T2 ★ | Database, Drizzle schema, migrations | 03, db/schema.sql |
+| ✅ | T3 ★ | Sample contracts and PDFs | 07 |
+| 2 | T4 | Golden seed | 07, 03 |
+| 3 | T5 | Contracts tab, Pending review, document viewer (read-only) | 01 §4.3 §4.5, 08 |
+| 4 | T9 | Viewer actions: verify, edit, resolve, audit | 01 §4.5, 04 |
+| 5 | T10 ★ | Dates engine + Renewals + reminder rules | 05 §8, 01 §4.7 |
+| 6 | T12 ★ | Renewal brief + cite check (brief only) | 05 §9, 01 §4.6 |
+| 7 | T13 ★ | Quick Search: search clauses, compare vendors, saved searches | 05 §5 §10, 01 §4.1–4.2 |
+| 8 | T14 ★ | AI reports | 05 §6, 01 §4.10 |
+| 9 | T11 | Simulated screens: Upload, Obligations, Vendors, Agents, Knowledge base, Integrations | 01 §4 scope note, prototype |
+| 10 | T16 | Hardening (trimmed) | 01 §5, 02 |
+| 11 | T17 | Deploy + README + E2E flows | 01 §2 |
+| Stretch | T6 ★ | LLM gateway + Read + Segment + Classify | 05 §0–2 |
+| Stretch | T7 ★ | Extract + Check + live upload flow | 05 §3–4, 01 §4.4 |
+| Stretch | T8 ★ | Evals | 05 §12, 07 |
+| Cut | T15 | Agents (now Simulated inside T11) | — |
+
 
 ---
 
@@ -63,36 +66,36 @@ Build: `scripts/eval.ts` per 05 §12 and `samples/search-queries.json` (20 queri
 
 ### T9 — Viewer actions
 Build: verify, edit, resolve conflict endpoints + UI, audit log writes, recompute events after each change, last-5 audit entries in the event drawer.
-**Done when:** Flow A works end to end on seed data (Playwright test `flow-a.spec.ts`), and the audit log has the entries.
+**Done when:** Flow A works on seed data up to "trust becomes Verified, opt-out stays 31 Dec 2026" (Playwright `flow-a.spec.ts`; T12 extends it with the brief), and the audit log has the entries.
 
 ### T10 ★ — Dates engine and Renewals
 Build: `engine.ts` (pure, unit-tested per 05 §8), `recompute`, events API, summary API, Renewals page (summary card, legend with tooltips, calendar, timeline, event drawer), reminder rules CRUD + simulated reminders.
 **Done when:** unit tests: Hayat opt-out 2026-12-31 and window from 2026-09-02, Burj break window, Fleet guarantee 2027-01-15; the calendar and timeline match the prototype for 2026 and 2027; Flow B works (`flow-b.spec.ts`).
 
-### T11 — Obligations, Vendors, Knowledge base
-Build: pages, drawers, Mark done, CSV export (UTF-8 BOM), vendor shares and flags, playbook table with edit, laws toggles, company docs list + upload.
-**Done when:** KPIs and tables match the prototype on seed data; CSV opens in Excel with Arabic intact; editing a playbook rule changes the flags in Compare (after T13) and Reports r4 (after T14).
+### T11 — Simulated screens
+Build: Upload modal (scripted progress for the 3 demo files, prototype result badges, nothing stored), Obligations, Vendors, Agents, Knowledge base, Integrations — same layout and content as the prototype, read-only. Use the seeded DB where a view exists (`v_obligations`, vendors + `v_contract_terms`), else static data from `prototype/data.js`. Every action button shows a toast "Simulated — not part of this slice". No AI calls, no writes.
+**Done when:** each screen matches the prototype by eye (Playwright screenshots); every action shows the Simulated toast; no network call to `/api/ask` or the Anthropic API from these screens.
 
-### T12 ★ — Assistant
-Build: route, contexts, streaming `/api/ask` and `/api/brief/:id`, cite check, Assistant panel UI with citation chips, role-based suggestions, "Ask this contract" tab in the viewer, not-found behavior, brief with Send (simulated) and Copy.
-**Done when:** on seed data — "Which contracts have no liability cap?" lists Hayat and Saudi Fleet, each with a citation, and does not list the NDA or the insurance policy as a problem; "Renewal brief for Hayat Facilities" matches the prototype's sections and facts; "What is the CEO's salary?" returns the not-found message; a forced fake citation in a unit test gets dropped.
+### T12 ★ — Renewal brief (Assistant, brief only)
+Build: `gateway.ts` per 05 §0 if not built yet (tool-forced output, zod, retries, daily budget, `llm_calls`), `/api/brief/:id` with cite check, Assistant panel showing the brief with numbered citation chips that open their clause in the viewer, Send (Simulated) and Copy. "Renewal brief" button in the viewer opens it. The free-chat box shows "Simulated in this slice".
+**Done when:** "Renewal brief for Hayat Facilities" matches the prototype's sections and facts, every citation opens its clause; a forced fake citation in a unit test gets dropped; Flow A works end to end (`flow-a.spec.ts`); with the API key unset the brief shows "AI unavailable" gracefully.
 
 ### T13 ★ — Quick Search
-Build: home with mode switch and role chips, `/api/search` (understand + full-text + topics + ranking), results page, `/api/compare` (plan + values + flags), Saved searches page and run/delete.
+Build: (uses `gateway.ts` from T12) home with mode switch and role chips, `/api/search` (understand + full-text + topics + ranking), results page, `/api/compare` (plan + values + flags), Saved searches page and run/delete.
 **Done when:** the acceptance checks in 01 §4.1 pass; saved searches re-run with updated counts.
 
 ### T14 ★ — AI reports
 Build: ReportSpec (zod), compiler (parameterized SQL templates over the views only), runner, `/api/reports*`, Reports page with saved list, generate, run again, export toast; seed r1–r4.
 **Done when:** Flow C works (`flow-c.spec.ts`): "committed spend by department for 2027" shows HR SAR 6.24M as largest department and SAR 22.04M committed (the prototype's numbers on seed data); Run again returns identical numbers; "How much did we save last year?" returns the unsupported message.
 
-### T15 — Agents and Integrations
-Build: agents CRUD, custom trigger behavior, test run via `agent.test`, preview drawer; integrations page with simulated connect.
-**Done when:** test run of the seeded "Renewal heads-up" agent shows a preview naming Hayat with a citation, labeled "Nothing was sent".
+### T15 — Cut
+Agents and Integrations are Simulated inside T11.
 
-### T16 — Hardening
-Build: rate limits, daily budget handling, error envelope everywhere, empty/first-day states (Reset → empty), toasts for simulated actions, loading states, 404 page.
-**Done when:** every page has its empty state; hitting the ask limit shows the friendly message; with `ANTHROPIC_API_KEY` unset the whole demo except upload/ask/search-understand/compare-plan/report-generate still works (those show "AI unavailable" gracefully, and saved reports and search fallbacks still work).
+
+### T16 — Hardening (trimmed)
+Build: rate limits on `/api/search`, `/api/compare`, `/api/brief`, `/api/reports/generate`; daily budget handling; error envelope on every API route; empty states and Reset demo data for the four built screens; loading states; 404 page.
+**Done when:** the four built screens have empty states (after Reset → empty); hitting a limit shows the friendly message; with `ANTHROPIC_API_KEY` unset, Contracts, Renewals, saved searches and saved reports still work and the AI actions show "AI unavailable" gracefully.
 
 ### T17 — Deploy, README, E2E
-Build: Vercel project linked to GitHub, env vars set by the person in Vercel (list them in README), Supabase production database migrated and seeded, Playwright flows A, B, C against the deployed URL, README (what it is, the 3 flows, run steps, architecture picture, "Left out, and why", AI tools used, data note), final BUILD-LOG entry.
+Build: Vercel project linked to GitHub, env vars set by the person in Vercel (list them in README), Supabase production database migrated and seeded, Playwright flows A, B, C against the deployed URL, README (what it is, the 3 flows, what is built vs Simulated, run steps, architecture picture, "Left out, and why", AI tools used, data note), final BUILD-LOG entry.
 **Done when:** the deployed link runs flows A, B, C; README run steps work on a clean clone.

@@ -26,21 +26,22 @@ Postgres (Supabase) + Storage           Anthropic API (Haiku, Sonnet)
 | API | Next.js route handlers | Build | One demo org; role from a cookie set by "View as" |
 | API | Audit log | Build | Table `audit_log` |
 | API | SSO, roles, row-level security | Later | Keep `org_id` on every table now |
-| Services | Contracts, Dates engine, Search & ask, Reports, Knowledge base, Obligations, Vendors | Build | |
-| Services | Agents | Build setup + test run; sending Simulated | |
+| Services | Contracts, Dates engine, Search (Quick Search + compare), Renewal brief, Reports | Build | |
+| Services | Knowledge base, Obligations, Vendors, free-chat Assistant | Simulated | read-only screens, see 01 §4 scope note |
+| Services | Agents | Simulated | |
 | Services | Integrations | Simulated | |
-| AI | Read (text layer / Claude OCR / docx) | Build | `src/lib/ingest/read.ts` |
-| AI | Segment into clauses | Build (code) | `src/lib/ingest/segment.ts` |
-| AI | Classify (Haiku) | Build | |
-| AI | Extract (Sonnet) | Build | |
-| AI | Check (code) | Build | quote, conflict, confidence, playbook, amendments |
+| AI | Read (text layer / Claude OCR / docx) | Stretch (T6) | `src/lib/ingest/read.ts` |
+| AI | Segment into clauses | Stretch (T6) | `src/lib/ingest/segment.ts` |
+| AI | Classify (Haiku) | Stretch (T6) | |
+| AI | Extract (Sonnet) | Stretch (T7) | |
+| AI | Check (code) | Stretch (T7) | quote, conflict, confidence, playbook, amendments |
 | AI | Chunk + embed, vector search, rerank | Later | Postgres full-text + AI query understanding instead |
 | AI | Route (code rule) | Build | contract in scope → contract path, else portfolio path |
 | AI | Generate (Sonnet) + cite check (code) | Build | |
 | AI | Plan query (Sonnet) → compile SQL (code) → run | Build | |
 | AI | LLM gateway | Build (thin) | model per step, retries, timeouts, cost log, daily budget |
-| AI | Evals | Build (small) | `npm run eval` on the 11 samples |
-| Workers | Upload processed step by step, client-driven | Build | no queue |
+| AI | Evals | Stretch (T8) | `npm run eval` on the 11 samples |
+| Workers | Upload processed step by step, client-driven | Simulated (live is Stretch T6–T7) | no queue |
 | Workers | Reminders | Simulated | rows created, never sent |
 | Workers | Job queue + scheduler | Later | |
 | Data | Postgres, Storage, report views, seed data | Build | |

@@ -29,7 +29,7 @@ Renewals → the 90-day summary names Hayat as most urgent → Timeline view sho
 **Flow C — CFO: a portfolio question becomes a report.**
 AI reports → type "committed spend by department for 2027" → Generate → KPI tiles + bars computed from the database → "Run again" gives the same numbers → it appears under Saved reports → "Export to PowerPoint" (Simulated: toast).
 
-Plus one live-AI moment for the demo: **Upload** a new contract (e.g. "Hayat Facilities – Amendment 2.pdf") → watch it read, classify, extract, check → it joins the Hayat family and its values appear with trust badges.
+Stretch only (if T6–T7 are built): live-AI **Upload** a new contract (e.g. "Hayat Facilities – Amendment 2.pdf") → watch it read, classify, extract, check → it joins the Hayat family and its values appear with trust badges.
 
 ## 3. App shell — Build
 
@@ -47,6 +47,11 @@ First-day state: when the org has no contracts (after "Reset demo data → empty
 ---
 
 ## 4. Screens
+
+> **Scope decision (20 Dec 2026).** Built for real: **Quick Search** (with Saved searches and Compare vendors), **Contracts** (table, Pending review, viewer, verify/edit/resolve, renewal brief), **Renewals**, **AI reports**.
+> **Simulated** (same screens as the prototype, read-only, every action shows a "Simulated" toast): Upload, Obligations, Vendors, Agents, Knowledge base, Integrations, free-chat Assistant.
+> Simulated screens read the seeded database where a view already exists (`v_obligations`, vendors + `v_contract_terms`); otherwise they use static data copied from `prototype/data.js`. No AI calls, no writes.
+> The Upload modal replays the prototype's scripted progress for the three demo files and ends with the prototype's result badges; nothing is stored.
 
 ### 4.1 Quick Search — Build
 Route `/` (home) and `/search` (results). Prototype: `pHome`, `pSearch`, `runSearch`, `runCompare`, `cmpBody`.
@@ -83,7 +88,7 @@ Prototype `pRepository`.
 - Expanded row: one sub-row per document in the family: name, kind · date · pages, source, Open.
 - Sort: by the next key date ascending (`keyDate`).
 
-### 4.4 Upload — Build (Drive/OneDrive sources Simulated)
+### 4.4 Upload — Simulated (live pipeline is Stretch: T6–T7)
 Prototype `uploadModal`.
 - Drop zone + Browse: PDF, DOCX, JPG/PNG scans. Arabic and English. Limit in this slice: 10 files per batch, 20 MB each (show the limit).
 - Source buttons Google Drive, OneDrive, Signit: **Simulated** — they open the same modal with a toast "Connect in Integrations (simulated in this demo)".
@@ -105,7 +110,7 @@ Prototype `openDoc`, `renderViewer`, `extracted`.
   - Every change writes the audit log and recomputes dates.
 - Right, tab **Ask this contract**: chat scoped to this contract family (AI `ask.contract`). Suggested chips: "Renewal brief for this contract", "What are the termination rights?", "What obligations are due?"
 
-### 4.6 Assistant panel — Build
+### 4.6 Assistant panel — Build: renewal brief only (free chat Simulated)
 Prototype `renderAsst`, `ask`, `answer`, `brief`.
 - Opens from the nav, from Ask buttons, from "Renewal brief". Header shows scope: "Asking about <vendor> · All contracts" or "Asking across all N contracts".
 - Answers stream in. Citations are numbered chips; clicking opens the viewer at the clause.
@@ -123,7 +128,7 @@ Prototype `pRenewals`, `evDrawer`, `rulesModal`.
 - **Event drawer**: Dates (with citations), Money, People, Reminders (rules that apply), buttons Open contract / Renewal brief.
 - **Reminder rules** modal: table of rules + add form (Days, Before, Applies to, Notify, Channel). Rules are stored. The dates engine creates `reminders` rows with `status = 'simulated'`; nothing is sent.
 
-### 4.8 Obligations — Build
+### 4.8 Obligations — Simulated
 Prototype `pObligations`, `oblDrawer`.
 - KPIs: Overdue, Due in 30 days (+ across N contracts), Ours open, Theirs open (as prototype).
 - Toolbar: All / Ours / Theirs, status filter, search.
@@ -131,7 +136,7 @@ Prototype `pObligations`, `oblDrawer`.
 - Drawer: badges, due + countdown, repeats, amount, owner, counterparty, consequence, clause citation, Evidence drop zone (**Simulated**: shows the file name, not stored), **Mark done** (Build: status done + audit), Remind owner (Simulated: toast).
 - Status is computed: overdue (past due, not done), due (≤14 days), upcoming, done.
 
-### 4.9 Vendors — Build
+### 4.9 Vendors — Simulated
 Prototype `pVendors`, `vendorDrawer`, `vendorRows`.
 - Table: Vendor (+ CR · city), Category, Contracts, Yearly value, Share of category, Next date, Primary contact, Flags (e.g. "Above 50% of category", "Critical service").
 - Export CSV (Build, real download) for all vendors and per vendor.
@@ -145,14 +150,14 @@ Prototype `pReports`, `dash`, `genReport`.
 - Seed the four saved reports from the prototype (r1–r4) as stored query specs.
 - Run again re-executes the stored spec without AI. Export to PowerPoint → toast (Simulated).
 
-### 4.11 Agents — Build for setup and test run; sending Simulated
+### 4.11 Agents — Simulated
 Prototype `pAgents`, `agentDrawer`, `agentPreview`, `TRIG`, `ACT`.
 - Cards: name, on/off toggle, Trigger, Only if, Task, Sends to, Last run, Test run, Edit.
 - Drawer: Name, Trigger (list from `TRIG` incl. **Custom (describe it)** which shows a sentence field and hides "Only if"), Only if, Task, Send result to (`ACT`), Recipient. Guardrail alert: vendor messages are drafts only.
 - **Test run** (Build): runs the task once through `ask.portfolio` (or `brief` when the task asks for one) on current data and shows the message preview. Nothing is sent.
 - Scheduled runs and actual sending: **Later** (job queue). The toggle is stored.
 
-### 4.12 Knowledge base — Build (as seeded data + toggles)
+### 4.12 Knowledge base — Simulated
 Prototype `pKb`.
 - Tabs: **Playbook** (table: Clause, Preferred, Fallback, Not acceptable, Applies to; the machine-checkable rule is stored behind each row), **Laws and regulations** (Document, Jurisdiction, Area, Added, Used by AI toggle; the "not legal advice" alert), **Company documents**.
 - Upload document: stores the file and lists it (text extraction reuse from ingestion); using uploaded KB documents inside answers is **Later**. Playbook rows are editable in a simple form (Build).
