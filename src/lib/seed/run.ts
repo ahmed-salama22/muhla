@@ -24,6 +24,16 @@ async function insertAll<T extends Parameters<AnyDb["insert"]>[0]>(
 
 export async function writeSeed(db: AnyDb, plan: SeedPlan): Promise<void> {
   await db.transaction(async (tx) => {
+    // Keep AI call history across resets: it is the spend record and feeds the daily budget.
+    const [old] = await tx
+      .select({ id: schema.orgs.id })
+      .from(schema.orgs)
+      .where(eq(schema.orgs.slug, plan.org.slug));
+    if (old)
+      await tx
+        .update(schema.llmCalls)
+        .set({ orgId: null })
+        .where(eq(schema.llmCalls.orgId, old.id));
     await tx.delete(schema.orgs).where(eq(schema.orgs.slug, plan.org.slug));
     await tx.insert(schema.orgs).values(plan.org);
     await insertAll(tx, schema.users, plan.users);

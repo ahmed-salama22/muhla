@@ -24,6 +24,7 @@
     "eval": "node scripts/todo.mjs eval T8",
     "db:check": "tsx scripts/check-schema.ts",
     "db:info": "tsx scripts/db-info.ts",
+    "ai:spend": "tsx scripts/llm-spend.ts",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
