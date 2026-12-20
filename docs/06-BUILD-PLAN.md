@@ -2,7 +2,7 @@
 
 One task per agent session, in order. Each task lists what to read, what to build, and **Done when** — checks the agent runs itself before committing. Suggested effort: **High** for tasks marked ★ (data and AI), **Medium** for the rest.
 
-> **Scope decision (20 Dec 2026):** build Quick Search, Contracts, Renewals and AI reports for real; everything else is Simulated (see 01 §4). Do the tasks in the order below. Tasks marked *Stretch* are done only if the person asks after T17.
+> **Scope decision (20 Dec 2026):** build Quick Search, Contracts (including live upload: Read → Classify → Extract → Check), Renewals and AI reports for real; everything else is Simulated (see 01 §4). Do the tasks in the order below. Tasks marked *Stretch* are done only if the person asks after T17.
 
 | Order | # | Task | Read |
 |---|---|---|---|
@@ -12,16 +12,16 @@ One task per agent session, in order. Each task lists what to read, what to buil
 | ✅ | T3 ★ | Sample contracts and PDFs | 07 |
 | ✅ | T4 | Golden seed | 07, 03 |
 | ✅ | T5 | Contracts tab, Pending review, document viewer (read-only) | 01 §4.3 §4.5, 08 |
-| 4 | T9 | Viewer actions: verify, edit, resolve, audit | 01 §4.5, 04 |
-| 5 | T10 ★ | Dates engine + Renewals + reminder rules | 05 §8, 01 §4.7 |
-| 6 | T12 ★ | Renewal brief + cite check (brief only) | 05 §9, 01 §4.6 |
-| 7 | T13 ★ | Quick Search: search clauses, compare vendors, saved searches | 05 §5 §10, 01 §4.1–4.2 |
-| 8 | T14 ★ | AI reports | 05 §6, 01 §4.10 |
-| 9 | T11 | Simulated screens: Upload, Obligations, Vendors, Agents, Knowledge base, Integrations | 01 §4 scope note, prototype |
-| 10 | T16 | Hardening (trimmed) | 01 §5, 02 |
-| 11 | T17 | Deploy + README + E2E flows | 01 §2 |
-| Stretch | T6 ★ | LLM gateway + Read + Segment + Classify | 05 §0–2 |
-| Stretch | T7 ★ | Extract + Check + live upload flow | 05 §3–4, 01 §4.4 |
+| 1 | T9 | Viewer actions: verify, edit, resolve, audit | 01 §4.5, 04 |
+| 2 | T6 ★ | LLM gateway + Read + Segment + Classify | 05 §0–2 |
+| 3 | T7 ★ | Extract + Check + live upload flow | 05 §3–4, 01 §4.4 |
+| 4 | T10 ★ | Dates engine + Renewals + reminder rules | 05 §8, 01 §4.7 |
+| 5 | T12 ★ | Renewal brief + cite check (brief only) | 05 §9, 01 §4.6 |
+| 6 | T13 ★ | Quick Search: search clauses, compare vendors, saved searches | 05 §5 §10, 01 §4.1–4.2 |
+| 7 | T14 ★ | AI reports | 05 §6, 01 §4.10 |
+| 8 | T11 | Simulated screens: Obligations, Vendors, Agents, Knowledge base, Integrations | 01 §4 scope note, prototype |
+| 9 | T16 | Hardening (trimmed) | 01 §5, 02 |
+| 10 | T17 | Deploy + README + E2E flows | 01 §2 |
 | Stretch | T8 ★ | Evals | 05 §12, 07 |
 | Cut | T15 | Agents (now Simulated inside T11) | — |
 
@@ -73,7 +73,7 @@ Build: `engine.ts` (pure, unit-tested per 05 §8), `recompute`, events API, summ
 **Done when:** unit tests: Hayat opt-out 2026-12-31 and window from 2026-09-02, Burj break window, Fleet guarantee 2027-01-15; the calendar and timeline match the prototype for 2026 and 2027; Flow B works (`flow-b.spec.ts`).
 
 ### T11 — Simulated screens
-Build: Upload modal (scripted progress for the 3 demo files, prototype result badges, nothing stored), Obligations, Vendors, Agents, Knowledge base, Integrations — same layout and content as the prototype, read-only. Use the seeded DB where a view exists (`v_obligations`, vendors + `v_contract_terms`), else static data from `prototype/data.js`. Every action button shows a toast "Simulated — not part of this slice". No AI calls, no writes.
+Build: Obligations, Vendors, Agents, Knowledge base, Integrations — same layout and content as the prototype, read-only. Use the seeded DB where a view exists (`v_obligations`, vendors + `v_contract_terms`), else static data from `prototype/data.js`. Every action button shows a toast "Simulated — not part of this slice". No AI calls, no writes.
 **Done when:** each screen matches the prototype by eye (Playwright screenshots); every action shows the Simulated toast; no network call to `/api/ask` or the Anthropic API from these screens.
 
 ### T12 ★ — Renewal brief (Assistant, brief only)

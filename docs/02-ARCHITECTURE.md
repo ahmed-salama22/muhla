@@ -30,18 +30,18 @@ Postgres (Supabase) + Storage           Anthropic API (Haiku, Sonnet)
 | Services | Knowledge base, Obligations, Vendors, free-chat Assistant | Simulated | read-only screens, see 01 §4 scope note |
 | Services | Agents | Simulated | |
 | Services | Integrations | Simulated | |
-| AI | Read (text layer / Claude OCR / docx) | Stretch (T6) | `src/lib/ingest/read.ts` |
-| AI | Segment into clauses | Stretch (T6) | `src/lib/ingest/segment.ts` |
-| AI | Classify (Haiku) | Stretch (T6) | |
-| AI | Extract (Sonnet) | Stretch (T7) | |
-| AI | Check (code) | Stretch (T7) | quote, conflict, confidence, playbook, amendments |
+| AI | Read (text layer / Claude OCR / docx) | Build (T6) | `src/lib/ingest/read.ts` |
+| AI | Segment into clauses | Build (T6) | `src/lib/ingest/segment.ts` |
+| AI | Classify (Haiku) | Build (T6) | |
+| AI | Extract (Sonnet) | Build (T7) | |
+| AI | Check (code) | Build (T7) | quote, conflict, confidence, playbook, amendments |
 | AI | Chunk + embed, vector search, rerank | Later | Postgres full-text + AI query understanding instead |
 | AI | Route (code rule) | Build | contract in scope → contract path, else portfolio path |
 | AI | Generate (Sonnet) + cite check (code) | Build | |
 | AI | Plan query (Sonnet) → compile SQL (code) → run | Build | |
 | AI | LLM gateway | Build (thin) | model per step, retries, timeouts, cost log, daily budget |
 | AI | Evals | Stretch (T8) | `npm run eval` on the 11 samples |
-| Workers | Upload processed step by step, client-driven | Simulated (live is Stretch T6–T7) | no queue |
+| Workers | Upload processed step by step, client-driven | Build (T7) | no queue |
 | Workers | Reminders | Simulated | rows created, never sent |
 | Workers | Job queue + scheduler | Later | |
 | Data | Postgres, Storage, report views, seed data | Build | |
