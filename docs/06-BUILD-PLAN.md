@@ -12,7 +12,7 @@ One task per agent session, in order. Each task lists what to read, what to buil
 | ✅ | T3 ★ | Sample contracts and PDFs | 07 |
 | ✅ | T4 | Golden seed | 07, 03 |
 | ✅ | T5 | Contracts tab, Pending review, document viewer (read-only) | 01 §4.3 §4.5, 08 |
-| 1 | T9 | Viewer actions: verify, edit, resolve, audit | 01 §4.5, 04 |
+| ✅ | T9 | Viewer actions: verify, edit, resolve, audit | 01 §4.5, 04 |
 | 2 | T6 ★ | LLM gateway + Read + Segment + Classify | 05 §0–2 |
 | 3 | T7 ★ | Extract + Check + live upload flow | 05 §3–4, 01 §4.4 |
 | 4 | T10 ★ | Dates engine + Renewals + reminder rules | 05 §8, 01 §4.7 |
