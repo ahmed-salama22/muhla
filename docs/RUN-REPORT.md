@@ -67,3 +67,16 @@ Started 20 Dec 2026. Coordinator: Claude Code (Opus 5.5), one fresh sub-agent pe
 - **Spend:** $0.00. Running total **$0.3473**.
 - **Decisions:** closest-example matching by word/concept score; Generate accepts the spec's "committed spend by department for 2027" (the prototype placeholder said "by vendor"); obligation status from the dates engine (o3 "Upcoming" rather than the prototype's "due"); Saved searches static with the prototype's counts; Knowledge base ordered by date added (PDPL and Civil Transactions swap against the prototype); the first-day home state shows only when the org has no contracts; the seed spaces `created_at` for vendors, agents and reports for stable order (re-seeded with `db:seed`).
 - **For the person:** nothing. Optional: compare `tests/screens/*-proto.png` with `*-app.png` (untracked).
+
+## T16 — Hardening (trimmed) ✅
+
+- **Commit:** `502f3a0` feat(hardening). On origin/main.
+- **Coordinator verification:** typecheck, lint, test (252/252), build pass. Live `/contracts` and `/renewals` return 200, an unknown URL returns 404.
+- **Done-when:**
+  - Hitting a limit shows the friendly message ("You've reached the hourly limit for … Try again in N minutes.") ✅. Checked live with limits of 2 briefs / 1 upload, plus 7 mocked unit tests.
+  - With `ANTHROPIC_API_KEY` unset: Contracts, Renewals and all 8 simulated screens return 200; Upload returns `ai_unavailable`; the brief shows facts plus "AI unavailable" ✅
+- **Built:** Postgres-backed hourly rate limits (existing `rate_limits` table, atomic upsert, works across Vercel instances, fails open) on `/api/uploads` and the live brief; a `guard()` wrapper giving every route (21) the error envelope; `not-found`, `loading` and `error` pages; Reset demo data button in the Contracts and Renewals empty states; Delete on seeded contracts returns 409 in production with the toast "Sample contracts can't be deleted. Use Reset demo data." (confirmed by API call on production; the toast itself wasn't seen in the browser there).
+- **Tests:** 252 unit. e2e 39 passed + 1 skipped (live AI).
+- **Spend:** $0.00 (3 no-key rows at $0). Running total **$0.3473**.
+- **Decisions:** "seeded" means a document stored under `<org>/seed/` in Storage; only seeded contracts are protected, uploaded ones and pending documents can still be deleted; old rate-limit windows aren't pruned; the empty-state Reset button has no confirm step.
+- **For the person:** nothing. Optional: set `RATE_LIMIT_UPLOADS_PER_HOUR` (default 10) and `RATE_LIMIT_ASKS_PER_HOUR` (default 30) in Vercel to change the defaults.
