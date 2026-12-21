@@ -52,3 +52,18 @@ Started 20 Dec 2026. Coordinator: Claude Code (Opus 5.5), one fresh sub-agent pe
 - **Spend:** +$0.0166 (3 live briefs; 2 no-key calls at $0). Running total **$0.3473**.
 - **Decisions:** facts are computed in code and the AI writes only the Suggested ask; on AI failure only that section is replaced; the ask may cite only clauses the facts cite; small wording differences from the prototype for non-Hayat contracts ("No playbook issues found.", acronyms upper case); free chat replies "Simulated in this slice"; no cache for briefs (~$0.005 per click; T16 adds rate limits).
 - **For the person:** nothing.
+
+## T11 — Simulated screens ✅
+
+- **Commit:** `e61c20f` feat(screens). On origin/main.
+- **Coordinator verification:** typecheck, lint, test (245/245), build pass. Live `/`, `/reports`, `/obligations`, `/vendors` return 200; the live reports page contains "22.04M".
+- **Done-when:**
+  - Each screen matches the prototype by eye (`visual.spec.ts` saves prototype/app screenshot pairs) ✅
+  - Report r1: HR SAR 6.24M largest, SAR 22.04M committed across 10 contracts, computed from the DB (`simulated.spec.ts`) ✅
+  - Every simulated action shows "Simulated — not part of this slice" ✅
+  - No Anthropic call from these screens (e2e records requests; a unit test asserts no AI imports; `llm_calls` unchanged) ✅
+- **Screens:** Quick Search (any query → closest prototype example, shown from seeded clauses with a "Simulated" note), Saved searches, AI reports r1–r4 from DB views, Obligations, Vendors, Agents, Knowledge base, Integrations.
+- **Tests:** 245 unit. e2e 38 passed + 1 skipped. One failure on the first full run (`shell.spec` expected the old home heading) was fixed and that spec re-run alone (7/7); the full suite was not re-run after that fix. T17 runs it again.
+- **Spend:** $0.00. Running total **$0.3473**.
+- **Decisions:** closest-example matching by word/concept score; Generate accepts the spec's "committed spend by department for 2027" (the prototype placeholder said "by vendor"); obligation status from the dates engine (o3 "Upcoming" rather than the prototype's "due"); Saved searches static with the prototype's counts; Knowledge base ordered by date added (PDPL and Civil Transactions swap against the prototype); the first-day home state shows only when the org has no contracts; the seed spaces `created_at` for vendors, agents and reports for stable order (re-seeded with `db:seed`).
+- **For the person:** nothing. Optional: compare `tests/screens/*-proto.png` with `*-app.png` (untracked).
