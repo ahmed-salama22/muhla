@@ -1,5 +1,30 @@
 # Run report — unattended build run (T7, T10, T12, T11, T16, T17)
 
+## Final summary (21 Dec 2026)
+
+**All six tasks done, none blocked.** Every task's commit is on origin/main, and after each one the coordinator re-ran `typecheck`, `lint`, `test` and `build` (all pass; 252 unit tests at the end).
+
+**What works on https://mohla-three.vercel.app**
+- **Flow A** (legal counsel): Contracts → Hayat → resolve the 90/60 notice conflict (Arabic prevails) → Verified, opt-out stays 31 Dec 2026 → Renewal brief with numbered citations that open their clauses. Brief facts are computed in code; Claude writes only the Suggested ask, and the cite check drops any citation not in its context.
+- **Flow B** (procurement): Renewals summary names Hayat as most urgent → timeline decision-window bar → event drawer → add a reminder rule (sending simulated).
+- **Live upload**: the 3 demo files end as Gulf Print "Ready: 20 values found" (new vendor), Hayat Amendment 2 "Ready: grouped with Hayat Facilities Services" (effective 2026-12-01, signed 2026-11-01, with quotes), Dammam scan "Needs review: Page 3 is hard to read". OCR and `@napi-rs/canvas` work on Vercel.
+- **Flow C (simulated)**: AI reports r1 is computed from the database: SAR 22.04M committed, HR SAR 6.24M largest. Quick Search, Saved searches, Obligations, Vendors, Agents, Knowledge base and Integrations are read-only; their other actions show "Simulated — not part of this slice".
+- **Hardening**: hourly rate limits on upload and brief, error envelope on every route, 404/loading/error pages, seeded contracts can't be deleted in production. Without an API key, everything except AI shows "AI unavailable".
+
+**Total AI spend: $0.6684** (68 calls in `llm_calls`), of which $0.6569 in this run. By task: T7 $0.32, T10 $0, T12 $0.02, T11 $0, T16 $0, T17 $0.32. The $3 stop was never close.
+
+**Your to-do list**
+- Nothing is required to run the demo. Production holds the sample portfolio.
+- Optional: set `RATE_LIMIT_UPLOADS_PER_HOUR` (default 10) and `RATE_LIMIT_ASKS_PER_HOUR` (default 30) in Vercel to change the limits.
+- Optional: compare `tests/screens/*-proto.png` with `*-app.png` (untracked) by eye.
+- Know: Retry in Pending review and each Renewal brief click call Claude for real (~$0.05–0.10 per retried file, ~$0.005 per brief).
+- Know: `npm run db:reset` drops every table, `llm_calls` included; use `npm run db:seed` or Reset demo data to keep the spend history.
+- Know: run deployed e2e specs one at a time (they share one database) and reset demo data afterwards.
+- Not done (stretch): T8 evals; `npm run eval` is still a stub, and the README says so under "Left out". Classify gave the Dammam lease different labels across runs, which is a good first eval case.
+- Review the spec deviations recorded in `docs/DECISIONS.md` (prototype chosen over spec wording in a few places, e.g. "Contract ends" vs "Expiry", Generate example question).
+
+---
+
 Started 20 Dec 2026. Coordinator: Claude Code (Opus 5.5), one fresh sub-agent per task. Stop rules: a task still failing after one fix attempt → BLOCKED; total AI spend in `llm_calls` over $3 → stop.
 
 ## Pre-run
@@ -80,3 +105,19 @@ Started 20 Dec 2026. Coordinator: Claude Code (Opus 5.5), one fresh sub-agent pe
 - **Spend:** $0.00 (3 no-key rows at $0). Running total **$0.3473**.
 - **Decisions:** "seeded" means a document stored under `<org>/seed/` in Storage; only seeded contracts are protected, uploaded ones and pending documents can still be deleted; old rate-limit windows aren't pruned; the empty-state Reset button has no confirm step.
 - **For the person:** nothing. Optional: set `RATE_LIMIT_UPLOADS_PER_HOUR` (default 10) and `RATE_LIMIT_ASKS_PER_HOUR` (default 30) in Vercel to change the defaults.
+
+## T17 — Deploy, README, E2E ✅
+
+- **Commits:** `5a722e8` fix(classify) classify@2, `6a354c1` docs (README, final BUILD-LOG entry). On origin/main.
+- **Coordinator verification:** typecheck, lint, test (252/252), build pass. Live `/`, `/contracts`, `/renewals`, `/reports` return 200; `/api/contracts` returns 11 items (sample portfolio restored); the live reports page shows SAR 22.04M and 6.24M.
+- **Done-when (deployed URL):**
+  - Flow A with live brief ✅ (second run; the first failed only because it ran in parallel with Flow B on the shared DB)
+  - Flow B ✅
+  - Live 3-file upload ✅ (second run, after the classify fix)
+  - Flow C on the simulated AI reports screen: r1 shows SAR 22.04M, HR SAR 6.24M largest ✅
+  - README run steps work on a clean clone (npm ci, typecheck, build, samples, 252 unit tests; no env file copied) ✅
+- **Bug found and fixed:** the first deployed upload rejected the Dammam scan as "doesn't look like a contract". Haiku returned `not_a_contract` (0.6) because the lease has blank signature blocks. `classify@2` reserves `not_a_contract` for text that isn't an agreement; the scan now classifies as `other` (0.85).
+- **Tests:** 252 unit. Full local e2e 39 passed + 1 skipped (live AI).
+- **Spend:** $0.3211, more than one live run per check: 2 deployed Flow A runs, 2 deployed uploads, 5 diagnostic classify calls (recorded in BUILD-LOG). Running total **$0.6684**.
+- **Decisions:** fix classify in the prompt, not with a code threshold; deployed runs never delete seeded contracts, demo reset afterwards; README run steps add `npm run samples` before `db:seed` (`samples/out/` is gitignored).
+- **For the person:** nothing required. Run deployed specs one at a time (they share one DB) and reset demo data afterwards.
