@@ -592,6 +592,8 @@ export async function buildSeedPlan(opts: SeedOptions): Promise<SeedPlan> {
       city: v.city,
       category: v.category,
       critical: v.critical,
+      // One second apart in the prototype's order, so the Vendors screen lists them as the prototype does.
+      createdAt: new Date(Date.parse(`${opts.today}T08:00:00Z`) + plan.vendors.length * 1000),
     });
     v.contacts.forEach((c, i) =>
       plan.vendorContacts.push({ id: ids(), orgId, vendorId: id, ...c, isPrimary: i === 0 }),

@@ -7,9 +7,16 @@ import { expect, test, type Page } from "@playwright/test";
 // sample portfolio; the others still show the prototype's "First day (empty)" mode until their task.
 const PROTO = new URL("../../prototype/index.html", import.meta.url).href;
 const OUT = fileURLToPath(new URL("../screens/", import.meta.url));
+// Pages on real data (T11 onward) are compared with the prototype's sample portfolio.
 const PAGES: [name: string, protoKey: string, path: string][] = [
   ["home", "home", "/"],
   ["saved", "saved", "/saved"],
+  ["obligations", "obligations", "/obligations"],
+  ["vendors", "vendors", "/vendors"],
+  ["reports", "reports", "/reports"],
+  ["agents", "agents", "/agents"],
+  ["knowledge", "kb", "/knowledge"],
+  ["integrations", "integrations", "/integrations"],
 ];
 
 test.use({ viewport: { width: 1440, height: 900 } });
@@ -24,8 +31,12 @@ async function protoEmpty(page: Page) {
 
 for (const [name, key, path] of PAGES) {
   test(`screens: ${name}`, async ({ page }) => {
-    await protoEmpty(page);
-    await page.locator(`.mainnav [data-act="nav"][data-arg="${key}"]`).click();
+    await page.goto(PROTO);
+    await page
+      .locator(
+        `#nav [data-act="nav"][data-arg="${key}"], #nav2 [data-act="nav"][data-arg="${key}"]`,
+      )
+      .click();
     await page.evaluate(() => document.fonts.ready);
     await page.locator("#frame").screenshot({ path: `${OUT}${name}-proto.png` });
 
@@ -105,4 +116,36 @@ test("screens: user menu (app only; replaces the prototype controls)", async ({ 
   await page.getByTestId("user-block").click();
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: `${OUT}user-menu-app.png` });
+});
+
+test("screens: Quick Search results, compare and the AI report (simulated screens, sample portfolio)", async ({
+  page,
+}) => {
+  await page.goto(PROTO);
+  await page.locator('[data-act="homeAsk"]').first().click();
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator("#frame").screenshot({ path: `${OUT}search-proto.png` });
+  await page.goto("/search?q=termination+for+convenience");
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: `${OUT}search-app.png` });
+
+  await page.goto(PROTO);
+  await page.locator('[data-act="homeMode"][data-arg="compare"]').click();
+  await page.locator('[data-act="cmpGo"]').nth(3).click();
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator("#frame").screenshot({ path: `${OUT}compare-proto.png` });
+  await page.goto("/search?mode=compare&q=Liability+caps+across+vendors");
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: `${OUT}compare-app.png` });
+
+  await page.goto("/obligations");
+  await page.getByTestId("obligation-row").first().click();
+  await expect(page.getByTestId("obligation-drawer")).toBeVisible();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${OUT}obligations-drawer-app.png` });
+  await page.goto("/vendors");
+  await page.getByTestId("vendor-row").first().click();
+  await expect(page.getByTestId("vendor-drawer")).toBeVisible();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${OUT}vendors-drawer-app.png` });
 });

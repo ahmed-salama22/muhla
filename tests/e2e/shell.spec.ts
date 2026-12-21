@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // T1 Done-when: every nav item routes; collapsing works; View as switches the user block (cookie).
 const ROUTES: [label: string, path: string, heading: RegExp][] = [
-  ["Quick Search", "/", /^Hello Reem, let’s wake up your contracts$/],
+  ["Quick Search", "/", /^Quick Search$/],
   ["Contracts", "/contracts", /^Contracts$/],
   ["Renewals", "/renewals", /^Renewals$/],
   ["Obligations", "/obligations", /^Obligations$/],
@@ -60,9 +60,8 @@ test("View as switches the name and role in the user block and keeps it in a coo
   await expect(user).toContainText("CFO · Al-Mada Group");
   await expect(user.locator(".av")).toHaveText("KS");
   await expect(page).toHaveURL(/\/$/); // every role lands on Quick Search
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Hello Khalid, let’s wake up your contracts",
-  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Quick Search");
+  await expect(page.getByRole("button", { name: "yearly fees" })).toBeVisible(); // the CFO's chips
 
   const cookies = await context.cookies();
   expect(cookies.find((c) => c.name === "mohla_role")?.value).toBe("executive");

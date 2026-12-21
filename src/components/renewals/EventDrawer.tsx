@@ -7,6 +7,7 @@ import { daysBetween } from "@/lib/dates/days";
 import { obligationStatus } from "@/lib/dates/engine";
 import { ruleApplies, ruleSentence } from "@/lib/dates/reminders";
 import { formatDate as fd, formatMoney as money } from "@/lib/format";
+import { SIMULATED } from "@/lib/simulated";
 import type {
   Cite,
   DrawerContract,
@@ -200,8 +201,6 @@ const OB = {
 const OTYPE: Record<string, string> = { service_level: "SLA" };
 const otype = (t: string) => OTYPE[t] ?? t.charAt(0).toUpperCase() + t.slice(1);
 
-export const SIMULATED = "Simulated — not part of this slice";
-
 export function ObligationDrawer({
   o,
   vendor,
@@ -258,6 +257,12 @@ export function ObligationDrawer({
             )}
           </dd>
         </dl>
+        <div className="sec" style={{ marginTop: 20 }}>
+          <h3>Evidence</h3>
+          <div className="drop" style={{ padding: 16 }}>
+            <p className="muted">Attach a receipt, report or email to close this obligation.</p>
+          </div>
+        </div>
       </div>
       <div className="df">
         <button className="btn btn-outline" onClick={() => shell.toast(SIMULATED)}>

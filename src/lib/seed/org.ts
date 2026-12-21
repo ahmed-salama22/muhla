@@ -172,7 +172,7 @@ function agentAction(label: string): {
 }
 
 export function agentRows(orgId: string, id: Id, today: string): Insert<typeof schema.agents>[] {
-  return EXPECTED.agents.map((a) => {
+  return EXPECTED.agents.map((a, i) => {
     const trig = AGENT_TRIGGERS[a.id];
     if (!trig) throw new Error(`Seed: no trigger kind for agent ${a.id}`);
     const lastRun = parseLastRun(a.last, today);
@@ -189,6 +189,8 @@ export function agentRows(orgId: string, id: Id, today: string): Insert<typeof s
       enabled: a.on,
       lastRunAt: lastRun,
       lastResult: lastRun ? (a.last.split("·")[1]?.trim() ?? null) : null,
+      // One second apart in the prototype's order (the Agents screen lists them as it does).
+      createdAt: new Date(Date.parse(`${today}T08:00:00Z`) + i * 1000),
     };
   });
 }
@@ -226,10 +228,18 @@ const REPORT_SPECS: Record<string, object> = {
 };
 
 export function reportRows(orgId: string, id: Id, today: string): Insert<typeof schema.reports>[] {
-  return EXPECTED.reports.map((r) => {
+  return EXPECTED.reports.map((r, i) => {
     const spec = REPORT_SPECS[r.id];
     if (!spec) throw new Error(`Seed: no spec for report ${r.id}`);
-    return { id: id(), orgId, question: r.q, spec, lastRunAt: parseLastRun(r.last, today) };
+    return {
+      id: id(),
+      orgId,
+      question: r.q,
+      spec,
+      lastRunAt: parseLastRun(r.last, today),
+      // One second apart: r1 to r4 in the prototype's order.
+      createdAt: new Date(Date.parse(`${today}T08:00:00Z`) + i * 1000),
+    };
   });
 }
 

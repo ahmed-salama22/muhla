@@ -199,7 +199,7 @@ function citesOf(raw: TermsRaw["cites"]): DrawerContract["cites"] {
   return out;
 }
 
-async function listObligations(orgId: string): Promise<DrawerObligation[]> {
+export async function listObligations(orgId: string): Promise<DrawerObligation[]> {
   const O = schema.obligations;
   const rows = await getDb()
     .select({
