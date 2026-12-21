@@ -3,7 +3,7 @@
 import { NextResponse } from "next/server";
 import { AiUnavailable, BudgetExceeded } from "@/lib/ai/gateway";
 import { apiError } from "@/lib/api-error";
-import { requireOrg, routeId } from "@/lib/api-route";
+import { requireOrg, routeId, guard } from "@/lib/api-route";
 import { getDb } from "@/lib/db/client";
 import { advance } from "@/lib/ingest/pipeline";
 import type { AnyDb } from "@/lib/seed/run";
@@ -14,7 +14,7 @@ export const maxDuration = 300;
 
 type Ctx = { params: Promise<{ id: string }> };
 
-export async function POST(_req: Request, { params }: Ctx) {
+async function handlePOST(_req: Request, { params }: Ctx) {
   const id = await routeId(params);
   if ("error" in id) return id.error;
   const org = await requireOrg();
@@ -30,3 +30,5 @@ export async function POST(_req: Request, { params }: Ctx) {
     return apiError("internal", "This step failed. Try again.");
   }
 }
+
+export const POST = guard(handlePOST);

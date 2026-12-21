@@ -1,3 +1,4 @@
+import { guard } from "@/lib/api-route";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { apiError } from "@/lib/api-error";
@@ -6,7 +7,7 @@ import { DEMO_USERS, ROLES, ROLE_COOKIE } from "@/lib/roles";
 const Body = z.object({ role: z.enum(ROLES) });
 
 // POST /api/session/role {role} → sets the "View as" cookie, returns {user}.
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
   const json: unknown = await request.json().catch(() => null);
   const parsed = Body.safeParse(json);
   if (!parsed.success) {
@@ -24,3 +25,5 @@ export async function POST(request: Request) {
   });
   return res;
 }
+
+export const POST = guard(handlePOST);

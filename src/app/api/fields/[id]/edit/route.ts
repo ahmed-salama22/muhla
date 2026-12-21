@@ -2,7 +2,7 @@
 // row kept as history; audit field.edit; recompute events (04-API).
 import { z } from "zod";
 import { apiError } from "@/lib/api-error";
-import { routeId } from "@/lib/api-route";
+import { routeId, guard } from "@/lib/api-route";
 import { getDb } from "@/lib/db/client";
 import { editField } from "@/lib/fields/actions";
 import { actionResponse, requireActor } from "@/lib/fields/route-helpers";
@@ -11,7 +11,7 @@ type Ctx = { params: Promise<{ id: string }> };
 
 const Body = z.object({ value: z.union([z.string(), z.number(), z.boolean()]) });
 
-export async function POST(req: Request, { params }: Ctx) {
+async function handlePOST(req: Request, { params }: Ctx) {
   const id = await routeId(params);
   if ("error" in id) return id.error;
   const parsed = Body.safeParse(await req.json().catch(() => null));
@@ -23,3 +23,5 @@ export async function POST(req: Request, { params }: Ctx) {
   if ("error" in a) return a.error;
   return actionResponse(await editField(getDb(), a.actor, id.id, parsed.data.value));
 }
+
+export const POST = guard(handlePOST);

@@ -1,6 +1,6 @@
 // One contract for the viewer (04: GET /api/contracts/:id): contract + vendor + documents + current
 // fields grouped as the viewer shows them + obligations + events + the last 5 audit entries.
-import { and, asc, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, like, sql } from "drizzle-orm";
 import { getDb, schema } from "../db/client";
 import { formatDate } from "../format";
 import type { AuditEntry } from "./audit";
@@ -180,6 +180,22 @@ export async function getContractDetail(
       user: a.user,
     })),
   };
+}
+
+/** A contract that came from the golden seed: its files live under `<org>/seed/` in Storage. */
+export async function isSeededContract(orgId: string, id: string): Promise<boolean> {
+  const rows = await getDb()
+    .select({ id: schema.documents.id })
+    .from(schema.documents)
+    .where(
+      and(
+        eq(schema.documents.orgId, orgId),
+        eq(schema.documents.contractId, id),
+        like(schema.documents.filePath, "%/seed/%"),
+      ),
+    )
+    .limit(1);
+  return rows.length > 0;
 }
 
 /** Delete a contract and everything under it (documents, pages, clauses, fields cascade). */

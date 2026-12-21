@@ -1,4 +1,5 @@
 // POST /api/demo/reset {mode: 'sample'|'empty'} — re-seeds the demo org (04-API, 07 §Golden seed).
+import { guard } from "@/lib/api-route";
 // Reads the sample files from Storage (uploaded by `npm run db:seed`), so it works on Vercel too.
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -14,7 +15,7 @@ export const maxDuration = 60;
 
 const Body = z.object({ mode: z.enum(["sample", "empty"]) });
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
     return apiError(
@@ -42,3 +43,5 @@ export async function POST(req: Request) {
     );
   }
 }
+
+export const POST = guard(handlePOST);

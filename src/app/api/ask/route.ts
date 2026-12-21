@@ -3,7 +3,7 @@
 import { and, asc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { apiError } from "@/lib/api-error";
-import { requireOrg } from "@/lib/api-route";
+import { requireOrg, guard } from "@/lib/api-route";
 import { briefResponse } from "@/lib/ask/respond";
 import { ndjsonResponse } from "@/lib/ask/ndjson";
 import { routeQuestion, SIMULATED_ANSWER } from "@/lib/ask/route";
@@ -16,7 +16,7 @@ const Body = z.object({
   contractId: z.uuid().nullish(),
 });
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success)
     return apiError(
@@ -52,3 +52,5 @@ export async function POST(req: Request) {
     emit({ type: "done", found: false, dropped: [], simulated: true });
   });
 }
+
+export const POST = guard(handlePOST);

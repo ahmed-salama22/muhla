@@ -21,3 +21,17 @@ export async function routeId(
   if (!parsed.success) return { error: apiError("invalid_input", "id must be a UUID") };
   return { id: parsed.data };
 }
+
+/** Wrap a route handler so a thrown error becomes the error envelope (500), never an HTML error page. */
+export function guard<A extends unknown[]>(
+  handler: (...args: A) => Promise<Response>,
+): (...args: A) => Promise<Response> {
+  return async (...args) => {
+    try {
+      return await handler(...args);
+    } catch (e) {
+      console.error("route failed:", e instanceof Error ? e.message : e);
+      return apiError("internal", "Something went wrong. Try again.");
+    }
+  };
+}

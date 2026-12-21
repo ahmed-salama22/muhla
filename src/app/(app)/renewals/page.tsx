@@ -1,3 +1,4 @@
+import { ResetSampleButton } from "@/components/ResetSampleButton";
 import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/PageHeader";
 import { RenewalsView } from "@/components/renewals/RenewalsView";
@@ -21,7 +22,12 @@ export default async function RenewalsPage() {
           icon="fa-regular fa-calendar"
           title="No dates yet"
           text="Renewal, opt-out and expiry dates appear here once contracts are uploaded."
-          action={<UploadButton />}
+          action={
+            <>
+              <UploadButton />
+              <ResetSampleButton />
+            </>
+          }
         />
       </>
     );

@@ -2,7 +2,7 @@
 // audit conflict.resolve; recompute events (04-API).
 import { z } from "zod";
 import { apiError } from "@/lib/api-error";
-import { IdSchema } from "@/lib/api-route";
+import { IdSchema, guard } from "@/lib/api-route";
 import { getDb } from "@/lib/db/client";
 import { resolveConflict } from "@/lib/fields/actions";
 import { actionResponse, requireActor } from "@/lib/fields/route-helpers";
@@ -14,7 +14,7 @@ const Body = z.object({
   note: z.string().max(500).optional(),
 });
 
-export async function POST(req: Request, { params }: Ctx) {
+async function handlePOST(req: Request, { params }: Ctx) {
   const { group } = await params;
   if (!IdSchema.safeParse(group).success) return apiError("invalid_input", "group must be a UUID");
   const parsed = Body.safeParse(await req.json().catch(() => null));
@@ -27,3 +27,5 @@ export async function POST(req: Request, { params }: Ctx) {
   const { prevails, note } = parsed.data;
   return actionResponse(await resolveConflict(getDb(), a.actor, group, prevails, note));
 }
+
+export const POST = guard(handlePOST);

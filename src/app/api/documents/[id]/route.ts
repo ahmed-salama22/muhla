@@ -2,7 +2,7 @@
 // file URL; DELETE — removes the document and takes back what it changed in its family (04-API).
 import { NextResponse } from "next/server";
 import { apiError } from "@/lib/api-error";
-import { requireOrg, routeId } from "@/lib/api-route";
+import { requireOrg, routeId, guard } from "@/lib/api-route";
 import { getDb } from "@/lib/db/client";
 import { getDocumentDetail } from "@/lib/documents/queries";
 import { removeDocument } from "@/lib/ingest/undo";
@@ -11,7 +11,7 @@ import { removeFiles, signedUrl } from "@/lib/storage";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-export async function GET(_req: Request, { params }: Ctx) {
+async function handleGET(_req: Request, { params }: Ctx) {
   const id = await routeId(params);
   if ("error" in id) return id.error;
   const org = await requireOrg();
@@ -21,7 +21,7 @@ export async function GET(_req: Request, { params }: Ctx) {
   return NextResponse.json(doc);
 }
 
-export async function DELETE(_req: Request, { params }: Ctx) {
+async function handleDELETE(_req: Request, { params }: Ctx) {
   const id = await routeId(params);
   if ("error" in id) return id.error;
   const org = await requireOrg();
@@ -31,3 +31,6 @@ export async function DELETE(_req: Request, { params }: Ctx) {
   await removeFiles([path]);
   return NextResponse.json({ ok: true });
 }
+
+export const GET = guard(handleGET);
+export const DELETE = guard(handleDELETE);

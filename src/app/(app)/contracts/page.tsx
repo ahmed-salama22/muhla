@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AskButton } from "@/components/AskButton";
 import { ContractsTable } from "@/components/contracts/ContractsTable";
 import { PendingTable } from "@/components/contracts/PendingTable";
+import { ResetSampleButton } from "@/components/ResetSampleButton";
 import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/PageHeader";
 import { UploadButton } from "@/components/ToastButton";
@@ -32,7 +33,12 @@ export default async function ContractsPage({
           icon="fa-regular fa-folder-open"
           title="No contracts yet"
           text="Upload signed contracts, or connect Signit, Google Drive or OneDrive. Mohla reads each one and lists its dates, money and obligations."
-          action={<UploadButton />}
+          action={
+            <>
+              <UploadButton />
+              <ResetSampleButton />
+            </>
+          }
         />
       </>
     );

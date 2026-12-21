@@ -3,6 +3,7 @@ import { apiError } from "../api-error";
 import { getDb, schema } from "../db/client";
 import { getToday } from "../dates/today";
 import { userIdForRole } from "../fields/actions";
+import { clientIp, hitLimit, limitMessage } from "../rate-limit";
 import { getSession } from "../session";
 import type { AnyDb } from "../seed/run";
 import { liveSuggest, runBrief, toView } from "./brief";
@@ -21,6 +22,11 @@ export async function briefResponse(
   if (!input) return apiError("not_found", "Contract not found");
   // Recorded Suggested ask for local runs and the default e2e (header); never in production.
   const fixture = process.env.NODE_ENV !== "production" ? req.headers.get(REPLAY_HEADER) : null;
+  // The Suggested ask is the only AI call; recorded runs (local/e2e) don't spend, so they don't count.
+  if (!fixture) {
+    const hit = await hitLimit("ask", clientIp(req));
+    if (!hit.ok) return apiError("rate_limited", limitMessage("renewal briefs", hit.retryAfterMin));
+  }
   const suggest = fixture ? replaySuggest(fixture) : liveSuggest;
   const { role } = await getSession();
   return ndjsonResponse(async (emit) => {

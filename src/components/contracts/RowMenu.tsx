@@ -60,6 +60,7 @@ export function RowMenu({
           const res = await fetch(`/api/contracts/${row.id}`, { method: "DELETE" }).catch(
             () => null,
           );
+          if (res?.status === 409) return shell.toast("Use Reset demo data");
           if (!res?.ok) return shell.toast("Could not delete the contract. Try again.");
           router.refresh();
           shell.toast("Contract deleted");

@@ -2,12 +2,12 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { apiError } from "@/lib/api-error";
-import { requireOrg } from "@/lib/api-route";
+import { requireOrg, guard } from "@/lib/api-route";
 import { listPending } from "@/lib/documents/queries";
 
 const Query = z.object({ status: z.literal("pending") });
 
-export async function GET(req: Request) {
+async function handleGET(req: Request) {
   const parsed = Query.safeParse(Object.fromEntries(new URL(req.url).searchParams));
   if (!parsed.success) return apiError("invalid_input", "status must be 'pending'");
   const org = await requireOrg();
@@ -15,3 +15,5 @@ export async function GET(req: Request) {
   const items = await listPending(org.orgId);
   return NextResponse.json({ items, total: items.length });
 }
+
+export const GET = guard(handleGET);
