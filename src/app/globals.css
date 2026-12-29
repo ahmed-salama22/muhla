@@ -405,3 +405,14 @@ a{color:inherit;text-decoration:none}
 .vdoc.scan .page{width:auto;flex:1;max-width:720px;min-height:0}
 .vdoc[data-loading]{opacity:.6}
 .lnk[aria-disabled="true"]{color:var(--tx3);cursor:not-allowed;text-decoration:none}
+
+/* Renewals timeline: one today line across header and rows, edge marker for other years. */
+.tlg{position:relative}
+.tl-today{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--primary);z-index:3;pointer-events:none}
+.tl-today span{position:absolute;top:31px;padding:1px 6px;border-radius:4px;background:var(--primary);color:#fff;font-size:11px;font-weight:600;line-height:14px;white-space:nowrap}
+.tl-today span.center{transform:translateX(-50%)}
+.tl-today span.right{right:-1px}
+.tl-today span.left{left:-1px}
+.tl-today-edge{position:absolute;top:31px;padding:1px 6px;border-radius:4px;background:var(--surface);border:1px solid var(--primary);color:var(--primary);font-size:11px;font-weight:600;line-height:14px;white-space:nowrap;z-index:3;pointer-events:none}
+.tl-today-edge.start{left:244px}
+.tl-today-edge.end{right:4px}

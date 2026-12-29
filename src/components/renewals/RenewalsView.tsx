@@ -364,13 +364,11 @@ function Timeline({
                   <b>{c.vendor}</b>
                   <span>{c.title}</span>
                 </div>
-                <div className="tlc">
-                  {todayIn ? <div className="today" style={{ left: `${P(data.today)}%` }} /> : null}
-                  {bars}
-                </div>
+                <div className="tlc">{bars}</div>
               </Fragment>
             );
           })}
+          <TodayLine today={data.today} year={year} pct={todayIn ? P(data.today) : null} />
         </div>
       </div>
       <p className="muted sm" style={{ marginTop: 8 }}>
@@ -378,5 +376,29 @@ function Timeline({
         hover for details, click for the full record.
       </p>
     </>
+  );
+}
+
+/** One dashed line for today across the month header and every row; an edge marker when today is in another year. */
+function TodayLine({ today, year, pct }: { today: string; year: number; pct: number | null }) {
+  const label = `Today · ${fd(today)}`;
+  if (pct === null) {
+    const after = year > Number(today.slice(0, 4));
+    return (
+      <div className={`tl-today-edge ${after ? "start" : "end"}`} data-testid="tl-today-edge">
+        {after ? `◂ ${label}` : `${label} ▸`}
+      </div>
+    );
+  }
+  const anchor = pct > 85 ? "right" : pct < 15 ? "left" : "center";
+  return (
+    <div
+      className="tl-today"
+      data-testid="tl-today"
+      title={label}
+      style={{ left: `calc(240px + (100% - 240px) * ${pct / 100})` }}
+    >
+      <span className={anchor}>{label.replace(/ \d{4}$/, "")}</span>
+    </div>
   );
 }

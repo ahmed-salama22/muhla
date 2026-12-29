@@ -70,6 +70,9 @@ test("Flow B: Hayat is most urgent, the timeline, the event drawer, a new remind
   const diamond = cell.getByTestId("mk-optout");
   await expect(bar).toHaveText("Decision window");
   await expect(diamond).toHaveAttribute("title", "Opt-out deadline (calculated) · 31 Dec 2026");
+  // One today line across the timeline, labelled with the demo date.
+  await expect(page.getByTestId("tl-today")).toHaveCount(1);
+  await expect(page.getByTestId("tl-today")).toContainText("Today · 20 Dec");
   const b = (await bar.boundingBox())!;
   const d = (await diamond.boundingBox())!;
   expect(Math.abs(b.x + b.width - (d.x + d.width / 2))).toBeLessThan(6);
